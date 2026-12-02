@@ -15,6 +15,14 @@ import numpy as np
 
 @dataclass(slots=True)
 class Annotation:
+    """One caption attached to a recording.
+
+    ``window`` is a half-open ``(start, end)`` span in sample indices, with
+    ``start`` inclusive and ``end`` exclusive, matching TimeNet's
+    ``TimeInterval``. ``start == end`` marks a single point in time (used for
+    single-spike structural captions). ``None`` means the caption has no window.
+    """
+
     caption_type: str
     text: str
     channel_idxs: tuple[int, ...] = ()

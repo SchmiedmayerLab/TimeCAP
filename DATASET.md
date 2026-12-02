@@ -50,7 +50,7 @@ Each entry in `annotations` has these fields:
 | `text` | The caption |
 | `channel_idxs` | Indices of the channels the caption describes |
 | `label` | Machine-readable event label, e.g. `sleep_asleep` or `walking` |
-| `window_start`, `window_end` | Start and end of the described interval, in hours from the start of the week |
+| `window_start`, `window_end` | Start and end of the described interval, in hours from the start of the week. The interval is half-open: `window_start` is included, `window_end` is not. Equal values mark a single point in time (a single spike). Both are empty for captions without an interval |
 
 Caption text contains no calendar dates, only hours within the week.
 

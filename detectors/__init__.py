@@ -30,18 +30,33 @@ class DetectionResult:
         elif not self.spike_minutes:
             raise ValueError(f"{self.event_type} requires spike_minutes")
 
+    # ``start_minute``/``end_minute`` and ``spike_minutes`` are sample indices
+    # as the detectors find them, so ``end_minute`` is the last sample of the
+    # trend (inclusive). ``window`` converts them to the ``Annotation.window``
+    # convention (half-open, see ``timef.schema.Annotation``).
+
     def template_vars(self) -> dict:
         if self.event_type == "trend":
             # Render end as the half-open exclusive boundary so a single-unit
             # window reads "from 32 to 33" instead of "from 32 to 32".
-            return {"direction": self.direction, "start": self.start_minute, "end": self.end_minute + 1}
+            start, end = self.window
+            return {"direction": self.direction, "start": start, "end": end}
         return {"times": _format_times(self.spike_minutes)}
 
     @property
     def window(self) -> tuple[int, int]:
+        """Half-open ``(start, end)`` span with ``end`` exclusive.
+
+        A single spike is an instant, not a span, so it stays an explicit point
+        ``(s, s)``. Consumers can tell it apart because a half-open window with
+        ``start == end`` would otherwise be empty.
+        """
         if self.event_type == "trend":
-            return (self.start_minute, self.end_minute)
-        return (min(self.spike_minutes), max(self.spike_minutes))
+            return (self.start_minute, self.end_minute + 1)
+        if len(self.spike_minutes) == 1:
+            minute = self.spike_minutes[0]
+            return (minute, minute)
+        return (min(self.spike_minutes), max(self.spike_minutes) + 1)
 
 
 def _format_times(minutes: list[int]) -> str:

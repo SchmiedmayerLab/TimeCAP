@@ -777,7 +777,8 @@ class SensorExplorer:
             if result.event_type == "trend" and self.show_trends:
                 color = "#4daf4a" if result.direction == "increasing" else "#ff7f00"
                 label = f"{detector_name} ({result.direction})"
-                self.ax_main.axvspan(result.start_minute, result.end_minute, color=color, alpha=0.18, label=label)
+                start, end = result.window
+                self.ax_main.axvspan(start, end, color=color, alpha=0.18, label=label)
             elif result.event_type in ("spike", "spike_multi") and self.show_spikes:
                 for minute in result.spike_minutes:
                     minute = int(minute)
