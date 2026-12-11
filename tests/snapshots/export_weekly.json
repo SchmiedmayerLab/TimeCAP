@@ -1,0 +1,3412 @@
+[
+ {
+  "annotations": [
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "A series of spikes in iPhone step count was detected at hours 61, 131, 160, and 135.",
+    "window_end": 160,
+    "window_start": 61
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "iPhone step count was clearly increasing from hour 72 to 88.",
+    "window_end": 87,
+    "window_start": 72
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "iPhone step count stayed on its increasing trajectory from hour 0 to 16.",
+    "window_end": 15,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "iPhone step count was increasing between hour 96 and 112.",
+    "window_end": 111,
+    "window_start": 96
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "Between hour 144 and 165, iPhone step count was increasing.",
+    "window_end": 164,
+    "window_start": 144
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "iPhone step count kept decreasing from hour 111 to 145.",
+    "window_end": 144,
+    "window_start": 111
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "iPhone step count maintained its increasing pattern from hour 24 to 40.",
+    "window_end": 39,
+    "window_start": 24
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "Hour 39 to 57 saw iPhone step count decreasing.",
+    "window_end": 56,
+    "window_start": 39
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "Brief surges in iPhone distance were seen at hours 61, 131, 160, 135, and 158.",
+    "window_end": 160,
+    "window_start": 61
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "Across hour 72 to 88, iPhone distance was increasing.",
+    "window_end": 87,
+    "window_start": 72
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "iPhone distance was gradually increasing from hour 0 to 16.",
+    "window_end": 15,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "Throughout hour 96 to 112, iPhone distance was increasing.",
+    "window_end": 111,
+    "window_start": 96
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "Over hour 144 to 165, iPhone distance was increasing.",
+    "window_end": 164,
+    "window_start": 144
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "iPhone distance kept decreasing over hour 111 to 145.",
+    "window_end": 144,
+    "window_start": 111
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "iPhone distance was consistently increasing from hour 24 to 40.",
+    "window_end": 39,
+    "window_start": 24
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "iPhone distance continued decreasing from hour 39 to 57.",
+    "window_end": 56,
+    "window_start": 39
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     2
+    ],
+    "label": null,
+    "text": "Localized flights climbed (iPhone) anomalies occurred at hours 43, 115, 32, 61, 134, 8, 66, 81, 158, and 163.",
+    "window_end": 163,
+    "window_start": 8
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     2
+    ],
+    "label": null,
+    "text": "Flights climbed (iPhone) held its increasing course from hour 144 to 161.",
+    "window_end": 160,
+    "window_start": 144
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "A series of spikes in Apple Watch step count was detected at hours 61, 131, 18, 32, 160, 111, 136, 158, and 134.",
+    "window_end": 160,
+    "window_start": 18
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Apple Watch step count kept decreasing from hour 111 to 146.",
+    "window_end": 145,
+    "window_start": 111
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Apple Watch step count was clearly increasing from hour 73 to 88.",
+    "window_end": 87,
+    "window_start": 73
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Between hour 145 and 164, Apple Watch step count was increasing.",
+    "window_end": 163,
+    "window_start": 145
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Apple Watch step count maintained its increasing pattern from hour 0 to 16.",
+    "window_end": 15,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Apple Watch step count was increasing between hour 95 and 112.",
+    "window_end": 111,
+    "window_start": 95
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Hour 36 to 56 saw Apple Watch step count decreasing.",
+    "window_end": 55,
+    "window_start": 36
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance briefly spiked across hours 61, 131, 160, 111, 136, 158, and 134.",
+    "window_end": 160,
+    "window_start": 61
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Over hour 111 to 146, Apple Watch distance was decreasing.",
+    "window_end": 145,
+    "window_start": 111
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Throughout hour 73 to 88, Apple Watch distance was increasing.",
+    "window_end": 87,
+    "window_start": 73
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance was gradually increasing from hour 0 to 16.",
+    "window_end": 15,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance continued increasing from hour 25 to 42.",
+    "window_end": 41,
+    "window_start": 25
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance continued increasing throughout hour 145 to 164.",
+    "window_end": 163,
+    "window_start": 145
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance kept increasing over hour 95 to 112.",
+    "window_end": 111,
+    "window_start": 95
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Across hour 41 to 56, Apple Watch distance was decreasing.",
+    "window_end": 55,
+    "window_start": 41
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance was consistently decreasing from hour 15 to 26.",
+    "window_end": 25,
+    "window_start": 15
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "Heart rate peaked abruptly across hours 84, 31, 130, 115, 18, 65, and 153.",
+    "window_end": 153,
+    "window_start": 18
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "Heart rate maintained its increasing pattern from hour 50 to 64.",
+    "window_end": 63,
+    "window_start": 50
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "Hour 132 to 148 saw heart rate decreasing.",
+    "window_end": 147,
+    "window_start": 132
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "Heart rate stayed on its decreasing trajectory from hour 36 to 51.",
+    "window_end": 50,
+    "window_start": 36
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "Heart rate sustained its increasing drift between hour 0 and 16.",
+    "window_end": 15,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "Active energy kept increasing from hour 0 to 16.",
+    "window_end": 15,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "Between hour 36 and 51, active energy was decreasing.",
+    "window_end": 50,
+    "window_start": 36
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "From hour 50 to 64, active energy was increasing.",
+    "window_end": 63,
+    "window_start": 50
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "Active energy was gradually decreasing from hour 132 to 148.",
+    "window_end": 147,
+    "window_start": 132
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "Active energy was steadily decreasing between hour 84 and 100.",
+    "window_end": 99,
+    "window_start": 84
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "An interval of asleep ran between hour 0 and 7.",
+    "window_end": 7,
+    "window_start": 0
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "Asleep extended from hour 23 to 31.",
+    "window_end": 31,
+    "window_start": 23
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "Over hour 47-55, asleep was observed.",
+    "window_end": 55,
+    "window_start": 47
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "Asleep took place from hour 71 to 79.",
+    "window_end": 79,
+    "window_start": 71
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "From hour 95 to 103, the user had a period of asleep.",
+    "window_end": 103,
+    "window_start": 95
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "Asleep recorded within the 119-127 hour range.",
+    "window_end": 127,
+    "window_start": 119
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "Asleep episode occurred between hour 143 and 151.",
+    "window_end": 151,
+    "window_start": 143
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "Inbed was recorded between hour 0 and 7.",
+    "window_end": 7,
+    "window_start": 0
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "Identified inbed across the timeframe of hour 22 to 31.",
+    "window_end": 31,
+    "window_start": 22
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "Inbed was active from hour 46 to 55.",
+    "window_end": 55,
+    "window_start": 46
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "Inbed interval ran from hour 70 to 79.",
+    "window_end": 79,
+    "window_start": 70
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "Between hour 94 and 103, the user experienced inbed.",
+    "window_end": 103,
+    "window_start": 94
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "Inbed occurred from hour 118 to 127.",
+    "window_end": 127,
+    "window_start": 118
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "The hours 142 through 151 contained inbed.",
+    "window_end": 151,
+    "window_start": 142
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     5
+    ],
+    "label": "sleep_asleep",
+    "text": "The interval hour 0 to 7 was asleep with a mean heart rate reading of 56 bpm, peaking near 58 bpm. The heart rate was 14 bpm lower than the week's mean of 70 bpm.",
+    "window_end": 7,
+    "window_start": 0
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     5
+    ],
+    "label": "sleep_asleep",
+    "text": "A stretch of asleep took place from hour 23 to 31 averaging 59 bpm for heart rate, reaching 62 bpm at peak. heart rate was 11 bpm under the week's mean of 70 bpm.",
+    "window_end": 31,
+    "window_start": 23
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     5
+    ],
+    "label": "sleep_asleep",
+    "text": "Asleep was active across hour 47 to 55 with the heart rate reading near 57 bpm on average, hitting a high of 61 bpm. heart rate sat 13 bpm below the week's mean of 70 bpm.",
+    "window_end": 55,
+    "window_start": 47
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     5
+    ],
+    "label": "sleep_asleep",
+    "text": "From hour 71 through 79, the user was asleep with the heart rate centering on 58 bpm, with heart rate touching 60 bpm. Versus the week's mean of 70 bpm, heart rate was reduced by 12 bpm.",
+    "window_end": 79,
+    "window_start": 71
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     5
+    ],
+    "label": "sleep_asleep",
+    "text": "The user was asleep from hour 95 to 103 where the heart rate averaged near 58 bpm, topping out at 61 bpm. The heart rate was 12 bpm lower than the week's mean of 70 bpm.",
+    "window_end": 103,
+    "window_start": 95
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     5
+    ],
+    "label": "sleep_asleep",
+    "text": "The user was asleep between hour 119 and 127 with average heart rate of 58 bpm, hitting a high of 60 bpm. heart rate averaged 12 bpm lower than the week's mean of 70 bpm.",
+    "window_end": 127,
+    "window_start": 119
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     5
+    ],
+    "label": "sleep_asleep",
+    "text": "The user remained asleep from hour 143 to 151 averaging around 57 bpm for heart rate, and a peak of 60 bpm. Compared with the week's mean of 70 bpm, the heart rate was 13 bpm lower.",
+    "window_end": 151,
+    "window_start": 143
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     5,
+     4,
+     3
+    ],
+    "label": "sleep_asleep",
+    "text": "From hour 167 to 168, the user was asleep with the mean heart rate hovering at 58 bpm. The heart rate was 12 bpm lower than the week's mean of 70 bpm. The sleep window saw the person remain stationary.",
+    "window_end": 168,
+    "window_start": 167
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8,
+     5
+    ],
+    "label": "sleep_inbed",
+    "text": "The interval hour 0 to 7 was in bed with a mean heart rate reading of 56 bpm, peaking near 58 bpm. The heart rate was 14 bpm lower than the week's mean of 70 bpm.",
+    "window_end": 7,
+    "window_start": 0
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8,
+     5
+    ],
+    "label": "sleep_inbed",
+    "text": "A stretch of in bed took place from hour 22 to 31 with the heart rate averaging 60 bpm, topping out at 70 bpm. heart rate sat 10 bpm below the week's mean of 70 bpm.",
+    "window_end": 31,
+    "window_start": 22
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8,
+     5
+    ],
+    "label": "sleep_inbed",
+    "text": "In bed was active across hour 46 to 55 with the heart rate reading near 59 bpm on average, with heart rate reaching 73 bpm at its highest. heart rate sat 11 bpm below the week's mean of 70 bpm.",
+    "window_end": 55,
+    "window_start": 46
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8,
+     5
+    ],
+    "label": "sleep_inbed",
+    "text": "From hour 70 through 79, the user was in bed with the mean heart rate hovering at 60 bpm, with a peak value of 74 bpm. heart rate sat 10 bpm below the week's mean of 70 bpm.",
+    "window_end": 79,
+    "window_start": 70
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8,
+     5
+    ],
+    "label": "sleep_inbed",
+    "text": "The user was in bed from hour 94 to 103 with the heart rate centering on 60 bpm, with heart rate touching 73 bpm. The interval's heart rate sat 10 bpm below the week's 70 bpm average.",
+    "window_end": 103,
+    "window_start": 94
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8,
+     5
+    ],
+    "label": "sleep_inbed",
+    "text": "The user was in bed between hour 118 and 127 and an average heart rate of 60 bpm, peaking near 70 bpm. heart rate was depressed 10 bpm below the week's mean of 70 bpm.",
+    "window_end": 127,
+    "window_start": 118
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8,
+     5
+    ],
+    "label": "sleep_inbed",
+    "text": "The user remained in bed from hour 142 to 151 and an average heart rate of 58 bpm, reaching 71 bpm at peak. heart rate ran 12 bpm below the week's mean of 70 bpm.",
+    "window_end": 151,
+    "window_start": 142
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8,
+     5
+    ],
+    "label": "sleep_inbed",
+    "text": "From hour 166 to 168, the user was in bed where the heart rate averaged near 66 bpm, topping 74 bpm during the interval. heart rate fell short of the week's mean of 70 bpm by 4 bpm.",
+    "window_end": 168,
+    "window_start": 166
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "The interval hour 22 to 23 was awake-in-bed.",
+    "window_end": 23,
+    "window_start": 22
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "A stretch of awake-in-bed lasted from hour 46 to 47.",
+    "window_end": 47,
+    "window_start": 46
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "In-bed wakefulness was active across hour 70 to 71.",
+    "window_end": 71,
+    "window_start": 70
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "From hour 94 through 95, the user was awake in bed.",
+    "window_end": 95,
+    "window_start": 94
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "In bed but not sleeping from hour 118 to 119.",
+    "window_end": 119,
+    "window_start": 118
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "The user was in bed but awake from hour 142 to 143.",
+    "window_end": 143,
+    "window_start": 142
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "Awake while in bed between hour 166 and 167.",
+    "window_end": 167,
+    "window_start": 166
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     9,
+     5,
+     4,
+     3,
+     6
+    ],
+    "label": "walking",
+    "text": "The interval hour 18 to 19 was walking with mean heart rate sitting at 116 bpm, with the heart rate running high through the interval. The heart rate was 46 bpm higher than the week's mean of 70 bpm. The watch averaged a distance reading of 425 m/hr over the interval. Watch distance added up to 425 m over this interval. Mean watch-tracked step count during this period came to 3074 steps/hr. Watch steps added up to 3074 over this interval. Watch-recorded active energy averaged 1 kcal/hr for this stretch. Across that interval, the watch recorded 1 kcal of active energy.",
+    "window_end": 19,
+    "window_start": 18
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     18,
+     5,
+     6,
+     4,
+     3
+    ],
+    "label": "mind_body_yoga",
+    "text": "The interval hour 65 to 66 was yoga and an average heart rate of 116 bpm, with elevated heart rate during this period. The heart rate during this interval was 46 bpm higher than the week's mean of 70 bpm. Mean watch-tracked active energy during this period came to 1 kcal/hr. Across the interval the watch counted 1 kcal of active energy. The watch reported an average distance of 586 m/hr during this time. Across that interval, the watch recorded 586 m in total distance. Mean watch step count for this stretch was 792 steps/hr. The watch's cumulative steps for the interval were 792.",
+    "window_end": 66,
+    "window_start": 65
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     12,
+     5,
+     4,
+     6
+    ],
+    "label": "other_activity",
+    "text": "The interval hour 130 to 132 was another workout with average heart rate of 115 bpm, with a high of 116 bpm, with raised heart rate across this interval. Over this interval the heart rate was 45 bpm above the week's mean of 70 bpm. Average watch distance during this interval was 1822 m/hr. Total distance on the watch reached 3644 m for this interval. During the interval the watch's typical active energy was 1 kcal/hr. Aggregate watch active energy for the interval was 2 kcal.",
+    "window_end": 132,
+    "window_start": 130
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     16,
+     5,
+     6,
+     4,
+     3
+    ],
+    "label": "stationary_hiit",
+    "text": "The interval hour 153 to 154 involved stationary HIIT training with a mean heart rate of 119 bpm, with elevated heart rate during this period. heart rate averaged 49 bpm higher than the week's mean of 70bpm. Mean watch active energy during the interval came to 1 kcal/hr. The watch accumulated 1 kcal of active energy during this stretch. The interval's average watch distance was 283 m/hr. Across that interval, the watch recorded 283 m in total distance. Watch step count averaged 382 steps/hr over this period. The watch tallied 382 steps for this interval.",
+    "window_end": 154,
+    "window_start": 153
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     14,
+     5,
+     6,
+     4,
+     3
+    ],
+    "label": "stationary_strength",
+    "text": "The interval hour 84 to 85 involved traditional strength training where the heart rate averaged near 118 bpm, as the heart rate ran high. heart rate was 48 bpm over the week's mean of 70bpm. Average watch-recorded active energy during this stretch was 1 kcal/hr. Total watch-recorded active energy for this stretch was 1 kcal. Mean watch-tracked distance during this period came to 524 m/hr. The interval's total watch distance reached 524 m. Mean watch-tracked step count during this period came to 708 steps/hr. Combined watch steps for this period reached 708.",
+    "window_end": 85,
+    "window_start": 84
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     11,
+     5,
+     4,
+     6,
+     3
+    ],
+    "label": "cardio_running",
+    "text": "The interval hour 31 to 33 was running with a mean heart rate reading of 115 bpm, peaking near 117 bpm, as heart rate ran elevated through the period. heart rate during this period was 45 bpm above the week's average of 70 bpm. Mean watch distance for this stretch was 49 m/hr. Total watch distance for the period reached 99 m. The watch averaged active energy readings of 1 kcal/hr over the interval. Watch logs sum to 2 kcal of active energy for this stretch. Mean watch step count during the interval came to 2567 steps/hr. The interval's total watch steps reached 5133.",
+    "window_end": 33,
+    "window_start": 31
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     10,
+     5,
+     4,
+     6
+    ],
+    "label": "cardio_cycling",
+    "text": "The interval hour 115 to 116 was cycling with mean heart rate sitting at 116 bpm, during a phase of elevated heart rate. heart rate ran higher than the week's mean of 70 bpm by 47 bpm. The interval's average watch distance was 478 m/hr. The watch totaled 478 m of distance during this interval. The watch's average active energy reading during this interval was 1 kcal/hr. Watch active energy added up to 1 kcal over this interval.",
+    "window_end": 116,
+    "window_start": 115
+   }
+  ],
+  "channel_names": [
+   "hk_iphone:HKQuantityTypeIdentifierStepCount",
+   "hk_iphone:HKQuantityTypeIdentifierDistanceWalkingRunning",
+   "hk_iphone:HKQuantityTypeIdentifierFlightsClimbed",
+   "hk_watch:HKQuantityTypeIdentifierStepCount",
+   "hk_watch:HKQuantityTypeIdentifierDistanceWalkingRunning",
+   "hk_watch:HKQuantityTypeIdentifierHeartRate",
+   "hk_watch:HKQuantityTypeIdentifierActiveEnergyBurned",
+   "sleep:asleep",
+   "sleep:inbed",
+   "workout:HKWorkoutActivityTypeWalking",
+   "workout:HKWorkoutActivityTypeCycling",
+   "workout:HKWorkoutActivityTypeRunning",
+   "workout:HKWorkoutActivityTypeOther",
+   "workout:HKWorkoutActivityTypeMixedMetabolicCardioTraining",
+   "workout:HKWorkoutActivityTypeTraditionalStrengthTraining",
+   "workout:HKWorkoutActivityTypeElliptical",
+   "workout:HKWorkoutActivityTypeHighIntensityIntervalTraining",
+   "workout:HKWorkoutActivityTypeFunctionalStrengthTraining",
+   "workout:HKWorkoutActivityTypeYoga"
+  ],
+  "channel_variance": [
+   313651.34375,
+   176428.890625,
+   0.402494341135025,
+   440883.9375,
+   189991.9375,
+   174.01376342773438,
+   0.025439564138650894,
+   0.2222222089767456,
+   0.234375,
+   0.005916949361562729,
+   0.005916949361562729,
+   0.011763039045035839,
+   0.011763039045035839,
+   0.0,
+   0.005916948430240154,
+   0.0,
+   0.005916949827224016,
+   0.0,
+   0.005916949827224016
+  ],
+  "date": "2026-01-05",
+  "display_names": [
+   "iPhone step count",
+   "iPhone distance",
+   "flights climbed (iPhone)",
+   "Apple Watch step count",
+   "Apple Watch distance",
+   "heart rate",
+   "active energy",
+   "asleep",
+   "inbed",
+   "walking",
+   "cycling",
+   "running",
+   "other activity",
+   "mixed metabolic cardio training",
+   "traditional strength training",
+   "elliptical",
+   "high intensity interval training",
+   "functional strength training",
+   "yoga"
+  ],
+  "has_any_data": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "row_id": "mhc_weekly:synthetic-user-a:2026-01-05",
+  "total_nonwear_minutes": null,
+  "units": [
+   "steps/hr",
+   "m/hr",
+   "count/hr",
+   "steps/hr",
+   "m/hr",
+   "bpm",
+   "kcal/hr",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "user_id": "synthetic-user-a",
+  "values": {
+   "nan_per_channel": [
+    0,
+    0,
+    0,
+    4,
+    4,
+    4,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sha256": "737d92a49d4faa5e3511200af79e810f9337738668039e532ec43d088d22438a",
+   "shape": [
+    19,
+    168
+   ]
+  },
+  "wear_pct": null
+ },
+ {
+  "annotations": [
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "iPhone step count briefly spiked across hours 61 and 131.",
+    "window_end": 131,
+    "window_start": 61
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "iPhone step count was consistently increasing from hour 0 to 16.",
+    "window_end": 15,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "Over hour 108 to 145, iPhone step count was decreasing.",
+    "window_end": 144,
+    "window_start": 108
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "iPhone step count kept increasing over hour 96 to 109.",
+    "window_end": 108,
+    "window_start": 96
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "Across hour 39 to 57, iPhone step count was decreasing.",
+    "window_end": 56,
+    "window_start": 39
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "Throughout hour 72 to 89, iPhone step count was increasing.",
+    "window_end": 88,
+    "window_start": 72
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "iPhone step count continued increasing from hour 24 to 40.",
+    "window_end": 39,
+    "window_start": 24
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "iPhone step count continued increasing throughout hour 144 to 165.",
+    "window_end": 164,
+    "window_start": 144
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "Notable peaks in iPhone distance occurred at hours 61 and 131.",
+    "window_end": 131,
+    "window_start": 61
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "iPhone distance sustained its increasing drift between hour 0 and 16.",
+    "window_end": 15,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "iPhone distance was decreasing between hour 108 and 145.",
+    "window_end": 144,
+    "window_start": 108
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "iPhone distance was clearly increasing from hour 96 to 109.",
+    "window_end": 108,
+    "window_start": 96
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "iPhone distance maintained its decreasing pattern from hour 39 to 57.",
+    "window_end": 56,
+    "window_start": 39
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "Hour 72 to 89 saw iPhone distance increasing.",
+    "window_end": 88,
+    "window_start": 72
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "iPhone distance stayed on its increasing trajectory from hour 24 to 40.",
+    "window_end": 39,
+    "window_start": 24
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "iPhone distance kept increasing from hour 144 to 165.",
+    "window_end": 164,
+    "window_start": 144
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     2
+    ],
+    "label": null,
+    "text": "Flights climbed (iPhone) exhibits spike activity at hours 127, 158, 16, 39, 86, 114, 134, 153, 7, and 20.",
+    "window_end": 158,
+    "window_start": 7
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Brief surges in Apple Watch step count were seen at hours 61, 131, 18, and 32.",
+    "window_end": 131,
+    "window_start": 18
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Apple Watch step count kept decreasing over hour 108 to 145.",
+    "window_end": 144,
+    "window_start": 108
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Apple Watch step count was consistently increasing from hour 0 to 16.",
+    "window_end": 15,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Apple Watch step count continued decreasing from hour 36 to 56.",
+    "window_end": 55,
+    "window_start": 36
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Across hour 73 to 88, Apple Watch step count was increasing.",
+    "window_end": 87,
+    "window_start": 73
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Throughout hour 95 to 109, Apple Watch step count was increasing.",
+    "window_end": 108,
+    "window_start": 95
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Over hour 144 to 164, Apple Watch step count was increasing.",
+    "window_end": 163,
+    "window_start": 144
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Notable peaks in Apple Watch distance occurred at hours 61 and 131.",
+    "window_end": 131,
+    "window_start": 61
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance sustained its decreasing drift between hour 15 and 26.",
+    "window_end": 25,
+    "window_start": 15
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance was decreasing between hour 108 and 145.",
+    "window_end": 144,
+    "window_start": 108
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance held its increasing course from hour 0 to 16.",
+    "window_end": 15,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance stayed on its increasing trajectory from hour 25 to 40.",
+    "window_end": 39,
+    "window_start": 25
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance maintained its decreasing pattern from hour 39 to 56.",
+    "window_end": 55,
+    "window_start": 39
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Hour 73 to 88 saw Apple Watch distance increasing.",
+    "window_end": 87,
+    "window_start": 73
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance was clearly increasing from hour 95 to 109.",
+    "window_end": 108,
+    "window_start": 95
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance kept increasing from hour 144 to 164.",
+    "window_end": 163,
+    "window_start": 144
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "Several significant peaks in heart rate appeared at hours 130, 84, 31, 153, 115, 65, and 18.",
+    "window_end": 153,
+    "window_start": 18
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "Heart rate was steadily increasing between hour 0 and 16.",
+    "window_end": 15,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "Heart rate was gradually decreasing from hour 36 to 55.",
+    "window_end": 54,
+    "window_start": 36
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "Heart rate continued decreasing from hour 132 to 148.",
+    "window_end": 147,
+    "window_start": 132
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "Heart rate was consistently decreasing from hour 84 to 100.",
+    "window_end": 99,
+    "window_start": 84
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "Active energy continued increasing throughout hour 51 to 64.",
+    "window_end": 63,
+    "window_start": 51
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "Active energy kept increasing over hour 0 to 16.",
+    "window_end": 15,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "Active energy held its decreasing course from hour 132 to 148.",
+    "window_end": 147,
+    "window_start": 132
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "Over hour 36 to 52, active energy was decreasing.",
+    "window_end": 51,
+    "window_start": 36
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "From hour 84 until 100, active energy was decreasing.",
+    "window_end": 99,
+    "window_start": 84
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "Asleep interval ran from hour 0 to 7.",
+    "window_end": 7,
+    "window_start": 0
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "Between hour 23 and 31, the user experienced asleep.",
+    "window_end": 31,
+    "window_start": 23
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "Asleep occurred from hour 47 to 55.",
+    "window_end": 55,
+    "window_start": 47
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "The hours 71 through 79 contained asleep.",
+    "window_end": 79,
+    "window_start": 71
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "A stretch of asleep spanned hour 95 to 103.",
+    "window_end": 103,
+    "window_start": 95
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "Asleep was logged from hour 119 to 127.",
+    "window_end": 127,
+    "window_start": 119
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "A continuous asleep period lasted from hour 143 to 151.",
+    "window_end": 151,
+    "window_start": 143
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "From hour 0 until 7, inbed was present.",
+    "window_end": 7,
+    "window_start": 0
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "The user had inbed from hour 22 to 31.",
+    "window_end": 31,
+    "window_start": 22
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "Inbed was detected from hour 46 to 55.",
+    "window_end": 55,
+    "window_start": 46
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "An interval of inbed ran between hour 70 and 79.",
+    "window_end": 79,
+    "window_start": 70
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "Inbed extended from hour 94 to 103.",
+    "window_end": 103,
+    "window_start": 94
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "Over hour 118-127, inbed was observed.",
+    "window_end": 127,
+    "window_start": 118
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "Inbed took place from hour 142 to 151.",
+    "window_end": 151,
+    "window_start": 142
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     5
+    ],
+    "label": "sleep_asleep",
+    "text": "Asleep from hour 0 to 7 where the heart rate averaged near 57 bpm, with heart rate reaching 61 bpm at its highest. The heart rate during this interval was 13 bpm lower than the week's mean of 70 bpm.",
+    "window_end": 7,
+    "window_start": 0
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     5
+    ],
+    "label": "sleep_asleep",
+    "text": "The user spent hour 23 to 31 asleep with average heart rate of 59 bpm, topping 61 bpm during the interval. Below the week's mean of 70 bpm, heart rate ran by 10 bpm.",
+    "window_end": 31,
+    "window_start": 23
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     5
+    ],
+    "label": "sleep_asleep",
+    "text": "A spell of being asleep ran from hour 47 to 55 with the heart rate reading near 58 bpm on average, with heart rate maxing at 60 bpm. Compared to the week's 70 bpm mean, heart rate ran 11 bpm cooler.",
+    "window_end": 55,
+    "window_start": 47
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     5
+    ],
+    "label": "sleep_asleep",
+    "text": "Being asleep occupied hour 71 through 79 with a mean heart rate of 58 bpm, with a high of 62 bpm. Below the week's mean of 70 bpm, heart rate ran by 12 bpm.",
+    "window_end": 79,
+    "window_start": 71
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     5
+    ],
+    "label": "sleep_asleep",
+    "text": "The hours 95 to 103 were spent asleep with a mean heart rate reading of 56 bpm, with heart rate maxing at 60 bpm. The heart rate during this interval was 13 bpm lower than the week's mean of 70 bpm.",
+    "window_end": 103,
+    "window_start": 95
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     5
+    ],
+    "label": "sleep_asleep",
+    "text": "Asleep occurred from hour 119 to 127 averaging a heart rate of 58 bpm, peaking near 61 bpm. Over this interval the heart rate was 11 bpm below the week's mean of 70 bpm.",
+    "window_end": 127,
+    "window_start": 119
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     5
+    ],
+    "label": "sleep_asleep",
+    "text": "From hour 143 to 151, the recording shows asleep where heart rate held an average of 57 bpm, reaching 59 bpm at peak. Versus the week's mean of 70 bpm, heart rate was reduced by 13 bpm.",
+    "window_end": 151,
+    "window_start": 143
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     5,
+     4,
+     3
+    ],
+    "label": "sleep_asleep",
+    "text": "The user was asleep for hour 167 to 168 and an average heart rate of 58 bpm. heart rate averaged 11 bpm lower than the week's mean of 70 bpm. No locomotor activity occurred during this sleep period.",
+    "window_end": 168,
+    "window_start": 167
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8,
+     5
+    ],
+    "label": "sleep_inbed",
+    "text": "In bed from hour 0 to 7 where the heart rate averaged near 57 bpm, with heart rate reaching 61 bpm at its highest. The heart rate during this interval was 13 bpm lower than the week's mean of 70 bpm.",
+    "window_end": 7,
+    "window_start": 0
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8,
+     5
+    ],
+    "label": "sleep_inbed",
+    "text": "The user spent hour 22 to 31 in bed averaging 60 bpm for heart rate, with peak heart rate at 69 bpm. Compared to the week's 70 bpm mean, heart rate ran 9 bpm cooler.",
+    "window_end": 31,
+    "window_start": 22
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8,
+     5
+    ],
+    "label": "sleep_inbed",
+    "text": "A spell of being in bed ran from hour 46 to 55 averaging a heart rate value around 60 bpm, reaching a peak heart rate of 71 bpm. Compared to the week's 70 bpm mean, heart rate ran 10 bpm cooler.",
+    "window_end": 55,
+    "window_start": 46
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8,
+     5
+    ],
+    "label": "sleep_inbed",
+    "text": "Being in bed occupied hour 70 through 79 with a mean heart rate of 59 bpm, at a maximum of 68 bpm. heart rate ran 10 bpm below the week's mean of 70 bpm.",
+    "window_end": 79,
+    "window_start": 70
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8,
+     5
+    ],
+    "label": "sleep_inbed",
+    "text": "The hours 94 to 103 were spent in bed where the typical heart rate sat near 59 bpm, where heart rate hit 75 bpm. The interval saw heart rate run 10 bpm below the week's mean of 70 bpm.",
+    "window_end": 103,
+    "window_start": 94
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8,
+     5
+    ],
+    "label": "sleep_inbed",
+    "text": "In bed occurred from hour 118 to 127 with a mean heart rate of 60 bpm, with a peak value of 76 bpm. heart rate fell short of the week's mean of 70 bpm by 9 bpm.",
+    "window_end": 127,
+    "window_start": 118
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8,
+     5
+    ],
+    "label": "sleep_inbed",
+    "text": "From hour 142 to 151, the recording shows in bed with a mean heart rate of 59 bpm, with a high of 71 bpm. This stretch's heart rate fell below the week's mean of 70 bpm by 11 bpm.",
+    "window_end": 151,
+    "window_start": 142
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8,
+     5
+    ],
+    "label": "sleep_inbed",
+    "text": "The user was in bed for hour 166 to 168 with the heart rate averaging 64 bpm, with a peak heart rate of 69 bpm. heart rate was depressed 6 bpm below the week's mean of 70 bpm.",
+    "window_end": 168,
+    "window_start": 166
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "Awake-in-bed activity was logged from hour 22 to 23.",
+    "window_end": 23,
+    "window_start": 22
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "The user spent hour 46 to 47 awake in bed.",
+    "window_end": 47,
+    "window_start": 46
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "A spell of being in bed but awake ran from hour 70 to 71.",
+    "window_end": 71,
+    "window_start": 70
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "Being awake in bed occupied hour 94 through 95.",
+    "window_end": 95,
+    "window_start": 94
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "The hours 118 to 119 were spent awake in bed.",
+    "window_end": 119,
+    "window_start": 118
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "Wakeful in-bed time occurred from hour 142 to 143.",
+    "window_end": 143,
+    "window_start": 142
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "From hour 166 to 167, the recording shows in-bed wakefulness.",
+    "window_end": 167,
+    "window_start": 166
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     9,
+     5,
+     4,
+     3,
+     6
+    ],
+    "label": "walking",
+    "text": "Walking was logged from hour 18 to 19 with mean heart rate sitting at 116 bpm, with raised heart rate across this interval. heart rate averaged 46 bpm higher than the week's mean of 70 bpm. Throughout this stretch the watch's mean distance was 324 m/hr. Across that interval, the watch recorded 324 m in total distance. During this period the watch averaged 2938 steps/hr of steps. The watch's cumulative steps for the interval were 2938. For this interval the watch's average active energy was 1 kcal/hr. Across that interval, the watch recorded 1 kcal of active energy.",
+    "window_end": 19,
+    "window_start": 18
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     18,
+     5,
+     6,
+     4,
+     3
+    ],
+    "label": "mind_body_yoga",
+    "text": "Yoga was logged from hour 65 to 66 with mean heart rate sitting at 114 bpm, as the heart rate ran high. Relative to the week's mean of 70 bpm, heart rate ran 44 bpm higher. Average watch active energy during this interval was 1 kcal/hr. Across the interval the watch counted 1 kcal of active energy. The watch recorded an average distance of 278 m/hr during this period. Total watch-recorded distance for this stretch was 278 m. The watch reported an average step count of 376 steps/hr during this time. Watch steps added up to 376 over this interval.",
+    "window_end": 66,
+    "window_start": 65
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     12,
+     5,
+     4,
+     6
+    ],
+    "label": "other_activity",
+    "text": "Another workout was logged from hour 130 to 132 where average heart rate was about 118 bpm, peaking at 120 bpm, indicating raised heart rate for this period. heart rate ran higher than the week's mean of 70 bpm by 49 bpm. Mean watch-tracked distance during this period came to 1533 m/hr. Across that interval, the watch recorded 3065 m in total distance. Watch-recorded active energy averaged 1 kcal/hr for this stretch. Total watch-recorded active energy for this stretch was 2 kcal.",
+    "window_end": 132,
+    "window_start": 130
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     16,
+     5,
+     6,
+     4,
+     3
+    ],
+    "label": "stationary_hiit",
+    "text": "Stationary HIIT training was logged from hour 153 to 154 with mean heart rate sitting at 119 bpm, with the heart rate running high through the interval. Versus the week's mean of 70bpm, heart rate was elevated by 49 bpm. Throughout this stretch the watch's mean active energy was 1 kcal/hr. Watch active energy added up to 1 kcal over this interval. The watch logged a mean distance of 40 m/hr across the interval. The watch accumulated 40 m of distance during this stretch. Throughout this stretch the watch's mean step count was 55 steps/hr. The watch's cumulative steps for the interval were 55.",
+    "window_end": 154,
+    "window_start": 153
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     14,
+     5,
+     6,
+     4,
+     3
+    ],
+    "label": "stationary_strength",
+    "text": "Traditional strength training was logged from hour 84 to 85 where the typical heart rate sat near 118 bpm, with heart rate consistently elevated. heart rate was 48 bpm over the week's mean of 70bpm. Watch active energy averaged 1 kcal/hr over this period. Total watch-recorded active energy for this stretch was 1 kcal. Average watch distance during this interval was 303 m/hr. Across this period the watch logged 303 m of distance. The watch reported an average step count of 409 steps/hr during this time. Combined watch steps for this period reached 409.",
+    "window_end": 85,
+    "window_start": 84
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     11,
+     5,
+     4,
+     6,
+     3
+    ],
+    "label": "cardio_running",
+    "text": "Running was logged from hour 31 to 33 with the heart rate centering on 116 bpm, with heart rate consistently elevated. heart rate was elevated 46 bpm above the week's mean of 70 bpm. During the interval the watch's typical distance was 103 m/hr. Combined watch distance for this period reached 103 m. The watch's average active energy reading during this interval was 1 kcal/hr. Sum of watch active energy over this period was 2 kcal. On average the watch tracked 2569 steps/hr of steps during this period. The interval's total watch steps reached 5139.",
+    "window_end": 33,
+    "window_start": 31
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     10,
+     5,
+     4,
+     6
+    ],
+    "label": "cardio_cycling",
+    "text": "Cycling was logged from hour 115 to 116 with the heart rate centering on 116 bpm, as the heart rate ran high. The heart rate was 46 bpm higher than the week's mean of 70 bpm. The watch recorded an average distance of 203 m/hr during this period. Combined watch distance for this period reached 203 m. The watch recorded an average active energy of 1 kcal/hr during this period. Across the interval the watch counted 1 kcal of active energy.",
+    "window_end": 116,
+    "window_start": 115
+   }
+  ],
+  "channel_names": [
+   "hk_iphone:HKQuantityTypeIdentifierStepCount",
+   "hk_iphone:HKQuantityTypeIdentifierDistanceWalkingRunning",
+   "hk_iphone:HKQuantityTypeIdentifierFlightsClimbed",
+   "hk_watch:HKQuantityTypeIdentifierStepCount",
+   "hk_watch:HKQuantityTypeIdentifierDistanceWalkingRunning",
+   "hk_watch:HKQuantityTypeIdentifierHeartRate",
+   "hk_watch:HKQuantityTypeIdentifierActiveEnergyBurned",
+   "sleep:asleep",
+   "sleep:inbed",
+   "workout:HKWorkoutActivityTypeWalking",
+   "workout:HKWorkoutActivityTypeCycling",
+   "workout:HKWorkoutActivityTypeRunning",
+   "workout:HKWorkoutActivityTypeOther",
+   "workout:HKWorkoutActivityTypeMixedMetabolicCardioTraining",
+   "workout:HKWorkoutActivityTypeTraditionalStrengthTraining",
+   "workout:HKWorkoutActivityTypeElliptical",
+   "workout:HKWorkoutActivityTypeHighIntensityIntervalTraining",
+   "workout:HKWorkoutActivityTypeFunctionalStrengthTraining",
+   "workout:HKWorkoutActivityTypeYoga"
+  ],
+  "channel_variance": [
+   211005.046875,
+   118690.34375,
+   0.4977324306964874,
+   343694.96875,
+   128884.2890625,
+   173.7437286376953,
+   0.025994377210736275,
+   0.2222222089767456,
+   0.234375,
+   0.005916949361562729,
+   0.005916949361562729,
+   0.011763039045035839,
+   0.011763039045035839,
+   0.0,
+   0.005916948430240154,
+   0.0,
+   0.005916949827224016,
+   0.0,
+   0.005916949827224016
+  ],
+  "date": "2026-01-12",
+  "display_names": [
+   "iPhone step count",
+   "iPhone distance",
+   "flights climbed (iPhone)",
+   "Apple Watch step count",
+   "Apple Watch distance",
+   "heart rate",
+   "active energy",
+   "asleep",
+   "inbed",
+   "walking",
+   "cycling",
+   "running",
+   "other activity",
+   "mixed metabolic cardio training",
+   "traditional strength training",
+   "elliptical",
+   "high intensity interval training",
+   "functional strength training",
+   "yoga"
+  ],
+  "has_any_data": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "row_id": "mhc_weekly:synthetic-user-b:2026-01-12",
+  "total_nonwear_minutes": null,
+  "units": [
+   "steps/hr",
+   "m/hr",
+   "count/hr",
+   "steps/hr",
+   "m/hr",
+   "bpm",
+   "kcal/hr",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "user_id": "synthetic-user-b",
+  "values": {
+   "nan_per_channel": [
+    0,
+    0,
+    0,
+    4,
+    4,
+    4,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sha256": "e2111a59f060fad42b667aa08870be7d91f9ccf1b7e82948ea7a63cab0a20fee",
+   "shape": [
+    19,
+    168
+   ]
+  },
+  "wear_pct": null
+ },
+ {
+  "annotations": [
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "Brief surges in iPhone step count were seen at hours 61 and 131.",
+    "window_end": 131,
+    "window_start": 61
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "iPhone step count kept decreasing over hour 110 to 145.",
+    "window_end": 144,
+    "window_start": 110
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "iPhone step count was gradually increasing from hour 0 to 17.",
+    "window_end": 16,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "iPhone step count was consistently increasing from hour 24 to 42.",
+    "window_end": 41,
+    "window_start": 24
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "Across hour 72 to 89, iPhone step count was increasing.",
+    "window_end": 88,
+    "window_start": 72
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "Throughout hour 96 to 111, iPhone step count was increasing.",
+    "window_end": 110,
+    "window_start": 96
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "iPhone step count continued decreasing from hour 41 to 57.",
+    "window_end": 56,
+    "window_start": 41
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "Over hour 144 to 165, iPhone step count was increasing.",
+    "window_end": 164,
+    "window_start": 144
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "iPhone distance shows multiple spikes at hours 61 and 131.",
+    "window_end": 131,
+    "window_start": 61
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "iPhone distance was clearly decreasing from hour 110 to 145.",
+    "window_end": 144,
+    "window_start": 110
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "iPhone distance held its increasing course from hour 0 to 17.",
+    "window_end": 16,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "iPhone distance sustained its increasing drift between hour 24 and 42.",
+    "window_end": 41,
+    "window_start": 24
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "iPhone distance maintained its increasing pattern from hour 72 to 89.",
+    "window_end": 88,
+    "window_start": 72
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "Hour 96 to 111 saw iPhone distance increasing.",
+    "window_end": 110,
+    "window_start": 96
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "iPhone distance stayed on its decreasing trajectory from hour 41 to 57.",
+    "window_end": 56,
+    "window_start": 41
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "iPhone distance was increasing between hour 144 and 165.",
+    "window_end": 164,
+    "window_start": 144
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     2
+    ],
+    "label": null,
+    "text": "A series of spikes in flights climbed (iPhone) was detected at hours 158, 15, 166, 19, 138, 56, 115, 42, 65, and 79.",
+    "window_end": 166,
+    "window_start": 15
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Apple Watch step count registered peak events at hours 61, 131, 18, and 32.",
+    "window_end": 131,
+    "window_start": 18
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Throughout hour 110 to 147, Apple Watch step count was decreasing.",
+    "window_end": 146,
+    "window_start": 110
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Apple Watch step count was gradually increasing from hour 0 to 16.",
+    "window_end": 15,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Apple Watch step count was consistently decreasing from hour 36 to 56.",
+    "window_end": 55,
+    "window_start": 36
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Apple Watch step count continued increasing from hour 72 to 89.",
+    "window_end": 88,
+    "window_start": 72
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Apple Watch step count kept increasing over hour 146 to 164.",
+    "window_end": 163,
+    "window_start": 146
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Across hour 95 to 111, Apple Watch step count was increasing.",
+    "window_end": 110,
+    "window_start": 95
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Spike events in Apple Watch distance recorded at hours 61 and 131.",
+    "window_end": 131,
+    "window_start": 61
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Hour 110 to 147 saw Apple Watch distance decreasing.",
+    "window_end": 146,
+    "window_start": 110
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "From hour 0 until 17, Apple Watch distance was increasing.",
+    "window_end": 16,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance sustained its decreasing drift between hour 41 and 56.",
+    "window_end": 55,
+    "window_start": 41
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance held its increasing course from hour 24 to 42.",
+    "window_end": 41,
+    "window_start": 24
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance stayed on its increasing trajectory from hour 72 to 89.",
+    "window_end": 88,
+    "window_start": 72
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance was clearly increasing from hour 146 to 164.",
+    "window_end": 163,
+    "window_start": 146
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Apple Watch distance maintained its increasing pattern from hour 95 to 111.",
+    "window_end": 110,
+    "window_start": 95
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "From hour 0 to 16, active energy was increasing.",
+    "window_end": 15,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "Active energy was gradually increasing from hour 50 to 64.",
+    "window_end": 63,
+    "window_start": 50
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "Active energy continued decreasing from hour 132 to 148.",
+    "window_end": 147,
+    "window_start": 132
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "Active energy was steadily decreasing between hour 36 and 51.",
+    "window_end": 50,
+    "window_start": 36
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "Active energy was consistently decreasing from hour 84 to 100.",
+    "window_end": 99,
+    "window_start": 84
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "Asleep was active from hour 0 to 7.",
+    "window_end": 7,
+    "window_start": 0
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "Asleep interval ran from hour 23 to 31.",
+    "window_end": 31,
+    "window_start": 23
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "Between hour 47 and 55, the user experienced asleep.",
+    "window_end": 55,
+    "window_start": 47
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "Asleep occurred from hour 71 to 79.",
+    "window_end": 79,
+    "window_start": 71
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "The hours 95 through 103 contained asleep.",
+    "window_end": 103,
+    "window_start": 95
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "A stretch of asleep spanned hour 119 to 127.",
+    "window_end": 127,
+    "window_start": 119
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "label": null,
+    "text": "Asleep was logged from hour 143 to 151.",
+    "window_end": 151,
+    "window_start": 143
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "A continuous inbed period lasted from hour 0 to 7.",
+    "window_end": 7,
+    "window_start": 0
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "From hour 22 until 31, inbed was present.",
+    "window_end": 31,
+    "window_start": 22
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "The user had inbed from hour 46 to 55.",
+    "window_end": 55,
+    "window_start": 46
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "Inbed was detected from hour 70 to 79.",
+    "window_end": 79,
+    "window_start": 70
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "An interval of inbed ran between hour 94 and 103.",
+    "window_end": 103,
+    "window_start": 94
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "Inbed extended from hour 118 to 127.",
+    "window_end": 127,
+    "window_start": 118
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     8
+    ],
+    "label": null,
+    "text": "Over hour 142-151, inbed was observed.",
+    "window_end": 151,
+    "window_start": 142
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7
+    ],
+    "label": "sleep_asleep",
+    "text": "From hour 0 until 7, the user was asleep.",
+    "window_end": 7,
+    "window_start": 0
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7
+    ],
+    "label": "sleep_asleep",
+    "text": "Asleep from hour 23 to 31.",
+    "window_end": 31,
+    "window_start": 23
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7
+    ],
+    "label": "sleep_asleep",
+    "text": "The user spent hour 47 to 55 asleep.",
+    "window_end": 55,
+    "window_start": 47
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7
+    ],
+    "label": "sleep_asleep",
+    "text": "A spell of being asleep ran from hour 71 to 79.",
+    "window_end": 79,
+    "window_start": 71
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     4,
+     3
+    ],
+    "label": "sleep_asleep",
+    "text": "Being asleep occupied hour 95 through 103 The person was stationary during this sleep interval.",
+    "window_end": 103,
+    "window_start": 95
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7
+    ],
+    "label": "sleep_asleep",
+    "text": "The hours 119 to 127 were spent asleep.",
+    "window_end": 127,
+    "window_start": 119
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7
+    ],
+    "label": "sleep_asleep",
+    "text": "Asleep occurred from hour 143 to 151.",
+    "window_end": 151,
+    "window_start": 143
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7
+    ],
+    "label": "sleep_asleep",
+    "text": "From hour 167 to 168, the recording shows asleep.",
+    "window_end": 168,
+    "window_start": 167
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8
+    ],
+    "label": "sleep_inbed",
+    "text": "From hour 0 until 7, the user was in bed.",
+    "window_end": 7,
+    "window_start": 0
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8
+    ],
+    "label": "sleep_inbed",
+    "text": "In bed from hour 22 to 31.",
+    "window_end": 31,
+    "window_start": 22
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8
+    ],
+    "label": "sleep_inbed",
+    "text": "The user spent hour 46 to 55 in bed.",
+    "window_end": 55,
+    "window_start": 46
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8
+    ],
+    "label": "sleep_inbed",
+    "text": "A spell of being in bed ran from hour 70 to 79.",
+    "window_end": 79,
+    "window_start": 70
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8
+    ],
+    "label": "sleep_inbed",
+    "text": "Being in bed occupied hour 94 through 103.",
+    "window_end": 103,
+    "window_start": 94
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8
+    ],
+    "label": "sleep_inbed",
+    "text": "The hours 118 to 127 were spent in bed.",
+    "window_end": 127,
+    "window_start": 118
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8
+    ],
+    "label": "sleep_inbed",
+    "text": "In bed occurred from hour 142 to 151.",
+    "window_end": 151,
+    "window_start": 142
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     8
+    ],
+    "label": "sleep_inbed",
+    "text": "From hour 166 to 168, the recording shows in bed.",
+    "window_end": 168,
+    "window_start": 166
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "From hour 22 until 23, the user lay in bed without sleeping.",
+    "window_end": 23,
+    "window_start": 22
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "Awake-in-bed activity was logged from hour 46 to 47.",
+    "window_end": 47,
+    "window_start": 46
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "The user spent hour 70 to 71 awake in bed.",
+    "window_end": 71,
+    "window_start": 70
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "A spell of being in bed but awake ran from hour 94 to 95.",
+    "window_end": 95,
+    "window_start": 94
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "Being awake in bed occupied hour 118 through 119.",
+    "window_end": 119,
+    "window_start": 118
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "The hours 142 to 143 were spent awake in bed.",
+    "window_end": 143,
+    "window_start": 142
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     7,
+     8
+    ],
+    "label": "in_bed_not_sleeping",
+    "text": "Wakeful in-bed time occurred from hour 166 to 167.",
+    "window_end": 167,
+    "window_start": 166
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     9,
+     4,
+     3,
+     6
+    ],
+    "label": "walking",
+    "text": "From hour 18 until 19, the user engaged in walking The watch averaged a distance reading of 405 m/hr over the interval. The watch tallied 405 m of distance for this interval. The watch's average step count reading during this interval was 3048 steps/hr. The interval's total watch steps reached 3048. Watch active energy averaged 1 kcal/hr over this period. Watch logs sum to 1 kcal of active energy for this stretch.",
+    "window_end": 19,
+    "window_start": 18
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     18,
+     6,
+     4,
+     3
+    ],
+    "label": "mind_body_yoga",
+    "text": "From hour 65 until 66, the user engaged in yoga Average watch-recorded active energy during this stretch was 1 kcal/hr. Total watch active energy for the period reached 1 kcal. During this period the watch averaged 415 m/hr of distance. Combined watch distance for this period reached 415 m. Throughout this stretch the watch's mean step count was 561 steps/hr. The watch tallied 561 steps for this interval.",
+    "window_end": 66,
+    "window_start": 65
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     12,
+     4,
+     6
+    ],
+    "label": "other_activity",
+    "text": "From hour 130 until 132, the user engaged in another workout The watch averaged a distance reading of 1663 m/hr over the interval. This stretch saw 3327 m of distance on the watch. The watch averaged active energy readings of 1 kcal/hr over the interval. The watch accumulated 2 kcal of active energy during this stretch.",
+    "window_end": 132,
+    "window_start": 130
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     16,
+     6,
+     4,
+     3
+    ],
+    "label": "stationary_hiit",
+    "text": "From hour 153 until 154, the user did stationary HIIT training For this interval the watch's average active energy was 1 kcal/hr. The watch accumulated 1 kcal of active energy during this stretch. Watch-recorded distance averaged 166 m/hr for this stretch. The watch totaled 166 m of distance during this interval. The watch recorded an average step count of 224 steps/hr during this period. Across the interval the watch counted 224 steps.",
+    "window_end": 154,
+    "window_start": 153
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     14,
+     6,
+     4,
+     3
+    ],
+    "label": "stationary_strength",
+    "text": "From hour 84 until 85, the user did traditional strength training Watch active energy held a mean of 1 kcal/hr for the period. This stretch saw 1 kcal of active energy on the watch. For this interval the watch's average distance was 342 m/hr. The watch summed 342 m of distance across this interval. Throughout this stretch the watch's mean step count was 462 steps/hr. Aggregate watch steps for the interval were 462.",
+    "window_end": 85,
+    "window_start": 84
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     11,
+     4,
+     6,
+     3
+    ],
+    "label": "cardio_running",
+    "text": "From hour 31 until 33, the user engaged in running Mean watch-tracked distance during this period came to 134 m/hr. The watch's cumulative distance for the interval was 134 m. Average watch active energy during this stretch reached 1 kcal/hr. Across the interval the watch counted 2 kcal of active energy. Watch step count held a mean of 2590 steps/hr for the period. Total watch-recorded steps for this stretch were 5181.",
+    "window_end": 33,
+    "window_start": 31
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     10,
+     4,
+     6
+    ],
+    "label": "cardio_cycling",
+    "text": "From hour 115 until 116, the user engaged in cycling On average the watch tracked 275 m/hr of distance during this period. Aggregate watch distance for the interval was 275 m. Watch active energy held a mean of 1 kcal/hr for the period. The watch summed 1 kcal of active energy across this interval.",
+    "window_end": 116,
+    "window_start": 115
+   }
+  ],
+  "channel_names": [
+   "hk_iphone:HKQuantityTypeIdentifierStepCount",
+   "hk_iphone:HKQuantityTypeIdentifierDistanceWalkingRunning",
+   "hk_iphone:HKQuantityTypeIdentifierFlightsClimbed",
+   "hk_watch:HKQuantityTypeIdentifierStepCount",
+   "hk_watch:HKQuantityTypeIdentifierDistanceWalkingRunning",
+   "hk_watch:HKQuantityTypeIdentifierHeartRate",
+   "hk_watch:HKQuantityTypeIdentifierActiveEnergyBurned",
+   "sleep:asleep",
+   "sleep:inbed",
+   "workout:HKWorkoutActivityTypeWalking",
+   "workout:HKWorkoutActivityTypeCycling",
+   "workout:HKWorkoutActivityTypeRunning",
+   "workout:HKWorkoutActivityTypeOther",
+   "workout:HKWorkoutActivityTypeMixedMetabolicCardioTraining",
+   "workout:HKWorkoutActivityTypeTraditionalStrengthTraining",
+   "workout:HKWorkoutActivityTypeElliptical",
+   "workout:HKWorkoutActivityTypeHighIntensityIntervalTraining",
+   "workout:HKWorkoutActivityTypeFunctionalStrengthTraining",
+   "workout:HKWorkoutActivityTypeYoga"
+  ],
+  "channel_variance": [
+   243357.46875,
+   136888.578125,
+   0.5833333134651184,
+   376976.1875,
+   149048.0625,
+   0.0,
+   0.025877004489302635,
+   0.2222222089767456,
+   0.234375,
+   0.005916949361562729,
+   0.005916949361562729,
+   0.011763039045035839,
+   0.011763039045035839,
+   0.0,
+   0.005916948430240154,
+   0.0,
+   0.005916949827224016,
+   0.0,
+   0.005916949827224016
+  ],
+  "date": "2026-01-19",
+  "display_names": [
+   "iPhone step count",
+   "iPhone distance",
+   "flights climbed (iPhone)",
+   "Apple Watch step count",
+   "Apple Watch distance",
+   "heart rate",
+   "active energy",
+   "asleep",
+   "inbed",
+   "walking",
+   "cycling",
+   "running",
+   "other activity",
+   "mixed metabolic cardio training",
+   "traditional strength training",
+   "elliptical",
+   "high intensity interval training",
+   "functional strength training",
+   "yoga"
+  ],
+  "has_any_data": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   false,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "row_id": "mhc_weekly:synthetic-user-c:2026-01-19",
+  "total_nonwear_minutes": null,
+  "units": [
+   "steps/hr",
+   "m/hr",
+   "count/hr",
+   "steps/hr",
+   "m/hr",
+   "bpm",
+   "kcal/hr",
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "user_id": "synthetic-user-c",
+  "values": {
+   "nan_per_channel": [
+    0,
+    0,
+    0,
+    4,
+    4,
+    168,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sha256": "907b4ca480fe214c7d127716cde5051b98066cfd161994a913405a5d8937cf11",
+   "shape": [
+    19,
+    168
+   ]
+  },
+  "wear_pct": null
+ }
+]

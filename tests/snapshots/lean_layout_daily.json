@@ -1,0 +1,22 @@
+{
+ "metadata": {
+  "sensortslm.schema_version": "1"
+ },
+ "schema": [
+  "row_id: string",
+  "user_id: string",
+  "date: string",
+  "values: list<item: list<item: double>>",
+  "channel_names: list<item: string>",
+  "display_names: list<item: string>",
+  "units: list<item: string>",
+  "has_any_data: list<item: bool>",
+  "channel_variance: list<item: double>",
+  "total_nonwear_minutes: double",
+  "wear_pct: double",
+  "annotations: list<item: struct<caption_type: string, text: string, channel_idxs: list<item: int64>, window_start: int64, window_end: int64, label: string>>"
+ ],
+ "shard_files": [
+  "recordings_0000.arrow"
+ ]
+}

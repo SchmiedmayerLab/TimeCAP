@@ -1,0 +1,115 @@
+{
+ "test": [],
+ "train": [
+  {
+   "answer": "Unusual iPhone step count readings were detected at minutes 870 and 965. iPhone distance peaked abruptly across minutes 870 and 965. Flights climbed (iPhone) shows multiple spikes at minutes 510, 522, 727, and 775. A series of spikes in Apple Watch step count was detected at minutes 746, 870, 965, and 441. Outlier events in Apple Watch distance were observed at minutes 870 and 965. At minutes 1098, 421, 758, and 1119, heart rate recorded successive spike events. Across minute 1280 to 1440, heart rate was decreasing. Heart rate continued increasing from minute 308 to 450. From minute 1296 until 1440, active energy was decreasing. Active energy continued decreasing throughout minute 1097 to 1224. Over minute 972 to 1098, active energy was increasing. Asleep extended from minute 0 to 420. Over minute 1380-1440, asleep was observed. Inbed took place from minute 0 to 420. From minute 1350 to 1440, the user had a period of inbed. Walking recorded within the 735-760 minute range. Running episode occurred between minute 420 and 455. Yoga was recorded between minute 1080 and 1125. A stretch of asleep took place from minute 0 to 420 where the heart rate averaged near 56 bpm, with heart rate maxing at 60 bpm. Relative to the day's mean of 69 bpm, the heart rate ran about 13 bpm lower. The sleep interval was stationary, with no movement recorded. Asleep was active across minute 1380 to 1440 where the heart rate averaged near 56 bpm, with a maximum of 59 bpm. heart rate was depressed 13 bpm below the day's mean of 69 bpm. This sleep interval involved no positional change. A stretch of in bed took place from minute 0 to 420 where the heart rate averaged near 56 bpm, with heart rate maxing at 60 bpm. Relative to the day's mean of 69 bpm, the heart rate ran about 13 bpm lower. The sleep interval was stationary, with no movement recorded. In bed was active across minute 1350 to 1440 averaging a heart rate of 61 bpm, with the highest reading at 73 bpm. The heart rate sat about 9 bpm below the day's mean of 69 bpm. In-bed wakefulness was active across minute 1350 to 1380. A session of walking took place from minute 735 to 760 averaging a heart rate value around 120 bpm, with the highest reading at 123 bpm, with the heart rate running high through the interval. Compared with the day's mean of 69 bpm, the heart rate was 51 bpm higher. The watch recorded an average distance of 43 m/min during this period. Over the full interval, the watch recorded 128 m of distance. The watch averaged a step-count reading of 127 steps/min over the interval. The watch tallied 3170 steps for this interval. During the interval the watch's typical active energy was 9 cal/min. In total, the watch logged 230 cal of active energy across the interval. A session of yoga took place from minute 1080 to 1125 with mean heart rate sitting at 120 bpm, with a maximum of 123 bpm, with elevated heart rate during this period. heart rate was 51 bpm over the day's mean of 69 bpm. The watch recorded an average active energy of 9 cal/min during this period. Across that interval, the watch recorded 415 cal of active energy. For this interval the watch's average distance was 37 m/min. Total watch-recorded distance for this stretch was 260 m. Watch step count held a mean of 50 steps/min for the period. Total watch steps for the period reached 347. A session of running took place from minute 420 to 455 where heart rate averaged at 120 bpm, with heart rate climbing to 123 bpm at its highest, with elevated heart rate during this period. heart rate ran higher than the day's mean of 69 bpm by 51 bpm. The watch averaged a distance reading of 5 m/min over the interval. The watch logged a total distance of 22 m during that time. The watch averaged active energy readings of 9 cal/min over the interval. Across that interval, the watch recorded 322 cal of active energy. During the interval the watch's typical step count was 121 steps/min. Watch steps added up to 4229 over this interval.<eos>",
+   "post_prompt": "Generate a detailed caption for this day of sensor data, describing the person's activity, sleep, and physiological patterns as accurately as possible.",
+   "pre_prompt": "You are an expert in wearable sensor time series analysis.",
+   "time_series": {
+    "nan_per_channel": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sha256": "1345a90b2841eb9ae42765f02a4f1a673f47aa5d84f3757a31377a3131e4797a",
+    "shape": [
+     19,
+     1440
+    ]
+   },
+   "time_series_text": [
+    "The following is the iPhone step count in steps/min, it has mean 3.9917 and std 13.6786:",
+    "The following is the iPhone distance in m/min, it has mean 3.0337 and std 10.3957:",
+    "The following is the flights climbed (iPhone) in count/min, it has mean 0.0132 and std 0.1141:",
+    "The following is the Apple Watch step count in steps/min, it has mean 9.1514 and std 27.7317:",
+    "The following is the Apple Watch distance in m/min, it has mean 3.1136 and std 10.6693:",
+    "The following is the heart rate in bpm, it has mean 69.1588 and std 15.8678:",
+    "The following is the active energy in cal/min, it has mean 1.5165 and std 2.1911:",
+    "The following is a per-minute binary mask for asleep (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for inbed (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for walking (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for cycling (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for running (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for other activity (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for mixed metabolic cardio training (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for traditional strength training (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for elliptical (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for high intensity interval training (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for functional strength training (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for yoga (1 = active, 0 = inactive or nonwear):"
+   ]
+  }
+ ],
+ "validation": [
+  {
+   "answer": "Localized iPhone step count anomalies occurred at minutes 870 and 965. Unusual iPhone distance readings were detected at minutes 870 and 965. Flights climbed (iPhone) peaked abruptly across minutes 535, 567, 595, and 681. Apple Watch step count shows multiple spikes at minutes 870, 753, 965, and 454. A series of spikes in Apple Watch distance was detected at minutes 870 and 965. Multiple sharp deviations in heart rate were logged at minutes 1089, 436, 742, and 1112. Heart rate was gradually decreasing from minute 1280 to 1440. Active energy kept decreasing over minute 1296 to 1440. Throughout minute 1082 to 1224, active energy was decreasing. Across minute 972 to 1083, active energy was increasing. Asleep was detected from minute 0 to 420. An interval of asleep ran between minute 1380 and 1440. Inbed extended from minute 0 to 420. Over minute 1350-1440, inbed was observed. Walking took place from minute 735 to 760. From minute 420 to 455, the user had a period of running. Yoga recorded within the 1080-1125 minute range. A block of asleep spanned minute 0 to 420 averaging a heart rate value around 56 bpm, at a maximum of 61 bpm. heart rate averaged 13 bpm lower than the day's mean of 69 bpm. During this sleep stretch the person did not move. The interval minute 1380 to 1440 was asleep averaging a heart rate value around 56 bpm, topping 60 bpm during the interval. heart rate was 13 bpm under the day's mean of 69 bpm. The person stayed in one place during this sleep interval. A block of in bed spanned minute 0 to 420 averaging a heart rate value around 56 bpm, at a maximum of 61 bpm. heart rate averaged 13 bpm lower than the day's mean of 69 bpm. During this sleep stretch the person did not move. The interval minute 1350 to 1440 was in bed with the heart rate averaging 61 bpm, topping out at 74 bpm. Compared to the day's 69 bpm mean, heart rate ran 8 bpm cooler. The interval minute 1350 to 1380 was awake-in-bed. A block of walking spanned minute 735 to 760 where the heart rate averaged near 120 bpm, with a maximum of 123 bpm, with heart rate elevated for the duration. heart rate ran 51 bpm above the day's mean of 69 bpm. The watch reported an average distance of 21 m/min during this time. The watch tallied 165 m of distance for this interval. During this period the watch averaged 129 steps/min of steps. Aggregate watch steps for the interval were 3220. The watch reported an average active energy of 9 cal/min during this time. The total active energy recorded by the watch in that interval was 231 cal. A block of yoga spanned minute 1080 to 1125 where heart rate held an average of 120 bpm, with the highest reading at 124 bpm, with raised heart rate across this interval. The interval's heart rate sat 51 bpm above the day's 69 bpm average. During this period the watch averaged 9 cal/min of active energy. Over the full interval, the watch recorded 415 cal of active energy. For this interval the watch's average distance was 13 m/min. In total, the watch logged 67 m across the interval. On average the watch tracked 18 steps/min of steps during this period. The total step count recorded by the watch during that time was 90. A block of running spanned minute 420 to 455 averaging around 120 bpm for heart rate, with peak heart rate at 122 bpm, while heart rate stayed elevated. Versus the day's mean of 69 bpm, heart rate was elevated by 51 bpm. Watch distance averaged 4 m/min over this period. The total distance recorded by the watch in that interval was 4 m. Over this interval, the watch averaged 9 cal/min of active energy. Total watch active energy for the period reached 322 cal. During the interval the watch's typical step count was 120 steps/min. Total watch steps during this stretch came to 4205.<eos>",
+   "post_prompt": "Generate a detailed caption for this day of sensor data, describing the person's activity, sleep, and physiological patterns as accurately as possible.",
+   "pre_prompt": "You are an expert in wearable sensor time series analysis.",
+   "time_series": {
+    "nan_per_channel": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "sha256": "b635dfe413aa39ac61f106517b535c8d983a0c71a8bcfa6a6bcc70c0b7de28d8",
+    "shape": [
+     19,
+     1440
+    ]
+   },
+   "time_series_text": [
+    "The following is the iPhone step count in steps/min, it has mean 1.9985 and std 8.3682:",
+    "The following is the iPhone distance in m/min, it has mean 1.5188 and std 6.3599:",
+    "The following is the flights climbed (iPhone) in count/min, it has mean 0.0125 and std 0.1111:",
+    "The following is the Apple Watch step count in steps/min, it has mean 7.0784 and std 25.8370:",
+    "The following is the Apple Watch distance in m/min, it has mean 1.5588 and std 6.5272:",
+    "The following is the heart rate in bpm, it has mean 69.2388 and std 15.8175:",
+    "The following is the active energy in cal/min, it has mean 1.5177 and std 2.1921:",
+    "The following is a per-minute binary mask for asleep (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for inbed (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for walking (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for cycling (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for running (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for other activity (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for mixed metabolic cardio training (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for traditional strength training (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for elliptical (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for high intensity interval training (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for functional strength training (1 = active, 0 = inactive or nonwear):",
+    "The following is a per-minute binary mask for yoga (1 = active, 0 = inactive or nonwear):"
+   ]
+  }
+ ]
+}
