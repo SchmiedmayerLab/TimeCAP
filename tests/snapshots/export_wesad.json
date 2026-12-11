@@ -1,0 +1,1282 @@
+[
+ {
+  "annotations": [
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "The average chest acc x value is 0.099 g, with extremes at 0.157 (max) and 0.028 (min), and a std of 0.020.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "The chest acc y data exhibits a mean of -0.200 g, a standard deviation of 0.020, and its extreme values are -0.261 and -0.140.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     2
+    ],
+    "label": null,
+    "text": "Chest acc z average 0.950 g, reaching a maximum of 1.021 and a minimum of 0.874, with a standard deviation of 0.020.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Chest acc magnitude exhibits a mean of 0.978 g, with peak and minimal values reaching 2.185 and 0.901, and a standard deviation of 0.047.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "For the chest emg measurements, the mean is 0.013 mV, the standard deviation is 0.010, and the data lies between 0.000 and 0.058.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "The average chest eda value is 3.709 uS, with extremes at 6.221 (max) and 1.976 (min), and a std of 1.412.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "The chest temperature data exhibits a mean of 34.22 degC, a standard deviation of 0.42, and its extreme values are 33.48 and 34.95.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     7
+    ],
+    "label": null,
+    "text": "Chest respiration magnitude average 1.101 a.u., reaching a maximum of 1.637 and a minimum of 0.754, with a standard deviation of 0.224.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     8
+    ],
+    "label": null,
+    "text": "Wrist acc x exhibits a mean of 0.099 g, with peak and minimal values reaching 0.256 and -0.050, and a standard deviation of 0.050.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     9
+    ],
+    "label": null,
+    "text": "For the wrist acc y measurements, the mean is -0.197 g, the standard deviation is 0.050, and the data lies between -0.363 and -0.029.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     10
+    ],
+    "label": null,
+    "text": "The average wrist acc z value is 0.950 g, with extremes at 1.144 (max) and 0.760 (min), and a std of 0.050.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     11
+    ],
+    "label": null,
+    "text": "The wrist acc magnitude data exhibits a mean of 0.979 g, a standard deviation of 0.072, and its extreme values are 0.788 and 2.507.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     12
+    ],
+    "label": null,
+    "text": "Wrist bvp magnitude average 1.076 a.u., reaching a maximum of 1.496 and a minimum of 0.846, with a standard deviation of 0.141.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     13
+    ],
+    "label": null,
+    "text": "Wrist eda exhibits a mean of 1.234 uS, with peak and minimal values reaching 2.167 and 0.587, and a standard deviation of 0.520.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     14
+    ],
+    "label": null,
+    "text": "For the wrist temperature measurements, the mean is 31.52 degC, the standard deviation is 0.28, and the data lies between 31.02 and 32.02.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     15
+    ],
+    "label": null,
+    "text": "The average wrist heart rate value is 75.63 bpm, with extremes at 92.95 (max) and 62.45 (min), and a std of 8.61.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Notable peaks in chest acc magnitude occurred at seconds 1421, 1720, 450, and 1210.",
+    "window_end": 1720,
+    "window_start": 450
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "A increasing trend in chest emg data recorded between second 720 and 1080.",
+    "window_end": 1079,
+    "window_start": 720
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Chest emg displayed a decreasing trend between second 1320 and 1680.",
+    "window_end": 1679,
+    "window_start": 1320
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "An outlier event in chest eda occurred at second 1492.",
+    "window_end": 1492,
+    "window_start": 1492
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "Between second 0 and 1493, chest eda exhibited a increasing trend.",
+    "window_end": 1492,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "Chest eda followed a sustained increasing trend from second 1508 to 2400.",
+    "window_end": 2399,
+    "window_start": 1508
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "Chest temperature shows a increasing trend spanning second 0 to 2400.",
+    "window_end": 2399,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     7
+    ],
+    "label": null,
+    "text": "Chest respiration magnitude followed a sustained increasing trend from second 765 to 1035.",
+    "window_end": 1034,
+    "window_start": 765
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     7
+    ],
+    "label": null,
+    "text": "A decreasing trend in chest respiration magnitude data recorded between second 1350 and 1620.",
+    "window_end": 1619,
+    "window_start": 1350
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     11
+    ],
+    "label": null,
+    "text": "Wrist acc magnitude shows multiple spikes at seconds 2223, 455, 2100, and 1215.",
+    "window_end": 2223,
+    "window_start": 455
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     12
+    ],
+    "label": null,
+    "text": "Wrist bvp magnitude shows a increasing trend spanning second 675 to 1125.",
+    "window_end": 1124,
+    "window_start": 675
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     12
+    ],
+    "label": null,
+    "text": "Between second 1275 and 1725, wrist bvp magnitude exhibited a decreasing trend.",
+    "window_end": 1724,
+    "window_start": 1275
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     13
+    ],
+    "label": null,
+    "text": "Wrist eda shows a notable spike at second 1497.",
+    "window_end": 1497,
+    "window_start": 1497
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     13
+    ],
+    "label": null,
+    "text": "A increasing trend in wrist eda data recorded between second 0 and 1498.",
+    "window_end": 1497,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     13
+    ],
+    "label": null,
+    "text": "Wrist eda displayed a increasing trend between second 1525 and 2400.",
+    "window_end": 2399,
+    "window_start": 1525
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     14
+    ],
+    "label": null,
+    "text": "Wrist temperature followed a sustained decreasing trend from second 0 to 2400.",
+    "window_end": 2399,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     15
+    ],
+    "label": null,
+    "text": "Wrist heart rate displayed a increasing trend between second 450 and 1293.",
+    "window_end": 1292,
+    "window_start": 450
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     15
+    ],
+    "label": null,
+    "text": "Wrist heart rate shows a decreasing trend spanning second 1292 to 2250.",
+    "window_end": 2249,
+    "window_start": 1292
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "label": "wesad:label:baseline",
+    "text": "From second 0 to 800, the user was in a baseline state period.",
+    "window_end": 800,
+    "window_start": 0
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     17
+    ],
+    "label": "wesad:label:stress",
+    "text": "Stress state was recorded within the 900-1500 second range.",
+    "window_end": 1500,
+    "window_start": 900
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     18
+    ],
+    "label": "wesad:label:amusement",
+    "text": "Amusement state episode occurred between second 1600 and 1900.",
+    "window_end": 1900,
+    "window_start": 1600
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     19
+    ],
+    "label": "wesad:label:meditation",
+    "text": "Meditation state was active between second 2000 and 2350.",
+    "window_end": 2350,
+    "window_start": 2000
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     17,
+     15,
+     5
+    ],
+    "label": "stress_response",
+    "text": "A stress interval was present from second 900 to 1499 with a mean heart rate of 90, with heart rate reaching 93. Heart rate was 14  higher than the session mean. chest eda was elevated relative to the session baseline.",
+    "window_end": 1500,
+    "window_start": 900
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     16,
+     15,
+     5,
+     7
+    ],
+    "label": "calm_baseline",
+    "text": "From second 0 to 799, the user remained at baseline averaging a heart rate of 72, with a peak heart rate of 75. Heart rate was 4  lower than the session mean. chest eda was lower than usual in this stretch. chest respiration magnitude stayed comparatively stable in this stretch. chest eda remained comparatively flat in this interval.",
+    "window_end": 800,
+    "window_start": 0
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     19,
+     15,
+     7,
+     5
+    ],
+    "label": "calm_meditation",
+    "text": "A meditation stretch ran from second 2000 to 2349 averaging a heart rate of 66, with a peak heart rate of 69. Heart rate was 10  lower than the session mean. chest respiration magnitude showed a steadier pattern than usual here. chest eda stayed steady with little fluctuation here.",
+    "window_end": 2350,
+    "window_start": 2000
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     18
+    ],
+    "label": "amusement_activation",
+    "text": "The user was in amusement between second 1600 and 1899.",
+    "window_end": 1900,
+    "window_start": 1600
+   }
+  ],
+  "channel_names": [
+   "wesad:chest:acc_x",
+   "wesad:chest:acc_y",
+   "wesad:chest:acc_z",
+   "wesad:chest:acc_mag",
+   "wesad:chest:emg",
+   "wesad:chest:eda",
+   "wesad:chest:temp",
+   "wesad:chest:resp",
+   "wesad:wrist:acc_x",
+   "wesad:wrist:acc_y",
+   "wesad:wrist:acc_z",
+   "wesad:wrist:acc_mag",
+   "wesad:wrist:bvp",
+   "wesad:wrist:eda",
+   "wesad:wrist:temp",
+   "wesad:e4:hr",
+   "wesad:label:baseline",
+   "wesad:label:stress",
+   "wesad:label:amusement",
+   "wesad:label:meditation"
+  ],
+  "channel_variance": [
+   0.00039926974568516016,
+   0.0003995884908363223,
+   0.00041697174310684204,
+   0.0021804163698107004,
+   0.00010992976604029536,
+   1.9947627782821655,
+   0.17280322313308716,
+   0.05022113397717476,
+   0.002485529286786914,
+   0.002463320968672633,
+   0.0024709641002118587,
+   0.005214893724769354,
+   0.01988750696182251,
+   0.2702639400959015,
+   0.07677868008613586,
+   74.12828063964844,
+   0.2222221940755844,
+   0.1875,
+   0.109375,
+   0.124565988779068
+  ],
+  "date": "2026-03-01",
+  "display_names": [
+   "chest acc x",
+   "chest acc y",
+   "chest acc z",
+   "chest acc magnitude",
+   "chest emg",
+   "chest eda",
+   "chest temperature",
+   "chest respiration magnitude",
+   "wrist acc x",
+   "wrist acc y",
+   "wrist acc z",
+   "wrist acc magnitude",
+   "wrist bvp magnitude",
+   "wrist eda",
+   "wrist temperature",
+   "wrist heart rate",
+   "baseline state",
+   "stress state",
+   "amusement state",
+   "meditation state"
+  ],
+  "has_any_data": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "row_id": "wesad:S90:1700000000.000",
+  "total_nonwear_minutes": null,
+  "units": [
+   "g",
+   "g",
+   "g",
+   "g",
+   "mV",
+   "uS",
+   "degC",
+   "a.u.",
+   "g",
+   "g",
+   "g",
+   "g",
+   "a.u.",
+   "uS",
+   "degC",
+   "bpm",
+   "binary",
+   "binary",
+   "binary",
+   "binary"
+  ],
+  "user_id": "S90",
+  "values": {
+   "nan_per_channel": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sha256": "34fc6ba5ac327d406f2c3c30a9fed9f878fd01882037d4d8f0d84902a27ec057",
+   "shape": [
+    20,
+    2400
+   ]
+  },
+  "wear_pct": null
+ },
+ {
+  "annotations": [
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     0
+    ],
+    "label": null,
+    "text": "Chest acc x exhibits a mean of 0.101 g, with peak and minimal values reaching 0.168 and 0.040, and a standard deviation of 0.019.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     1
+    ],
+    "label": null,
+    "text": "For the chest acc y measurements, the mean is -0.200 g, the standard deviation is 0.020, and the data lies between -0.275 and -0.128.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     2
+    ],
+    "label": null,
+    "text": "The average chest acc z value is 0.950 g, with extremes at 1.014 (max) and 0.882 (min), and a std of 0.020.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "The chest acc magnitude data exhibits a mean of 0.978 g, a standard deviation of 0.047, and its extreme values are 0.906 and 2.180.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Chest emg average 0.013 mV, reaching a maximum of 0.051 and a minimum of 0.000, with a standard deviation of 0.011.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "Chest eda exhibits a mean of 3.709 uS, with peak and minimal values reaching 6.214 and 1.966, and a standard deviation of 1.413.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "For the chest temperature measurements, the mean is 34.22 degC, the standard deviation is 0.42, and the data lies between 33.48 and 34.96.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     7
+    ],
+    "label": null,
+    "text": "The average chest respiration magnitude value is 1.100 a.u., with extremes at 1.638 (max) and 0.755 (min), and a std of 0.225.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     8
+    ],
+    "label": null,
+    "text": "The wrist acc x data exhibits a mean of 0.098 g, a standard deviation of 0.050, and its extreme values are -0.114 and 0.275.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     9
+    ],
+    "label": null,
+    "text": "Wrist acc y average -0.201 g, reaching a maximum of -0.035 and a minimum of -0.408, with a standard deviation of 0.050.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     10
+    ],
+    "label": null,
+    "text": "Wrist acc z exhibits a mean of 0.951 g, with peak and minimal values reaching 1.108 and 0.772, and a standard deviation of 0.050.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     11
+    ],
+    "label": null,
+    "text": "For the wrist acc magnitude measurements, the mean is 0.982 g, the standard deviation is 0.073, and the data lies between 0.819 and 2.512.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     12
+    ],
+    "label": null,
+    "text": "The average wrist bvp magnitude value is 1.075 a.u., with extremes at 1.438 (max) and 0.810 (min), and a std of 0.138.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     13
+    ],
+    "label": null,
+    "text": "The wrist eda data exhibits a mean of 1.235 uS, a standard deviation of 0.520, and its extreme values are 0.584 and 2.163.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     14
+    ],
+    "label": null,
+    "text": "Wrist temperature average 31.52 degC, reaching a maximum of 32.02 and a minimum of 31.02, with a standard deviation of 0.28.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "statistical",
+    "channel_idxs": [
+     15
+    ],
+    "label": null,
+    "text": "Wrist heart rate exhibits a mean of 75.64 bpm, with peak and minimal values reaching 93.19 and 62.68, and a standard deviation of 8.64.",
+    "window_end": null,
+    "window_start": null
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     3
+    ],
+    "label": null,
+    "text": "Spike events in chest acc magnitude recorded at seconds 795, 1720, 1210, and 450.",
+    "window_end": 1720,
+    "window_start": 450
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Between second 720 and 1080, chest emg exhibited a increasing trend.",
+    "window_end": 1079,
+    "window_start": 720
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     4
+    ],
+    "label": null,
+    "text": "Chest emg followed a sustained decreasing trend from second 1320 to 1680.",
+    "window_end": 1679,
+    "window_start": 1320
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "A spike in chest eda was detected at second 1492.",
+    "window_end": 1492,
+    "window_start": 1492
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "Chest eda displayed a increasing trend between second 0 and 1493.",
+    "window_end": 1492,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     5
+    ],
+    "label": null,
+    "text": "Chest eda shows a increasing trend spanning second 1501 to 2400.",
+    "window_end": 2399,
+    "window_start": 1501
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     6
+    ],
+    "label": null,
+    "text": "A increasing trend in chest temperature data recorded between second 0 and 2400.",
+    "window_end": 2399,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     7
+    ],
+    "label": null,
+    "text": "Chest respiration magnitude shows a increasing trend spanning second 765 to 1035.",
+    "window_end": 1034,
+    "window_start": 765
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     7
+    ],
+    "label": null,
+    "text": "Between second 1350 and 1620, chest respiration magnitude exhibited a decreasing trend.",
+    "window_end": 1619,
+    "window_start": 1350
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     11
+    ],
+    "label": null,
+    "text": "Outlier events in wrist acc magnitude were observed at seconds 1927, 1299, 1215, and 455.",
+    "window_end": 1927,
+    "window_start": 455
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     12
+    ],
+    "label": null,
+    "text": "Wrist bvp magnitude displayed a decreasing trend between second 1275 and 1725.",
+    "window_end": 1724,
+    "window_start": 1275
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     12
+    ],
+    "label": null,
+    "text": "A increasing trend in wrist bvp magnitude data recorded between second 675 and 1125.",
+    "window_end": 1124,
+    "window_start": 675
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     13
+    ],
+    "label": null,
+    "text": "Spike event recorded for wrist eda at second 1496.",
+    "window_end": 1496,
+    "window_start": 1496
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     13
+    ],
+    "label": null,
+    "text": "Wrist eda followed a sustained increasing trend from second 1505 to 2400.",
+    "window_end": 2399,
+    "window_start": 1505
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     13
+    ],
+    "label": null,
+    "text": "Between second 0 and 1497, wrist eda exhibited a increasing trend.",
+    "window_end": 1496,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     14
+    ],
+    "label": null,
+    "text": "Wrist temperature shows a decreasing trend spanning second 0 to 2400.",
+    "window_end": 2399,
+    "window_start": 0
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     15
+    ],
+    "label": null,
+    "text": "A decreasing trend in wrist heart rate data recorded between second 1069 and 2250.",
+    "window_end": 2249,
+    "window_start": 1069
+   },
+   {
+    "caption_type": "structural",
+    "channel_idxs": [
+     15
+    ],
+    "label": null,
+    "text": "Wrist heart rate followed a sustained increasing trend from second 450 to 1070.",
+    "window_end": 1069,
+    "window_start": 450
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "label": "wesad:label:baseline",
+    "text": "Baseline state was active between second 0 and 800.",
+    "window_end": 800,
+    "window_start": 0
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     17
+    ],
+    "label": "wesad:label:stress",
+    "text": "Stress state was identified from second 900 to 1500.",
+    "window_end": 1500,
+    "window_start": 900
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     18
+    ],
+    "label": "wesad:label:amusement",
+    "text": "From second 1600 to 1900, the user was in a amusement state period.",
+    "window_end": 1900,
+    "window_start": 1600
+   },
+   {
+    "caption_type": "semantic",
+    "channel_idxs": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     19
+    ],
+    "label": "wesad:label:meditation",
+    "text": "Meditation state was recorded within the 2000-2350 second range.",
+    "window_end": 2350,
+    "window_start": 2000
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     17,
+     15,
+     5
+    ],
+    "label": "stress_response",
+    "text": "Stress was active from second 900 to 1499 averaging a heart rate of 90, with a peak heart rate of 93. Relative to the session mean, heart rate was 14  higher. chest eda rose above the session baseline in this interval.",
+    "window_end": 1500,
+    "window_start": 900
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     16,
+     15,
+     5,
+     7
+    ],
+    "label": "calm_baseline",
+    "text": "A baseline interval was present from second 0 to 799 averaging a heart rate of 72, with a peak heart rate of 76. This interval's heart rate was 4  below the session mean. chest eda was lower than usual in this stretch. chest respiration magnitude showed a steadier pattern than usual here. chest eda showed relatively little variation in this stretch.",
+    "window_end": 800,
+    "window_start": 0
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     19,
+     15,
+     7,
+     5
+    ],
+    "label": "calm_meditation",
+    "text": "Meditation was active from second 2000 to 2349 with heart rate around 66  on average, peaking at 69. This interval's heart rate was 10  below the session mean. chest respiration magnitude stayed comparatively stable in this stretch. chest eda showed relatively little variation in this stretch.",
+    "window_end": 2350,
+    "window_start": 2000
+   },
+   {
+    "caption_type": "cross_channel",
+    "channel_idxs": [
+     18
+    ],
+    "label": "amusement_activation",
+    "text": "From second 1600 to 1899, the user was in an amusement interval.",
+    "window_end": 1900,
+    "window_start": 1600
+   }
+  ],
+  "channel_names": [
+   "wesad:chest:acc_x",
+   "wesad:chest:acc_y",
+   "wesad:chest:acc_z",
+   "wesad:chest:acc_mag",
+   "wesad:chest:emg",
+   "wesad:chest:eda",
+   "wesad:chest:temp",
+   "wesad:chest:resp",
+   "wesad:wrist:acc_x",
+   "wesad:wrist:acc_y",
+   "wesad:wrist:acc_z",
+   "wesad:wrist:acc_mag",
+   "wesad:wrist:bvp",
+   "wesad:wrist:eda",
+   "wesad:wrist:temp",
+   "wesad:e4:hr",
+   "wesad:label:baseline",
+   "wesad:label:stress",
+   "wesad:label:amusement",
+   "wesad:label:meditation"
+  ],
+  "channel_variance": [
+   0.0003733940829988569,
+   0.0004023411311209202,
+   0.0003966075601056218,
+   0.002180691109970212,
+   0.00011402848758734763,
+   1.9963257312774658,
+   0.17290666699409485,
+   0.05060650780797005,
+   0.002543179551139474,
+   0.00246735499240458,
+   0.002512727864086628,
+   0.005265687592327595,
+   0.019146807491779327,
+   0.27023011445999146,
+   0.0767439752817154,
+   74.58050537109375,
+   0.2222221940755844,
+   0.1875,
+   0.109375,
+   0.124565988779068
+  ],
+  "date": "2026-03-01",
+  "display_names": [
+   "chest acc x",
+   "chest acc y",
+   "chest acc z",
+   "chest acc magnitude",
+   "chest emg",
+   "chest eda",
+   "chest temperature",
+   "chest respiration magnitude",
+   "wrist acc x",
+   "wrist acc y",
+   "wrist acc z",
+   "wrist acc magnitude",
+   "wrist bvp magnitude",
+   "wrist eda",
+   "wrist temperature",
+   "wrist heart rate",
+   "baseline state",
+   "stress state",
+   "amusement state",
+   "meditation state"
+  ],
+  "has_any_data": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "row_id": "wesad:S91:1700090000.000",
+  "total_nonwear_minutes": null,
+  "units": [
+   "g",
+   "g",
+   "g",
+   "g",
+   "mV",
+   "uS",
+   "degC",
+   "a.u.",
+   "g",
+   "g",
+   "g",
+   "g",
+   "a.u.",
+   "uS",
+   "degC",
+   "bpm",
+   "binary",
+   "binary",
+   "binary",
+   "binary"
+  ],
+  "user_id": "S91",
+  "values": {
+   "nan_per_channel": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "sha256": "baf57c59f8f65f84d063bd63d8af11d9272e096c38871b1900f9f190e15f25a6",
+   "shape": [
+    20,
+    2400
+   ]
+  },
+  "wear_pct": null
+ }
+]
