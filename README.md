@@ -161,7 +161,7 @@ templates/            Caption phrasing templates
 mhc/                  MHC daily dataset adapter
 mhc_weekly/           MHC weekly dataset adapter
 timef/                Internal Recording / CaptionResult schema
-exporters/            Arrow shard writer
+exporters/            Arrow shard writer and the shared export run
 scripts/              CLI entry points (caption export, training, eval)
 tests/                Output snapshot tests
 ```
