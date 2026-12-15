@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tqdm.auto import tqdm
 
 from exporters.lean import write_caption_result
+from exporters.run import add_row_args
 from mhc.annotator import build_annotator
 from timef.schema import CaptionResult
 
@@ -59,14 +60,7 @@ def main():
                         help="(daily) Filter by min wear percent.")
     parser.add_argument("--min_valid_hours", type=int, default=0,
                         help="(weekly) Filter by min valid hours.")
-    parser.add_argument("--max_rows", type=int, default=None,
-                        help="Cap on rows (for smoke tests).")
-    parser.add_argument("--min_active_channels", type=int, default=0,
-                        help="Drop rows with fewer active channels (0 = keep all).")
-    parser.add_argument("--start", type=int, default=0,
-                        help="Start index (for sharded runs).")
-    parser.add_argument("--end", type=int, default=None,
-                        help="End index exclusive (for sharded runs).")
+    add_row_args(parser)
     parser.add_argument("--split_file", default=None,
                         help="MHC-benchmark canonical split JSON. When set, "
                              "non-sharable users are dropped at load time.")

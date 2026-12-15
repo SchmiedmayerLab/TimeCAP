@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from tqdm.auto import tqdm
 
 from exporters.lean import write_caption_result
+from exporters.run import add_row_args
 from wesad.annotator import build_annotator
 from timef.schema import CaptionResult
 
@@ -42,14 +43,7 @@ def main():
                         help="Output directory for Arrow shards.")
     parser.add_argument("--wesad-dataset-dir", "--wesad_dataset_dir", dest="wesad_dataset_dir", default=None,
                         help="Optional override path for the stored WESAD timef dataset.")
-    parser.add_argument("--max_rows", type=int, default=None,
-                        help="Cap on rows (for smoke tests).")
-    parser.add_argument("--min_active_channels", type=int, default=0,
-                        help="Drop rows with fewer active channels (0 = keep all).")
-    parser.add_argument("--start", type=int, default=0,
-                        help="Start index (for sharded runs).")
-    parser.add_argument("--end", type=int, default=None,
-                        help="End index exclusive (for sharded runs).")
+    add_row_args(parser)
     args = parser.parse_args()
 
     dataset, transformer, channel_config = _build_wesad(args.wesad_dataset_dir)
