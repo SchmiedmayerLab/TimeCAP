@@ -91,6 +91,24 @@ export MHC_WEEKLY_DATASET_DIR=<path>
 
 A row that fails stops its shard. Set `ALLOW_FAILURES=1` to skip and log failed rows instead.
 
+### Running TimeCap on a TimeNet dataset
+
+TimeCAP runs on its own. It can also caption any dataset in
+[TimeNet](https://pypi.org/project/timenet/)'s TimeF format and write the
+captions back as a TimeNet child dataset. The child stores only the captions
+and points at the original dataset for the signals, so it never copies the
+data, and it keeps the original dataset's access terms.
+
+```bash
+pip install -r integrations/timenet/requirements.txt
+python scripts/caption_timenet.py <registry>/<org>/<name>/<version> --profile generic
+```
+
+`--profile` picks the channels and extractors: `mhc-daily`, `mhc-weekly` and
+`wesad` give the same captions as the export scripts, and `generic` gives
+statistical and trend captions on any dataset. Reading the child needs the
+original dataset in the same registry. The code is in `integrations/timenet/`.
+
 ## Library usage
 
 ```python
@@ -165,6 +183,7 @@ mhc/                  MHC daily dataset adapter
 mhc_weekly/           MHC weekly dataset adapter
 timef/                Internal Recording / CaptionResult schema
 exporters/            Arrow shard writer and the shared export run
+integrations/timenet/ Optional: caption TimeNet datasets
 scripts/              CLI entry points (caption export, training, eval)
 tests/                Output snapshot tests
 ```
