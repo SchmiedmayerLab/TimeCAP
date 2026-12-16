@@ -11,7 +11,9 @@ data/
 results/
 .env
 .venv/
-.claude/
+.claude/*
+!.claude/skills/
+timenet_profiles/
 docs/
 sample_plot_*.png
 .DS_Store
