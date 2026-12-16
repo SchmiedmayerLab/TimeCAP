@@ -16,12 +16,10 @@ Work that is planned but not part of the current release.
 
 ### Waveform signals
 
-TimeCap captions on a grid of one second or coarser, so signals sampled
-faster than once a second whose shape matters are not supported: breathing
-and pulse (PPG) waves, ECG, EEG, acceleration. A one-second mean erases a
-pulse wave and blurs a breathing wave. `scripts/inspect_timenet.py` marks
-such signals as `waveform` and the caption-timenet-dataset skill leaves them
-out.
+TimeCap captions on a grid of one second or coarser. Signals sampled faster
+(breathing and pulse (PPG) waves, ECG, EEG, acceleration) are captioned by
+their amplitude per grid step (`abs_mean`, as in the WESAD pipeline), which
+describes how strong the wave is but not its rate or shape.
 
 Planned:
 

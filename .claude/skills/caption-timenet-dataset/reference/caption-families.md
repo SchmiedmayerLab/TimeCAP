@@ -147,14 +147,28 @@ that needs no code: aggregate the signals to a common grid (for example
 hourly steps with `sum` next to hourly heart rate with `mean`) and caption
 each.
 
-## Signals TimeCap cannot caption yet
+## Fast signals (waveforms)
 
-Waveforms, signals sampled faster than once a second whose shape matters
-(breathing and pulse waves, ECG, EEG, acceleration), are not supported: the
-finest grid is one second, and a one-second mean erases a pulse wave and
-blurs a breathing wave. The summary marks them `waveform`. Support, for
-example rates and amplitudes derived from the waveform, is planned for
-TimeCap 2.0 (`ROADMAP.md`). Leave them out of the profile.
+Signals sampled faster than once a second whose shape matters (breathing
+and pulse waves, ECG, EEG, acceleration) are marked `waveform` by the
+summary. The caption grid is one second or coarser, and a plain mean per
+second averages a wave around its baseline away. Caption the wave's
+amplitude instead, as TimeCap's WESAD pipeline does for respiration and BVP:
+
+```python
+ChannelSource("respiration", "abs_mean")   # mean absolute value per grid step
+```
+
+- This works for a wave centred on zero (the summary's note says whether it
+  is). For a wave that is not, `abs_mean` equals the mean, which keeps only
+  slow changes of the wave's level; say so, or leave the signal out.
+- The channel describes how strong the wave is: statistical captions give
+  its typical amplitude, trends a growing or shrinking amplitude, spikes a
+  short burst (a deep breath, movement). It does not describe the rate or
+  shape, so name it for what it is ("breathing amplitude", not
+  "breathing").
+- Amplitudes are often in arbitrary units; judge spike and trend
+  thresholds on the plots.
 
 ## Choosing grids and windows
 

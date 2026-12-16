@@ -71,15 +71,15 @@ file of your own and fill it in. A profile has:
 - **a time grid and a window length**, for example one sample per minute in
   one-day windows. Signals sampled more finely are aggregated to the grid,
   with a method you choose per signal (`sum` for counts, `mean` for heart
-  rate).
+  rate, `abs_mean` for the amplitude of a wave).
 
 Different resolutions for different signals in one profile (several
 levels, see `integrations/timenet/examples/heart_rate_steps.py`) are planned
 for TimeCap 2.0 (`ROADMAP.md`); for now, use one level. Signals sampled
 faster than once a second whose shape matters (breathing or pulse waves,
-ECG) are not supported yet either; `inspect_timenet.py` marks them as
-`waveform`. Every setting is
-explained in
+ECG) are marked `waveform` by `inspect_timenet.py` and are captioned by their
+amplitude per grid step (`abs_mean`), as in TimeCap's WESAD pipeline. Every setting
+is explained in
 `.claude/skills/caption-timenet-dataset/reference/caption-families.md`, and
 `reference/custom-extractors.md` there shows how to add your own detectors
 without changing TimeCap.

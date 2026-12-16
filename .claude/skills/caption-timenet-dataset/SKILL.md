@@ -78,12 +78,15 @@ Keep the person oriented: say which step you are in and what comes next.
    kinds that look wrong (an hourly step *mean* is detected as continuous but
    is really a count). Then go through the summary's warnings:
    - **Waveforms** (breathing or pulse waves, ECG, acceleration sampled
-     faster than once a second): TimeCap does not support them yet. Its
-     grid is one second or coarser, which erases or blurs them, and
-     waveform support is planned for TimeCap 2.0 (`ROADMAP.md`). Tell the
-     person, leave these signals out, and do not quietly caption a
-     one-second mean of them instead. If no other signal is left, stop here
-     and say so.
+     faster than once a second): on the caption grid a plain mean averages
+     the wave away. The usual choice is the signal's amplitude per grid
+     step, `ChannelSource(signal, "abs_mean")`, as TimeCap's WESAD pipeline does
+     for respiration and BVP; it needs a wave centred on zero, and the
+     summary's note says whether it is. Tell the person what the channel
+     will describe (how strong the wave is, not its rate or shape), name it
+     accordingly (for example "breathing amplitude"), and let them choose
+     it or leave the signal out. See "Fast signals" in
+     `reference/caption-families.md`.
    - **Probably rescaled values** (no unit, all values between 0 and 1) or
      **rescaled per record** (every record spans exactly 0 to 1): values have
      no physical meaning, statistical captions will report scaled numbers,
@@ -107,7 +110,7 @@ Go through these in order, a few questions at a time. Record each answer in
    the stated unit; unit conversion belongs in the connector that built their
    dataset, not in TimeCap.
 3. **Kind of each signal.** Confirm event / count / continuous. This
-   decides the families and the resample method. Waveforms stay out (step 1).
+   decides the families and the resample method. Waveforms: see step 1.
 4. **Caption families per signal** (see `reference/caption-families.md`):
    - statistical (mean, range, spread over the window),
    - structural: trends and spikes, from detectors,
