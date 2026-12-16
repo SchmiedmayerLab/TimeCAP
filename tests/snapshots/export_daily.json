@@ -27,8 +27,8 @@
      2
     ],
     "label": null,
-    "text": "Flights climbed (iPhone) shows multiple spikes at minutes 510, 522, 727, and 775.",
-    "window_end": 775,
+    "text": "Flights climbed (iPhone) shows multiple spikes at minutes 1309, 510, 522, and 727.",
+    "window_end": 1309,
     "window_start": 510
    },
    {
@@ -501,9 +501,9 @@
      2
     ],
     "label": null,
-    "text": "Flights climbed (iPhone) peaked abruptly across minutes 535, 567, 595, and 681.",
-    "window_end": 681,
-    "window_start": 535
+    "text": "Flights climbed (iPhone) peaked abruptly across minutes 528, 538, 567, and 595.",
+    "window_end": 595,
+    "window_start": 528
    },
    {
     "caption_type": "structural",
