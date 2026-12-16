@@ -36,10 +36,15 @@ jobs:
           cache-dependency-path: |
             requirements.txt
             tests/requirements-lock.txt
-      - name: Install CPU-only torch
+      - name: Install CPU-only torch and torchvision
         run: |
           python -m pip install --upgrade pip
-          pip install "torch==$(grep -E '^torch==' tests/requirements-lock.txt | cut -d= -f3)" --index-url https://download.pytorch.org/whl/cpu
+          # torchvision must come from the same CPU-only index as torch, or its
+          # compiled operators do not match torch (torchvision::nms missing).
+          pip install \
+            "torch==$(grep -E '^torch==' tests/requirements-lock.txt | cut -d= -f3)" \
+            "torchvision==$(grep -E '^torchvision==' tests/requirements-lock.txt | cut -d= -f3)" \
+            --index-url https://download.pytorch.org/whl/cpu
       - name: Install dependencies
         run: pip install -r requirements.txt -c tests/requirements-lock.txt pytest
       - name: Run tests
