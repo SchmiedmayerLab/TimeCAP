@@ -16,7 +16,7 @@ import numpy as np
 
 from extractors import ChannelConfig
 from timef.schema import Recording
-from transformer import Transformer
+from transformer import Transformer, channel_has_data, channel_variance
 from wesad.constants import (
     CHEST_SAMPLE_RATE_HZ,
     WESAD_CHANNEL_CONFIG,
@@ -26,15 +26,6 @@ from wesad.constants import (
 )
 
 E4_ACC_G_PER_UNIT = 1.0 / 64.0
-
-
-def _compute_channel_variance(data: np.ndarray) -> np.ndarray:
-    variances = np.zeros(data.shape[0], dtype=np.float32)
-    for idx, channel in enumerate(data):
-        valid = channel[np.isfinite(channel)]
-        if valid.size > 0:
-            variances[idx] = float(np.var(valid))
-    return variances
 
 
 def _read_e4_matrix(zf: zipfile.ZipFile, file_name: str) -> dict[str, object]:
@@ -270,7 +261,7 @@ def build_wesad_timef_row(subject_dir: str | Path, trust: bool = False) -> dict:
     channel_series.update(_bin_label_channels(labels, n_seconds))
 
     values = np.vstack([channel_series[name] for name in WESAD_CHANNEL_NAMES]).astype(np.float32)
-    has_any_data = np.array([bool(np.any(~np.isnan(channel))) for channel in values], dtype=bool)
+    has_any_data = channel_has_data(values)
     channel_units = [WESAD_CHANNEL_META[name][1] for name in WESAD_CHANNEL_NAMES]
 
     ibi_offsets = np.asarray(e4["IBI"]["offset_seconds"], dtype=np.float32)
@@ -337,7 +328,7 @@ class WESADTransformer(Transformer):
                 f"channel_units length mismatch for {row_id}: expected {n_channels}, got {len(channel_units)}"
             )
 
-        channel_variance = _compute_channel_variance(data)
+        variance = channel_variance(data)
         display_names = tuple(self.config.display_name(ch) for ch in self.config.names)
         units = tuple(
             channel_units[i]
@@ -355,5 +346,5 @@ class WESADTransformer(Transformer):
             display_names=display_names,
             units=units,
             has_any_data=has_any_data,
-            channel_variance=channel_variance,
+            channel_variance=variance,
         )
