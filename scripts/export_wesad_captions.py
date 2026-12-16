@@ -46,7 +46,7 @@ def main():
 
     annotator = build_annotator(channel_config)
 
-    run_export(dataset, transformer, annotator, args, abort_on_failure=True)
+    run_export(dataset, transformer, annotator, args)
 
 
 if __name__ == "__main__":

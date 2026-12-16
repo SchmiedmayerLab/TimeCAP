@@ -24,6 +24,8 @@
 #   TOTAL_ROWS  auto-detected for daily; defaults to 615490 for weekly
 #   SPLIT_FILE  path to MHC-benchmark sharable_users_seed42_2026.json; when
 #               set, non-sharable users are dropped at load time
+#   ALLOW_FAILURES  set to 1 to skip rows that fail instead of stopping the
+#               shard; skipped rows are logged to <shard>/failed_rows.jsonl
 
 set -euo pipefail
 
@@ -60,6 +62,11 @@ fi
 mkdir -p "$REPO_DIR/logs"
 STRIDE=$(( (TOTAL_ROWS + NUM_SHARDS - 1) / NUM_SHARDS ))
 
+FAILURES_ARG=""
+if [ "${ALLOW_FAILURES:-0}" = "1" ]; then
+  FAILURES_ARG="--allow_failures"
+fi
+
 SPLIT_ARG=""
 if [ -n "${SPLIT_FILE:-}" ]; then
   SPLIT_ARG="--split_file $SPLIT_FILE"
@@ -80,7 +87,7 @@ for i in $(seq 0 $((NUM_SHARDS - 1))); do
 source \$SCRATCH/sensor-venv/bin/activate; \
 export ${ENV_VAR}=$DATA_DIR; \
 cd $REPO_DIR; \
-python scripts/export_captions.py --variant $VARIANT --out $OUT_DIR/shard_$i --start $START --end $END $SPLIT_ARG"
+python scripts/export_captions.py --variant $VARIANT --out $OUT_DIR/shard_$i --start $START --end $END $SPLIT_ARG $FAILURES_ARG"
 done
 
 echo "Check: squeue -u \$USER"
