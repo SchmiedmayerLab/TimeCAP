@@ -1,8 +1,17 @@
 # Caption families, detectors and settings
 
 What TimeCap can say about a window, which settings control it, and how to
-tune them. Positions and lengths are always in **samples of the level's
-grid** (one sample per second, minute or hour), not in seconds.
+tune them. Positions and lengths are in **samples of the level's grid**
+(one sample per second, minute or hour), not in seconds.
+
+**Gaps change what lengths mean.** Missing samples are dropped before
+detection, so `SpikeDetector`'s `min_distance` and `min_width` and
+`TrendDetector`'s `min_window` count the remaining *readings*. On a signal
+with gaps (CGM every 5 minutes on a one-minute grid, heart rate only while
+the watch is worn) they cover more time than their value: `min_distance=10`
+on 5-minute CGM is 50 minutes. `TrendDetector`'s `min_span` and every
+reported position are in grid steps. Check the summary's missing share and
+set these from the reading interval.
 
 ## The pieces of a profile
 
