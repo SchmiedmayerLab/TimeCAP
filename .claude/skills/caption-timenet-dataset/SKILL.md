@@ -72,11 +72,25 @@ Keep the person oriented: say which step you are in and what comes next.
    python scripts/inspect_timenet.py <version_dir> --max_records 100 --json timenet_profiles/<slug>/summary.json
    ```
 4. Show the summary as a short table: signal, kind
-   (event / count / continuous / constant), period, unit, missing share,
-   typical range. Point out anything that needs a decision: signals on
+   (event / count / continuous / constant / waveform), period, unit, missing
+   share, typical range. Point out anything that needs a decision: signals on
    different periods, missing units, signals present in only some records,
    kinds that look wrong (an hourly step *mean* is detected as continuous but
-   is really a count).
+   is really a count). Then go through the summary's warnings:
+   - **Waveforms** (breathing or pulse waves, ECG, acceleration sampled
+     faster than once a second): TimeCap does not support them yet. Its
+     grid is one second or coarser, which erases or blurs them, and
+     waveform support is planned for TimeCap 2.0 (`ROADMAP.md`). Tell the
+     person, leave these signals out, and do not quietly caption a
+     one-second mean of them instead. If no other signal is left, stop here
+     and say so.
+   - **Probably rescaled values** (no unit, all values between 0 and 1) or
+     **rescaled per record** (every record spans exactly 0 to 1): values have
+     no physical meaning, statistical captions will report scaled numbers,
+     and a fixed threshold can mean different things in different records.
+     Ask whether they have the original units; if not, say which captions
+     this weakens and judge thresholds on the preview plots rather than on
+     the numbers.
 5. If the signal names match a built-in profile (`mhc-daily`, `mhc-weekly`,
    `wesad`; see `integrations/timenet/profiles.py`), say so and offer it as a
    starting point.
@@ -93,7 +107,7 @@ Go through these in order, a few questions at a time. Record each answer in
    the stated unit; unit conversion belongs in the connector that built their
    dataset, not in TimeCap.
 3. **Kind of each signal.** Confirm event / count / continuous. This
-   decides the families and the resample method.
+   decides the families and the resample method. Waveforms stay out (step 1).
 4. **Caption families per signal** (see `reference/caption-families.md`):
    - statistical (mean, range, spread over the window),
    - structural: trends and spikes, from detectors,
@@ -104,14 +118,14 @@ Go through these in order, a few questions at a time. Record each answer in
    Ask whether they want the **existing detectors** (trend, spike), and
    whether they want **new ones** (for example sustained high or low levels,
    level shifts, threshold crossings). New ones go in the profile file.
-5. **Time grid, windows and levels.** What one caption window should be (a
-   day, an hour, a session or the whole record) and at what resolution each
-   signal should be captioned. Signals that need different resolutions go on
-   different levels (for example heart rate spikes per second in one-hour
-   windows, step spikes per hour in one-day windows). Finer signals are
-   aggregated to a level's grid: confirm the method per signal (`sum` for
-   counts, `mean` or `max` for continuous signals, `max` for events).
-   Supported grids: seconds, minutes, hours.
+5. **Time grid and windows.** What one caption window should be (a day, an
+   hour, a session or the whole record) and at what resolution to caption:
+   one grid for all signals, seconds, minutes or hours. Finer signals are
+   aggregated to the grid: confirm the method per signal (`sum` for counts,
+   `mean` or `max` for continuous signals, `max` for events). Use **one
+   level**. Profiles with several levels (different grids for different
+   signals) exist on this branch but are planned for TimeCap 2.0
+   (`ROADMAP.md`), so do not offer them unless the person asks.
 6. **Starting thresholds.** Propose the suggestions from `summary.json`
    (a spike prominence of about three robust standard deviations, a spike
    height at the 99th percentile of non-zero counts) in plain words ("a heart
@@ -122,7 +136,7 @@ Go through these in order, a few questions at a time. Record each answer in
 ### 3. Write the profile
 
 Copy `reference/profile-template.py` to `timenet_profiles/<slug>/profile.py`
-and fill it in from the decisions. Keep one `Level` per grid. Use
+and fill it in from the decisions, with one `Level`. Use
 `templates_for(time_unit)` so captions name the right unit. Check that it
 loads:
 
@@ -140,7 +154,6 @@ Each round:
        --profile timenet_profiles/<slug>/profile.py:PROFILE \
        --out timenet_profiles/<slug>/review/round<N> --examples 8 --stats_records 100 --seed <N>
    ```
-   Add `--level <name>` to tune one level at a time.
 2. Read `stats.md` (how many windows get each caption type per channel) and
    **look at every example plot yourself** before showing it. Each plot
    shows the signals, every caption numbered with its window shaded (orange
@@ -161,11 +174,13 @@ Each round:
    and a new seed every round or two so the profile is not tuned to a
    handful of windows. Look at the stats as well as the examples: a share of
    100% for spikes usually means the threshold is too low, 0% that it is too
-   high or the detector does not fit.
+   high or the detector does not fit. More than about two trends per channel
+   and window usually means the trend settings are too loose for the window
+   length (see "Trends on short windows" in `reference/caption-families.md`).
 
 Go through many examples, not just the first good-looking ones. Before
-finishing, ask explicitly whether they are happy with every captioned signal
-and level, then do a last preview on a fresh seed and more records
+finishing, ask explicitly whether they are happy with every captioned signal,
+then do a last preview on a fresh seed and more records
 (`--stats_records 300`) as a check.
 
 ### 5. Write the captioned dataset
@@ -182,7 +197,7 @@ python scripts/caption_timenet.py <version_dir> \
 For a large dataset, try `--max_records 50` first and time it. Then check
 the result:
 
-- the script's counts per level and the skipped samples (a large
+- the script's caption counts and the skipped samples (a large
   `partial_window_samples` means records do not divide into whole windows);
 - the child directory holds only `manifest.json` and `control.duckdb`;
 - the captions read back:
@@ -197,7 +212,7 @@ Tell them:
 - where the child dataset is, and that it needs the parent in the same
   registry to be opened (it stores no signal values);
 - how captions are stored: one TimeNet annotation per caption, with the
-  caption type, the TimeCap `row_id` of its window, its level and its window
+  caption type, the TimeCap `row_id` of its window and its window
   in the record's time (see `integrations/timenet/captions.py`);
 - where the profile and `decisions.md` are, so they can rerun or adjust it.
 

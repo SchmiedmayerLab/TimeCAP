@@ -70,6 +70,15 @@ segments that clearly rise or fall. One caption per trend segment
 | `merge_gap` | 5 | segments closer than this are merged | raise to join broken trends |
 | `filter_zeros` | False | ignore zero samples | True when 0 means "no data" |
 
+**Trends on short windows.** The defaults suit long windows (a day of
+minutes). On short windows (a few hundred samples) and on stepped signals
+(a heart rate that changes in jumps), they report many short trends back to
+back: every small slope over 12 samples counts. Start with `min_span` at
+about 10% of the window (30 for a 300-sample window), `min_window` similar,
+and `min_effect` around 2.0, then check that the preview shows about one or
+two trends per channel and window, each a change a person would call a
+trend.
+
 ### `SpikeDetector` (`detectors/spike.py`)
 
 Finds peaks (SciPy's `find_peaks` steps: height, distance, prominence,
@@ -89,6 +98,12 @@ last spike.
 
 `max_cluster_peaks` and `soft_top_k_margin` are accepted but currently not
 used.
+
+**Pitfall: rescaled values.** When values were rescaled to 0-1 (the summary
+warns), `min_height` and `min_prominence` are in scaled units, and the same
+number can mean a large change in one record and a small one in another.
+Choose them on the preview plots, and prefer `min_prominence` (a rise
+relative to the surroundings) over `min_height`.
 
 **Pitfall: single-sample spikes on a coarse grid.** On an hourly grid, a
 burst inside one hour is a peak one sample wide, and its width at half
@@ -128,19 +143,28 @@ walk"). The existing synthesizers (`synthesizers/`, `mhc/cross_channel.py`,
 `synthesizers/wesad_states.py`) look for MHC or WESAD channel names, so they
 only fit datasets with those channels. For other datasets, write a
 synthesizer in the profile file (`custom-extractors.md`). A simpler option
-that needs no code: derive coarser channels on another level (hourly mean
-and max heart rate next to hourly steps) and caption each.
+that needs no code: aggregate the signals to a common grid (for example
+hourly steps with `sum` next to hourly heart rate with `mean`) and caption
+each.
 
-## Choosing grids, windows and levels
+## Signals TimeCap cannot caption yet
+
+Waveforms, signals sampled faster than once a second whose shape matters
+(breathing and pulse waves, ECG, EEG, acceleration), are not supported: the
+finest grid is one second, and a one-second mean erases a pulse wave and
+blurs a breathing wave. The summary marks them `waveform`. Support, for
+example rates and amplitudes derived from the waveform, is planned for
+TimeCap 2.0 (`ROADMAP.md`). Leave them out of the profile.
+
+## Choosing grids and windows
 
 - Pick the window first: the span one caption set should describe (a
   session, an hour, a day, a week). Captions name positions inside it, so
   very long windows give big numbers ("second 61234").
 - Pick the grid so the events of interest are a few samples wide or more:
   heart rate spikes need seconds, walks need minutes, daily rhythm needs
-  hours. A signal can be on several levels at different grids.
-- Each level reads its channels independently, so captions of different
-  levels never mix.
+  hours. A profile uses one grid for all its signals; different grids for
+  different signals (several levels) are planned for TimeCap 2.0.
 
 ## What the statistics tell you
 
