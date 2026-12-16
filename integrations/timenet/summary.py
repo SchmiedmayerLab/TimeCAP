@@ -21,9 +21,10 @@ and detector settings:
 - ``constant``: a single value; nothing to caption.
 - ``waveform``: sampled faster than once a second, with at least 5% of its
   variation within a second (a breathing or pulse wave, ECG, acceleration).
-  TimeCap captions on a grid of one second or coarser, which erases or
-  blurs such signals, so there is no suggestion: waveforms are not
-  supported yet (see ROADMAP.md).
+  On a grid of one second or coarser a plain mean would average the wave
+  away, so the suggestion is ``abs_mean``: the mean absolute value, a rough
+  amplitude, as TimeCap's WESAD pipeline does for respiration and BVP. That needs a
+  wave centred on zero; for one that is not, the suggestion says so.
 
 Flags that warn about signals that need care:
 
@@ -193,7 +194,12 @@ def _suggest(kind: str, q: np.ndarray, mad: float, nonzero: np.ndarray) -> dict[
     if kind == "constant":
         return {"families": []}
     if kind == "waveform":
-        return {"families": [], "note": "waveform: not supported yet; a one-second grid would erase or blur it"}
+        if q[1] < 0 < q[5]:
+            return {"families": ["statistical", "structural"], "resample": "abs_mean",
+                    "note": "amplitude per grid step (mean absolute value), as for WESAD respiration and BVP"}
+        return {"families": ["statistical", "structural"], "resample": "mean",
+                "note": "not centred on zero, so abs_mean would equal the mean; a mean per grid step keeps "
+                        "only slow changes of the wave's level"}
     if kind == "count":
         height = float(np.percentile(nonzero, 99)) if len(nonzero) else float(q[5])
         return {
@@ -233,7 +239,7 @@ def format_summary(summary: dict[str, Any]) -> str:
         warnings = []
         if s.get("kind") == "waveform":
             warnings.append(f"waveform ({s['within_second_share']:.0%} of its variation is within a second): "
-                            "not supported yet, a one-second grid would erase or blur it")
+                            f"{s['suggestion']['note']}")
         if s.get("scaled_per_record"):
             warnings.append("rescaled to 0-1 in every record: no unit, values and absolute thresholds "
                             "are not comparable between records")
