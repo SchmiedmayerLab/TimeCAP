@@ -46,3 +46,9 @@ per hour in one-day windows, with captions of every level in one TimeNet
 child dataset. Built on the branch `karl/timenet-multilevel` (levels,
 resampling finer signals to a level's grid, a level tag on each caption)
 but not part of the current release. Until then, a profile uses one level.
+
+### Caption wording
+
+Some templates read "A increasing trend". The templates stay as they are in
+the current release so that captions match the ones the paper's models were
+trained on; fix the article (and check the other templates) in 2.0.
