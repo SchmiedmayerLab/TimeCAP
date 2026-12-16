@@ -81,12 +81,14 @@ def write_child(parent, windows: Iterable[Window], *, metadata: Mapping[str, Any
             for caption_index, caption in enumerate(recording.annotations):
                 content = caption_to_annotation(
                     caption, caption_index=caption_index, row_id=recording.row_id,
-                    window_start_us=window.start_us, period_us=window.period_us,
+                    window_start_us=window.start_us, period_us=window.period_us, level=window.level,
                 )
-                owners = [by_name.get(recording.channel_names[idx]) for idx in caption.channel_idxs]
+                signal_names = window.signal_names or recording.channel_names
+                owners = [by_name.get(signal_names[idx]) for idx in caption.channel_idxs]
                 owners = [owner for owner in owners if owner is not None] or [record]
-                # One occurrence per distinct owner; channel_idxs keeps duplicates and order.
-                for owner in dict.fromkeys(owners):
+                # One occurrence per distinct owner (two channels can come from one signal);
+                # channel_idxs keeps duplicates and order.
+                for owner in {id(owner): owner for owner in owners}.values():
                     owner.annotate(content)
     return child.write(path=Path(path))
 

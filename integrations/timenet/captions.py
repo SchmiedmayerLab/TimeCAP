@@ -13,8 +13,9 @@
   allows one span kind per key.
 - The occurrence metadata keeps what is needed to rebuild the caption without
   the signals: the TimeCap ``row_id`` of the captioned window, the caption's
-  position (``caption_index``), the exact ``channel_idxs``, and the window's
-  first sample time and sampling period.
+  position (``caption_index``), the exact ``channel_idxs``, the window's
+  first sample time and sampling period, and the caption level
+  (``timecap_level``) when the profile has several.
 - Windows become TimeNet spans in microseconds on the record's timeline:
   ``TimeInterval`` for a span and ``TimePoint`` for an instant (a single
   spike). TimeNet intervals are half-open, ``[start, end)``. TimeCap
@@ -35,6 +36,7 @@ ROW_ID = "timecap_row_id"
 WINDOW_START_US = "timecap_window_start_us"
 PERIOD_US = "timecap_period_us"
 WINDOW_END = "timecap_window_end"
+LEVEL = "timecap_level"
 LABEL = "label"
 CAPTION_TYPE = "caption_type"
 
@@ -71,7 +73,7 @@ def caption_key(caption_type: str, span: Any) -> str:
 
 
 def caption_to_annotation(caption: Annotation, *, caption_index: int, row_id: str,
-                          window_start_us: int, period_us: int):
+                          window_start_us: int, period_us: int, level: str | None = None):
     """The TimeNet annotation for one caption of the window that starts at ``window_start_us``."""
     from timenet.types import Annotation as TimeNetAnnotation
     from timenet.types import TimeInterval, TimePoint
@@ -83,6 +85,8 @@ def caption_to_annotation(caption: Annotation, *, caption_index: int, row_id: st
         WINDOW_START_US: int(window_start_us),
         PERIOD_US: int(period_us),
     }
+    if level is not None:
+        occurrence[LEVEL] = level
     span = None
     if caption.window is not None:
         start, end = (int(v) for v in caption.window)
