@@ -20,7 +20,13 @@ Requirements on the signals, checked per record:
   per minute), because captions name positions in that unit.
 - Their values are in the units the config expects, with missing samples
   stored as nulls. Dataset-specific cleaning (unit conversion, placeholder
-  zeros) belongs in the connector that builds the TimeNet dataset.
+  zeros) belongs in the connector that builds the TimeNet dataset. Units are
+  not compared with the signal's unit, because the same unit is often
+  spelled differently ("bpm", "count/min").
+
+A window's date is the record's ``date`` metadata moved forward by the
+window's offset: by whole days for a date, exactly for a date and time. A
+date that is neither is kept as it is.
 
 Booleans are read as 0.0/1.0, and nulls as NaN.
 """
@@ -29,6 +35,7 @@ from __future__ import annotations
 from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass
+from datetime import date, datetime, timedelta
 
 import numpy as np
 
@@ -97,12 +104,30 @@ def iter_windows(reader, config: ChannelConfig, *, dataset_id: str, window_sampl
         base_id = str(record.metadata.get("row_id") or f"{dataset_id}:{record.id}")
         for w in range(n_windows):
             row_id = base_id if size == n_values else f"{base_id}:{w * size}"
+            offset_us = w * size * period_us
             yield Window(
                 record_id=record.id,
-                start_us=start_us + w * size * period_us,
+                start_us=start_us + offset_us,
                 period_us=period_us,
-                recording=_recording(row_id, record.metadata, values[:, w * size:(w + 1) * size], config, signals),
+                recording=_recording(row_id, record.metadata, values[:, w * size:(w + 1) * size], config, signals,
+                                     window_date(record.metadata.get("date", ""), offset_us)),
             )
+
+
+def window_date(record_date, offset_us: int) -> str:
+    """``record_date`` (an ISO date or date and time) moved forward by ``offset_us``; see the module notes."""
+    text = str(record_date or "")
+    if not text or offset_us == 0:
+        return text
+    offset = timedelta(microseconds=offset_us)
+    try:
+        return (date.fromisoformat(text) + timedelta(days=offset.days)).isoformat()
+    except ValueError:
+        pass
+    try:
+        return (datetime.fromisoformat(text) + offset).isoformat()
+    except ValueError:
+        return text
 
 
 def _common_axis(record_id: int, signals) -> tuple[int, int, int]:
@@ -133,7 +158,8 @@ def signal_values(signal) -> np.ndarray:
     return values.to_numpy(zero_copy_only=False).astype(np.float32, copy=False)
 
 
-def _recording(row_id: str, metadata, values: np.ndarray, config: ChannelConfig, signals) -> Recording:
+def _recording(row_id: str, metadata, values: np.ndarray, config: ChannelConfig, signals,
+               window_date: str) -> Recording:
     units = []
     for name, signal in zip(config.names, signals):
         unit = config.meta[name][1] if name in config.meta else None
@@ -143,7 +169,7 @@ def _recording(row_id: str, metadata, values: np.ndarray, config: ChannelConfig,
     return Recording(
         row_id=row_id,
         user_id=str(metadata.get("user_id", "")),
-        date=str(metadata.get("date", "")),
+        date=window_date,
         values=np.ascontiguousarray(values),
         channel_names=tuple(config.names),
         display_names=tuple(config.display_name(name) for name in config.names),
