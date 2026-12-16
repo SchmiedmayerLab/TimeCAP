@@ -22,13 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from tqdm.auto import tqdm
 
-from annotator import Annotator
 from exporters.lean import write_caption_result
-from extractors.cross_channel import CrossChannelExtractor
-from extractors.statistical import StatisticalExtractor
-from extractors.semantic import SemanticExtractor
-from extractors.structural import StructuralExtractor
-from synthesizers.wesad_states import default_wesad_synthesizers
+from wesad.annotator import build_annotator
 from timef.schema import CaptionResult
 
 
@@ -59,15 +54,7 @@ def main():
 
     dataset, transformer, channel_config = _build_wesad(args.wesad_dataset_dir)
 
-    annotator = Annotator([
-        StatisticalExtractor(channel_config),
-        StructuralExtractor(channel_config),
-        SemanticExtractor(channel_config),
-        CrossChannelExtractor(
-            channel_config,
-            synthesizers=default_wesad_synthesizers(),
-        ),
-    ])
+    annotator = build_annotator(channel_config)
 
     n_total = len(dataset)
     start = args.start

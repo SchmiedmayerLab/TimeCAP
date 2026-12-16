@@ -22,11 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from tqdm.auto import tqdm
 
-from annotator import Annotator
 from exporters.lean import write_caption_result
-from extractors.semantic import SemanticExtractor
-from extractors.structural import StructuralExtractor
-from mhc.cross_channel import default_extractor
+from mhc.annotator import build_annotator
 from timef.schema import CaptionResult
 
 
@@ -84,11 +81,7 @@ def main():
             args.min_valid_hours, args.split_file
         )
 
-    annotator = Annotator([
-        StructuralExtractor(channel_config),
-        SemanticExtractor(channel_config),
-        default_extractor(channel_config),
-    ])
+    annotator = build_annotator(channel_config)
 
     n_total = len(dataset)
     start = args.start
