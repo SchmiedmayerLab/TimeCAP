@@ -57,6 +57,17 @@ class StructuralDetector(abc.ABC):
         self.filter_zeros = filter_zeros
 
     def detect(self, raw_signal: np.ndarray) -> list[DetectionResult]:
+        """Detect events in ``raw_signal``.
+
+        Missing samples (and zeros, with ``filter_zeros``) are dropped before
+        ``_detect`` runs. Settings that count samples therefore count the
+        remaining readings, not grid steps: ``SpikeDetector``'s
+        ``min_distance`` and ``min_width`` and ``TrendDetector``'s
+        ``min_window``. On a signal with gaps, such as CGM readings every 5
+        minutes on a one-minute grid, these span more time than their value
+        suggests. ``TrendDetector``'s ``min_span`` and all reported positions
+        are in grid steps.
+        """
         mask = ~np.isnan(raw_signal)
         if self.filter_zeros:
             mask &= raw_signal != 0
