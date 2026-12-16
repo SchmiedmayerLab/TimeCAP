@@ -18,7 +18,6 @@ import json
 import subprocess
 import sys
 from collections import Counter
-from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -26,10 +25,9 @@ import pytest
 
 from conftest import REPO_ROOT
 from test_timenet_captions import needs_timenet
+from timenet_parents import STEP_HOURS, hr_steps_signals
 
 EXAMPLE = "integrations/timenet/examples/heart_rate_steps.py:PROFILE"
-DAY_S = 24 * 3600
-STEP_HOURS = (8, 12, 18)  # hours with a burst of walking
 
 
 def test_resample_methods_ignore_missing_samples():
@@ -64,44 +62,12 @@ def test_load_profile_from_file_and_module():
         load_profile("no-such-profile")
 
 
-def _signals():
-    """Two days: heart rate per second with one spike a day, steps per minute with three walks a day."""
-    rng = np.random.default_rng(0)
-    records = []
-    for day in range(2):
-        heart_rate = (65 + 3 * rng.standard_normal(DAY_S)).astype(np.float32)
-        heart_rate[10 * 3600 + 600: 10 * 3600 + 660] += 50  # a one-minute spike at 10:10
-        heart_rate[3 * 3600: 3 * 3600 + 120] = np.nan  # two minutes without a reading
-        steps = rng.integers(0, 3, 24 * 60).astype(np.float32)
-        for hour in STEP_HOURS:
-            steps[hour * 60: hour * 60 + 30] = 100 + 10 * day  # 30 minutes of walking
-        records.append({"heart_rate": heart_rate, "steps": steps})
-    return records
-
-
 @pytest.fixture(scope="module")
 def registry(tmp_path_factory) -> Path:
-    import pyarrow as pa
-    from timenet.dataset import Record, RegularAxis, Signal, Source, TimeFDataset
-    from timenet.types import DatasetMetadata, MissingReason, MissingValues, TimeSeriesSpec
+    from timenet_parents import build_hr_steps
 
     root = tmp_path_factory.mktemp("timenet_levels")
-    dataset = TimeFDataset(metadata=DatasetMetadata(
-        dataset_id="timecap-test/hr-steps", dataset_version="1.0.0", name="Synthetic heart rate and steps",
-        description="Synthetic signals for the TimeCap tests.", license="MIT",
-    ))
-    missing = MissingValues(reason=MissingReason.NOT_RECORDED, description="no reading")
-    periods = {"heart_rate": 1_000_000, "steps": 60_000_000}
-    for day, values in enumerate(_signals()):
-        signals = tuple(
-            Signal(name=name, time_axis=RegularAxis(period_us=Fraction(periods[name])),
-                   spec=TimeSeriesSpec(spec_type=name, name=name, unit_value=None, dtype="float32", missing=missing),
-                   data=pa.array(v, type=pa.float32(), mask=np.isnan(v)))
-            for name, v in values.items()
-        )
-        dataset.add_record(record=Record(sources=(Source(name="watch", signals=signals),),
-                                         metadata={"row_id": f"day{day}"}))
-    dataset.write(path=root)
+    build_hr_steps(root)
     return root
 
 
@@ -126,7 +92,7 @@ def test_hourly_level_resamples_each_channel_with_its_method(registry):
         windows = list(iter_windows(reader, hours.config(reader), dataset_id="x", window_samples=24,
                                     sources=hours.sources, level=hours.name))
     assert [w.recording.row_id for w in windows] == ["day0:hours", "day1:hours"]  # one window per record: no start
-    for window, raw in zip(windows, _signals()):
+    for window, raw in zip(windows, hr_steps_signals()):
         assert window.period_us == 3_600_000_000 and window.level == "hours"
         steps, hr_mean, hr_max = window.recording.values
         np.testing.assert_allclose(steps, raw["steps"].reshape(24, 60).sum(axis=1))

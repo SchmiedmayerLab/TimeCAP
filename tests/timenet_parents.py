@@ -77,3 +77,45 @@ def build_parent(variant: str, dataset_dir: Path, registry: Path) -> Path:
             metadata={"row_id": recording.row_id, "user_id": recording.user_id, "date": recording.date},
         ))
     return parent.write(path=registry)
+
+
+DAY_S = 24 * 3600
+STEP_HOURS = (8, 12, 18)  # hours with a burst of walking
+
+
+def hr_steps_signals():
+    """Two days: heart rate per second with one spike a day, steps per minute with three walks a day."""
+    rng = np.random.default_rng(0)
+    records = []
+    for day in range(2):
+        heart_rate = (65 + 3 * rng.standard_normal(DAY_S)).astype(np.float32)
+        heart_rate[10 * 3600 + 600: 10 * 3600 + 660] += 50  # a one-minute spike at 10:10
+        heart_rate[3 * 3600: 3 * 3600 + 120] = np.nan  # two minutes without a reading
+        steps = rng.integers(0, 3, 24 * 60).astype(np.float32)
+        for hour in STEP_HOURS:
+            steps[hour * 60: hour * 60 + 30] = 100 + 10 * day  # 30 minutes of walking
+        records.append({"heart_rate": heart_rate, "steps": steps})
+    return records
+
+
+def build_hr_steps(registry: Path) -> Path:
+    """Write ``timecap-test/hr-steps``: two days, heart rate every second and steps every minute."""
+    from timenet.dataset import Record, RegularAxis, Signal, Source, TimeFDataset
+    from timenet.types import DatasetMetadata, MissingReason, MissingValues, TimeSeriesSpec
+
+    dataset = TimeFDataset(metadata=DatasetMetadata(
+        dataset_id="timecap-test/hr-steps", dataset_version="1.0.0", name="Synthetic heart rate and steps",
+        description="Synthetic signals for the TimeCap tests.", license="MIT",
+    ))
+    missing = MissingValues(reason=MissingReason.NOT_RECORDED, description="no reading")
+    periods = {"heart_rate": 1_000_000, "steps": 60_000_000}
+    for day, values in enumerate(hr_steps_signals()):
+        signals = tuple(
+            Signal(name=name, time_axis=RegularAxis(period_us=Fraction(periods[name])),
+                   spec=TimeSeriesSpec(spec_type=name, name=name, unit_value=None, dtype="float32", missing=missing),
+                   data=pa.array(v, type=pa.float32(), mask=np.isnan(v)))
+            for name, v in values.items()
+        )
+        dataset.add_record(record=Record(sources=(Source(name="watch", signals=signals),),
+                                         metadata={"row_id": f"day{day}"}))
+    return dataset.write(path=registry)
