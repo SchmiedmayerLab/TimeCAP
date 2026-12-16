@@ -137,6 +137,9 @@ def test_generic_profile_captions_any_dataset(timenet_registry):
     captions = read_captions(child.child_dir, sources_root=timenet_registry)
     types = {c.caption_type for rows in captions.values() for c in rows}
     assert captions and types <= {"statistical", "structural"} and "statistical" in types
+    # WESAD is sampled per second, so trend captions name seconds.
+    structural = [c.text for rows in captions.values() for c in rows if c.caption_type == "structural"]
+    assert structural and all("minute" not in text for text in structural)
 
 
 @needs_timenet

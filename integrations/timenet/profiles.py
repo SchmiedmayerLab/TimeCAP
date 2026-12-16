@@ -75,6 +75,22 @@ class Profile:
             raise ValueError(f"the levels of a profile with several levels need distinct names, got {names}")
 
 
+_TEMPLATES_DIR = Path(__file__).resolve().parents[2] / "templates"
+TEMPLATES_BY_TIME_UNIT = {
+    "seconds": _TEMPLATES_DIR / "templates_wesad.json",
+    "minutes": _TEMPLATES_DIR / "templates.json",
+    "hours": _TEMPLATES_DIR / "templates_hourly.json",
+}
+"""Caption templates whose statistical and structural captions name positions in each time unit."""
+
+
+def templates_for(time_unit: str) -> Path:
+    """The caption templates to use on a grid of ``time_unit``, so captions say "hours" on an hourly grid."""
+    if time_unit not in TEMPLATES_BY_TIME_UNIT:
+        raise ValueError(f"no caption templates for time_unit={time_unit!r}; use one of {sorted(TEMPLATES_BY_TIME_UNIT)}")
+    return TEMPLATES_BY_TIME_UNIT[time_unit]
+
+
 def caption_windows(reader, profile: Profile, *, dataset_id: str, window_samples: int | None = None,
                     max_records: int | None = None, skipped: Counter | None = None) -> Iterator[Window]:
     """Caption the records of ``reader`` on every level of ``profile``, one level after the other.
@@ -164,7 +180,8 @@ def generic_config(reader) -> ChannelConfig:
         meta={s.name: (s.spec.name or s.name, str(s.spec.unit_value or ""), 1) for s in signals},
         continuous=continuous,
         detectors={name: [TrendDetector()] for name in continuous},
-        time_unit=units[periods.pop()],
+        time_unit=(time_unit := units[periods.pop()]),
+        templates_path=templates_for(time_unit),
     )
 
 
