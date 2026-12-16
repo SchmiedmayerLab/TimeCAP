@@ -109,6 +109,23 @@ python scripts/caption_timenet.py <registry>/<org>/<name>/<version> --profile ge
 statistical and trend captions on any dataset. Reading the child needs the
 original dataset in the same registry. The code is in `integrations/timenet/`.
 
+A profile can caption on several levels, each with its own channels, time grid,
+extractors and window length. Signals sampled more finely than a level's grid
+are aggregated to it (`mean`, `sum`, `min` or `max` per channel), and a level
+can derive several channels from one signal. For example,
+`integrations/timenet/examples/heart_rate_steps.py` finds heart rate spikes per
+second in one-hour windows, and step spikes per hour in one-day windows next
+to the hourly mean and maximum heart rate:
+
+```bash
+python scripts/caption_timenet.py <version_dir> \
+    --profile integrations/timenet/examples/heart_rate_steps.py:PROFILE
+```
+
+Captions of all levels go into one child dataset. Each caption's `row_id` and
+its `timecap_level` metadata name its level. Copy the example to write a
+profile for your own signals.
+
 ## Library usage
 
 ```python
