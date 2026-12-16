@@ -13,8 +13,8 @@
   config's channels (for example ``hk_watch:HKQuantityTypeIdentifierHeartRate``),
   in TimeCap's units (heart rate in bpm).
 - ``openmhc`` and ``wesad-native`` read the upstream TimeNet datasets
-  ``openmhc/openmhc-xs-daily`` and ``wesad/wesad``, which keep the native
-  rates and source units, and prepare them as TimeCap's own loaders do
+  ``openmhc/openmhc-daily`` (or its subset ``openmhc/openmhc-xs-daily``) and
+  ``wesad/wesad``, which keep the native rates and source units, and prepare them as TimeCap's own loaders do
   (``integrations/timenet/prepare.py``) before the same extractors run.
 - ``generic`` works on any dataset: one channel per signal of the first
   record, statistical captions and trend captions. Spike, semantic and
@@ -117,7 +117,7 @@ PROFILES: dict[str, Profile] = {
                           _mhc_weekly_config, _mhc_annotator, 168),
     "wesad": Profile("WESAD sessions at one sample per second, captioned whole.",
                      _wesad_config, _wesad_annotator, None),
-    "openmhc": Profile("openmhc/openmhc-xs-daily from TimeNet: cleaned like MHC days, one window per day.",
+    "openmhc": Profile("openmhc/openmhc-daily or -xs-daily from TimeNet: cleaned like MHC days, one window per day.",
                        _mhc_daily_config, _mhc_annotator, 1440, _openmhc_windows),
     "wesad-native": Profile("wesad/wesad from TimeNet: native signals binned to 1 Hz like the raw pickle path.",
                             _wesad_config, _wesad_annotator, None, _wesad_native_windows),

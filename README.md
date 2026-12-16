@@ -107,12 +107,14 @@ python scripts/caption_timenet.py <registry>/<org>/<name>/<version> --profile ge
 `--profile` picks the channels and extractors: `mhc-daily`, `mhc-weekly` and
 `wesad` give the same captions as the export scripts, and `generic` gives
 statistical and trend captions on any dataset. `openmhc` and `wesad-native`
-caption the native-rate `openmhc/openmhc-xs-daily` and `wesad/wesad` datasets
-built by TimeNet's connectors: they first cut the TimeNet records into TimeCap's
-windows (one per OpenMHC day, one per WESAD subject at 1 Hz), and give the same captions as the export
-scripts on the original files (`scripts/check_timenet_parity.py` checks this,
-and `scripts/check_timenet_roundtrip.py` checks the written child). Reading the
-child needs the original dataset in the same registry. The code is in `integrations/timenet/`.
+caption the native-rate `openmhc/openmhc-daily` (or `openmhc/openmhc-xs-daily`)
+and `wesad/wesad` datasets built by TimeNet's connectors: they first cut the
+TimeNet records into TimeCap's windows (one per OpenMHC day, one per WESAD
+subject at 1 Hz), and give the same captions as the export scripts on the
+original files (`scripts/check_timenet_parity.py` checks this, and
+`scripts/check_timenet_roundtrip.py` checks the written child). Reading the
+child needs the original dataset in the same registry. The code is in
+`integrations/timenet/`.
 
 ## Library usage
 

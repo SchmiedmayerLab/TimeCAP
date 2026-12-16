@@ -7,9 +7,10 @@
 #
 """Turn records of the upstream TimeNet datasets into TimeCap recordings.
 
-The TimeNet connectors ``openmhc/openmhc-xs-daily`` and ``wesad/wesad`` keep each source at its
-native rate, in its own units, with no value changed. TimeCap's preparation happens here, with the
-same code as TimeCap's own loaders, so captions from either path agree:
+The TimeNet connectors ``openmhc/openmhc-daily`` (and its subset ``openmhc/openmhc-xs-daily``) and
+``wesad/wesad`` keep each source at its native rate, in its own units, with no value changed.
+TimeCap's preparation happens here, with the same code as TimeCap's own loaders, so captions from
+either path agree:
 
 - OpenMHC: each day of a record goes through ``MHCTransformer`` (heart rate from beats per second
   to bpm, placeholder zeros to missing), one 1440-minute window per day.
@@ -50,7 +51,7 @@ def _value(annotation):
 
 
 def openmhc_windows(record, config: ChannelConfig, *, dataset_id: str) -> Iterator[Window]:
-    """One window per day of an ``openmhc/openmhc-xs-daily`` record, cleaned by ``MHCTransformer``."""
+    """One window per day of an OpenMHC or OpenMHC-XS record, cleaned by ``MHCTransformer``."""
     from mhc.transformer import MHCTransformer
 
     by_name = {signal.name: signal for signal in record.signals}
