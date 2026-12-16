@@ -16,24 +16,104 @@
   record, statistical captions and trend captions. Spike, semantic and
   cross-channel captions need channel-specific settings, so they come only
   with a dataset profile.
+
+A profile can caption on several levels, each with its own channels, grid
+(the config's ``time_unit``), extractors and window length: for example heart
+rate spikes per second in one-hour windows, and step spikes per hour in
+one-day windows. Each level is an independent pass over the records, and
+finer signals are resampled to the level's grid (see ``source``). A level can
+also derive channels from finer signals (the hourly mean and maximum heart
+rate), so captions that compare channels work on the coarser grid. Captions
+of every level go into the same child dataset; their ``row_id`` and their
+``timecap_level`` metadata name the level.
+
+Profiles outside this module are loaded with ``load_profile("file.py:NAME")``
+or ``load_profile("package.module:NAME")``; see
+``integrations/timenet/examples/heart_rate_steps.py``.
 """
 from __future__ import annotations
 
-from collections.abc import Callable
-from dataclasses import dataclass
+import importlib
+import importlib.util
+from collections import Counter
+from collections.abc import Callable, Iterator, Mapping
+from dataclasses import dataclass, field
+from pathlib import Path
 
 from annotator import Annotator
 from extractors import ChannelConfig
+from integrations.timenet.source import ChannelSource, Window, iter_windows
+
+
+@dataclass(frozen=True)
+class Level:
+    """One captioning pass: channels on one grid, their extractors and the window length."""
+
+    config: Callable[[object], ChannelConfig]
+    """Builds the channel config, given the open parent ``TimeFReader``. Its
+    ``time_unit`` is the level's grid."""
+    annotator: Callable[[ChannelConfig], Annotator]
+    window_samples: int | None = None
+    """Default window length in samples, or ``None`` to caption each record whole."""
+    name: str | None = None
+    """Added to each ``row_id`` and stored with each caption. Required when a
+    profile has more than one level."""
+    sources: Mapping[str, ChannelSource] = field(default_factory=dict)
+    """Signal and resample method of channels that are not simply the signal of the same name."""
 
 
 @dataclass(frozen=True)
 class Profile:
     description: str
-    config: Callable[[object], ChannelConfig]
-    """Builds the channel config, given the open parent ``TimeFReader``."""
-    annotator: Callable[[ChannelConfig], Annotator]
-    window_samples: int | None
-    """Default window length in samples, or ``None`` to caption each record whole."""
+    levels: tuple[Level, ...]
+
+    def __post_init__(self):
+        if not self.levels:
+            raise ValueError("a profile needs at least one level")
+        names = [level.name for level in self.levels]
+        if len(names) > 1 and (None in names or len(set(names)) != len(names)):
+            raise ValueError(f"the levels of a profile with several levels need distinct names, got {names}")
+
+
+def caption_windows(reader, profile: Profile, *, dataset_id: str, window_samples: int | None = None,
+                    max_records: int | None = None, skipped: Counter | None = None) -> Iterator[Window]:
+    """Caption the records of ``reader`` on every level of ``profile``, one level after the other.
+
+    ``window_samples`` overrides the window length of a single-level profile.
+    """
+    if window_samples is not None and len(profile.levels) > 1:
+        raise ValueError("window_samples can only override the window of a single-level profile")
+    for level in profile.levels:
+        config = level.config(reader)
+        annotator = level.annotator(config)
+        for window in iter_windows(reader, config, dataset_id=dataset_id,
+                                   window_samples=window_samples or level.window_samples,
+                                   max_records=max_records, skipped=skipped,
+                                   sources=level.sources, level=level.name):
+            window.recording.annotations.extend(annotator.annotate(window.recording))
+            yield window
+
+
+def load_profile(spec: str) -> Profile:
+    """A built-in profile by name, or ``path/to/file.py:NAME`` or ``package.module:NAME``."""
+    if spec in PROFILES:
+        return PROFILES[spec]
+    target, sep, attr = spec.rpartition(":")
+    if not sep:
+        raise ValueError(f"unknown profile {spec!r}; use one of {sorted(PROFILES)} or <file.py|module>:<NAME>")
+    if target.endswith(".py"):
+        path = Path(target).resolve()
+        module_spec = importlib.util.spec_from_file_location(f"timecap_profile_{path.stem}", path)
+        if module_spec is None or not path.is_file():
+            raise ValueError(f"no profile file at {path}")
+        module = importlib.util.module_from_spec(module_spec)
+        module_spec.loader.exec_module(module)
+    else:
+        module = importlib.import_module(target)
+    profile = getattr(module, attr, None)
+    if not isinstance(profile, Profile):
+        raise ValueError(f"{spec!r} is not a Profile")
+    return profile
 
 
 def _mhc_daily_config(_reader) -> ChannelConfig:
@@ -96,11 +176,11 @@ def _generic_annotator(config: ChannelConfig) -> Annotator:
 
 PROFILES: dict[str, Profile] = {
     "mhc-daily": Profile("MyHeartCounts days: 19 channels, one sample per minute, 1440-sample windows.",
-                         _mhc_daily_config, _mhc_annotator, 1440),
+                         (Level(_mhc_daily_config, _mhc_annotator, 1440),)),
     "mhc-weekly": Profile("MyHeartCounts weeks: 19 channels, one sample per hour, 168-sample windows.",
-                          _mhc_weekly_config, _mhc_annotator, 168),
+                          (Level(_mhc_weekly_config, _mhc_annotator, 168),)),
     "wesad": Profile("WESAD sessions at one sample per second, captioned whole.",
-                     _wesad_config, _wesad_annotator, None),
+                     (Level(_wesad_config, _wesad_annotator),)),
     "generic": Profile("Any dataset: statistical and trend captions on every signal, records captioned whole.",
-                       generic_config, _generic_annotator, None),
+                       (Level(generic_config, _generic_annotator),)),
 }
