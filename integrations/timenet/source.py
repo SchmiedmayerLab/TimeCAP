@@ -37,7 +37,7 @@ from __future__ import annotations
 
 import warnings
 from collections import Counter
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass
 
 import numpy as np
@@ -110,7 +110,8 @@ class Window:
 
 def iter_windows(reader, config: ChannelConfig, *, dataset_id: str, window_samples: int | None = None,
                  max_records: int | None = None, skipped: Counter | None = None,
-                 sources: Mapping[str, ChannelSource] | None = None, level: str | None = None) -> Iterator[Window]:
+                 sources: Mapping[str, ChannelSource] | None = None, level: str | None = None,
+                 record_ids: Iterable[int] | None = None) -> Iterator[Window]:
     """Yield the windows of every record of ``reader`` (a ``timenet.reader.TimeFReader``).
 
     ``sources`` maps channel names to the signal they come from and how to
@@ -118,6 +119,9 @@ def iter_windows(reader, config: ChannelConfig, *, dataset_id: str, window_sampl
     ``level`` names the caption level: it is stored on each window and added
     to the ``row_id`` (``<record>:<level>:<start>``), so windows of different
     levels never share a seed or a key.
+
+    ``record_ids`` limits the records to read (in that order); ``max_records``
+    then caps how many of them are used.
 
     ``skipped`` counts what was left out: records without any channel of the
     config (``no_channels``), trailing samples that do not fill a resampling
@@ -130,7 +134,8 @@ def iter_windows(reader, config: ChannelConfig, *, dataset_id: str, window_sampl
         raise ValueError(f"no sampling period known for time_unit={config.time_unit!r}")
     sources = {name: (sources or {}).get(name, ChannelSource(name)) for name in config.names}
     skipped = Counter() if skipped is None else skipped
-    records = reader.iter_records(with_annotations=False, load=LoadPlan.ALL_EAGER)
+    records = reader.iter_records(None if record_ids is None else list(record_ids),
+                                  with_annotations=False, load=LoadPlan.ALL_EAGER)
     for n, record in enumerate(records):
         if max_records is not None and n >= max_records:
             break

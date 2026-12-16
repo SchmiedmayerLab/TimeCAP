@@ -36,7 +36,7 @@ from __future__ import annotations
 import importlib
 import importlib.util
 from collections import Counter
-from collections.abc import Callable, Iterator, Mapping
+from collections.abc import Callable, Iterable, Iterator, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -92,10 +92,12 @@ def templates_for(time_unit: str) -> Path:
 
 
 def caption_windows(reader, profile: Profile, *, dataset_id: str, window_samples: int | None = None,
-                    max_records: int | None = None, skipped: Counter | None = None) -> Iterator[Window]:
+                    max_records: int | None = None, skipped: Counter | None = None,
+                    record_ids: Iterable[int] | None = None) -> Iterator[Window]:
     """Caption the records of ``reader`` on every level of ``profile``, one level after the other.
 
     ``window_samples`` overrides the window length of a single-level profile.
+    ``record_ids`` limits the records to caption.
     """
     if window_samples is not None and len(profile.levels) > 1:
         raise ValueError("window_samples can only override the window of a single-level profile")
@@ -105,7 +107,8 @@ def caption_windows(reader, profile: Profile, *, dataset_id: str, window_samples
         for window in iter_windows(reader, config, dataset_id=dataset_id,
                                    window_samples=window_samples or level.window_samples,
                                    max_records=max_records, skipped=skipped,
-                                   sources=level.sources, level=level.name):
+                                   sources=level.sources, level=level.name,
+                                   record_ids=None if record_ids is None else list(record_ids)):
             window.recording.annotations.extend(annotator.annotate(window.recording))
             yield window
 
