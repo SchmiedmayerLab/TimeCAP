@@ -16,10 +16,13 @@ signal gets an all-missing channel.
 The config's ``time_unit`` sets the grid the captions are made on (``minutes``
 means one sample per minute), because captions name positions in that unit.
 Signals sampled more finely are resampled to that grid by aggregating whole
-bins of samples (``resample``): ``mean``, ``sum``, ``min`` or ``max``, ignoring
-missing samples. Booleans default to ``max`` (on if on at any time in the bin);
-other signals need their method set in a ``ChannelSource``, because the right
-one depends on the signal (``sum`` for step counts, ``mean`` for heart rate).
+bins of samples (``resample``): ``mean``, ``sum``, ``min``, ``max`` or
+``abs_mean``, ignoring missing samples. ``abs_mean`` is the mean absolute value,
+a rough amplitude for waves centred on zero, such as breathing or pulse waves
+(TimeCap's WESAD pipeline treats respiration and BVP this way). Booleans
+default to ``max`` (on if on at any time in the bin); other signals need
+their method set in a ``ChannelSource``, because the right one depends on
+the signal (``sum`` for step counts, ``mean`` for heart rate).
 Several channels can be derived from one signal, for example the hourly mean
 and maximum of a heart rate sampled every second.
 
@@ -54,7 +57,7 @@ PERIOD_US = {
 }
 
 
-RESAMPLE_METHODS = ("mean", "sum", "min", "max")
+RESAMPLE_METHODS = ("mean", "sum", "min", "max", "abs_mean")
 
 
 @dataclass(frozen=True)
@@ -77,6 +80,8 @@ def resample(values: np.ndarray, factor: int, method: str) -> np.ndarray:
     A bin with no finite sample is NaN. Trailing samples that do not fill a
     bin are dropped.
     """
+    if method == "abs_mean":
+        values = np.abs(values)
     if factor == 1:
         return values
     bins = values[: len(values) // factor * factor].reshape(-1, factor)
@@ -86,7 +91,7 @@ def resample(values: np.ndarray, factor: int, method: str) -> np.ndarray:
         if method == "sum":
             out = np.nansum(bins, axis=1)
         else:
-            out = {"mean": np.nanmean, "min": np.nanmin, "max": np.nanmax}[method](bins, axis=1)
+            out = {"mean": np.nanmean, "abs_mean": np.nanmean, "min": np.nanmin, "max": np.nanmax}[method](bins, axis=1)
     out = out.astype(np.float32, copy=False)
     out[empty] = np.nan
     return out

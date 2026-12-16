@@ -41,6 +41,16 @@ def test_resample_methods_ignore_missing_samples():
     assert resample(values, 1, "sum") is values
 
 
+def test_abs_mean_gives_the_amplitude_of_a_wave():
+    from integrations.timenet.source import resample
+
+    t = np.arange(400) / 100  # four seconds at 100 Hz, one cycle a second
+    wave = np.sin(2 * np.pi * t).astype(np.float32)
+    np.testing.assert_allclose(resample(wave, 100, "mean"), 0, atol=1e-6)
+    np.testing.assert_allclose(resample(2 * wave, 100, "abs_mean"), 4 / np.pi, rtol=1e-3)
+    np.testing.assert_array_equal(resample(np.array([-1, 2], dtype=np.float32), 1, "abs_mean"), [1, 2])
+
+
 def test_profile_levels_need_distinct_names():
     from integrations.timenet.profiles import PROFILES, Level, Profile
 
