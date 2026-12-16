@@ -77,6 +77,59 @@ def test_summary_tells_counts_from_continuous_signals(hr_steps):
     assert signals["steps"]["suggestion"]["resample"] == "sum"
     assert signals["heart_rate"]["missing_fraction"] > 0
     assert "heart_rate [continuous]" in format_summary(summary)
+    assert not any(signals[n]["scaled_0_1"] or signals[n]["scaled_per_record"] for n in signals)
+    assert "warning:" not in format_summary(summary)
+
+
+def test_within_second_share_tells_waveforms_from_slow_signals():
+    import numpy as np
+
+    from integrations.timenet.summary import WAVEFORM_WITHIN_SECOND_SHARE, within_second_share
+
+    t = np.arange(60 * 100) / 100  # one minute at 100 Hz
+    breathing = np.sin(2 * np.pi * 0.25 * t)  # 15 breaths a minute
+    drift = t / 60
+    assert within_second_share(breathing, 100) > WAVEFORM_WITHIN_SECOND_SHARE
+    assert within_second_share(drift, 100) < 0.001
+
+
+@needs_timenet
+def test_summary_warns_about_waveforms_and_scaled_values(tmp_path):
+    from fractions import Fraction
+
+    import numpy as np
+    import pyarrow as pa
+    from timenet.dataset import Record, RegularAxis, Signal, Source, TimeFDataset
+    from timenet.reader import TimeFReader
+    from timenet.types import DatasetMetadata, TimeSeriesSpec
+
+    from integrations.timenet.summary import format_summary, summarize
+
+    dataset = TimeFDataset(metadata=DatasetMetadata(
+        dataset_id="timecap-test/waveform", dataset_version="1.0.0", name="Synthetic waveform",
+        description="Synthetic signals for the TimeCap tests.", license="MIT",
+    ))
+    t = np.arange(120 * 100) / 100
+    for i in range(3):
+        values = {"respiration": (0.5 + 0.4 * np.sin(2 * np.pi * 0.25 * t + i), 10_000),  # 0-1, no unit
+                  "worn": ((np.arange(120) % 40 < 30).astype(np.float32), 1_000_000)}  # on/off
+        signals = tuple(
+            Signal(name=name, time_axis=RegularAxis(period_us=Fraction(period)),
+                   spec=TimeSeriesSpec(spec_type=name, name=name, unit_value=None, dtype="float32"),
+                   data=pa.array(v.astype(np.float32), type=pa.float32()))
+            for name, (v, period) in values.items()
+        )
+        dataset.add_record(record=Record(sources=(Source(name="belt", signals=signals),),
+                                         metadata={"row_id": f"r{i}"}))
+    with TimeFReader.open(dataset.write(path=tmp_path)) as reader:
+        summary = summarize(reader)
+    signals = summary["signals"]
+    assert signals["respiration"]["kind"] == "waveform"
+    assert signals["respiration"]["suggestion"]["families"] == []
+    assert signals["respiration"]["scaled_0_1"]
+    assert signals["worn"]["kind"] == "event" and not signals["worn"]["scaled_0_1"]
+    text = format_summary(summary)
+    assert "warning:" in text and "respiration" in text
 
 
 @needs_timenet

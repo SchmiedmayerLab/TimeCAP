@@ -19,6 +19,24 @@ and detector settings:
 - ``continuous``: anything else (heart rate, temperature). Statistical,
   trend and spike captions; ``mean`` when resampled.
 - ``constant``: a single value; nothing to caption.
+- ``waveform``: sampled faster than once a second, with at least 5% of its
+  variation within a second (a breathing or pulse wave, ECG, acceleration).
+  TimeCap captions on a grid of one second or coarser, which erases or
+  blurs such signals, so there is no suggestion: waveforms are not
+  supported yet (see ROADMAP.md).
+
+Flags that warn about signals that need care:
+
+- ``scaled_0_1``: the signal has no unit and all its values lie between 0 and
+  1 while covering most of that range, so it was probably rescaled (min-max
+  normalized). Values have no physical meaning, and thresholds may not mean
+  the same between records or subjects.
+- ``scaled_per_record``: in at least 90% of the sampled records the signal
+  spans exactly 0 to 1, i.e. it was rescaled per record. Values cannot be
+  compared between records at all, so absolute thresholds (a spike height,
+  a pause level) mean something different in every record.
+- ``within_second_share``: for signals faster than 1 Hz, the share of their
+  variation within a second, which a one-second grid removes.
 
 The suggestions are only starting points: the thresholds come from the
 sampled values (for example a spike prominence of three robust standard
@@ -34,15 +52,32 @@ import numpy as np
 from integrations.timenet.source import PERIOD_US, signal_values
 
 _MAX_VALUES = 500_000  # values kept per signal for percentiles
+WAVEFORM_WITHIN_SECOND_SHARE = 0.05  # breathing waves have 0.1-0.3, pulse waves 0.6-0.9, slow signals < 0.001
 
 
 def describe_period(period_us: int) -> str:
-    """``60000000`` -> ``"1 minute"``; falls back to microseconds."""
+    """``60000000`` -> ``"1 minute"``, ``10000`` -> ``"10 ms (100 Hz)"``."""
     for unit, size in sorted(PERIOD_US.items(), key=lambda item: -item[1]):
         if period_us % size == 0:
             n = period_us // size
             return f"{n} {unit[:-1]}" + ("s" if n != 1 else "")
-    return f"{period_us} us"
+    rate = f"{1_000_000 / period_us:g} Hz"
+    return f"{period_us / 1000:g} ms ({rate})" if period_us % 1000 == 0 else f"{period_us} us ({rate})"
+
+
+def within_second_share(values: np.ndarray, samples_per_second: int) -> float:
+    """Share of the variance of ``values`` that is within one-second bins (what a one-second mean removes)."""
+    n = len(values) // samples_per_second * samples_per_second
+    if n < 2 * samples_per_second:
+        return 0.0
+    bins = values[:n].reshape(-1, samples_per_second)
+    total = float(np.nanvar(bins))
+    if not np.isfinite(total) or total <= 0:
+        return 0.0
+    import warnings
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        return float(np.nanmean(np.nanvar(bins, axis=1)) / total)
 
 
 def summarize(reader, *, max_records: int = 50, seed: int = 0) -> dict[str, Any]:
@@ -55,7 +90,8 @@ def summarize(reader, *, max_records: int = 50, seed: int = 0) -> dict[str, Any]
     sample_ids = [ids[i] for i in sample]
 
     info: dict[str, dict[str, Any]] = defaultdict(lambda: {"periods": set(), "lengths": [], "present": 0,
-                                                           "values": [], "n": 0, "missing": 0})
+                                                           "values": [], "n": 0, "missing": 0,
+                                                           "unit_range": 0, "within_second": []})
     starts_per_record = []
     for record in reader.iter_records(sample_ids, with_annotations=False, load=LoadPlan.ALL_EAGER):
         starts = set()
@@ -72,7 +108,13 @@ def summarize(reader, *, max_records: int = 50, seed: int = 0) -> dict[str, Any]
             entry["lengths"].append(len(values))
             entry["n"] += len(values)
             entry["missing"] += int(np.isnan(values).sum())
-            entry["values"].append(values[~np.isnan(values)])
+            finite = values[~np.isnan(values)]
+            entry["values"].append(finite)
+            if len(finite) and abs(float(finite.min())) < 1e-3 and abs(float(finite.max()) - 1) < 1e-3:
+                entry["unit_range"] += 1
+            if period is not None and period.denominator == 1 and 0 < int(period) < 1_000_000 \
+                    and 1_000_000 % int(period) == 0:
+                entry["within_second"].append(within_second_share(values, 1_000_000 // int(period)))
             starts.add(signal.span_us[0])
         starts_per_record.append(len(starts))
 
@@ -108,7 +150,11 @@ def _describe(name: str, entry: dict, values: np.ndarray, periods: list, n_recor
         "present_in": round(entry["present"] / max(n_records, 1), 3),
         "median_length": int(np.median(entry["lengths"])) if entry["lengths"] else 0,
         "missing_fraction": round(entry["missing"] / max(entry["n"], 1), 3),
+        "scaled_per_record": entry["present"] > 0 and entry["unit_range"] >= 0.9 * entry["present"],
+        "scaled_0_1": False,
     }
+    if entry["within_second"]:
+        out["within_second_share"] = round(float(np.median(entry["within_second"])), 3)
     if len(values) == 0:
         out.update(kind="constant", note="no values in the sampled records")
         return out
@@ -120,17 +166,23 @@ def _describe(name: str, entry: dict, values: np.ndarray, periods: list, n_recor
         whole_numbers=whole,
         percentiles={k: round(float(v), 3) for k, v in zip(("min", "p1", "p5", "p50", "p95", "p99", "max"), q)},
     )
+    out["scaled_0_1"] = bool(entry["unit"] is None and entry["dtype"] != "bool" and q[0] >= 0 and q[6] <= 1
+                             and q[5] - q[1] >= 0.5)
     mad = float(np.median(np.abs(values - q[3]))) * 1.4826
     distinct = np.unique(values[:10_000])
     if entry["dtype"] == "bool" or set(distinct.tolist()) <= {0.0, 1.0} and len(distinct) == 2:
         kind = "event"
     elif len(distinct) == 1:
         kind = "constant"
+    elif out.get("within_second_share", 0) >= WAVEFORM_WITHIN_SECOND_SHARE:
+        kind = "waveform"
     elif whole and q[0] >= 0 and out["zero_fraction"] >= 0.3:
         kind = "count"
     else:
         kind = "continuous"
     out["kind"] = kind
+    if kind in ("event", "constant"):  # on/off values span 0 to 1 by nature
+        out["scaled_0_1"] = out["scaled_per_record"] = False
     out["suggestion"] = _suggest(kind, q, mad, nonzero)
     return out
 
@@ -140,6 +192,8 @@ def _suggest(kind: str, q: np.ndarray, mad: float, nonzero: np.ndarray) -> dict[
         return {"families": ["semantic"], "group": "activity", "resample": "max"}
     if kind == "constant":
         return {"families": []}
+    if kind == "waveform":
+        return {"families": [], "note": "waveform: not supported yet; a one-second grid would erase or blur it"}
     if kind == "count":
         height = float(np.percentile(nonzero, 99)) if len(nonzero) else float(q[5])
         return {
@@ -176,6 +230,18 @@ def format_summary(summary: dict[str, Any]) -> str:
             f"~{s['median_length']} samples, in {s['present_in']:.0%} of records, "
             f"missing {s['missing_fraction']:.0%}; {values}"
         )
+        warnings = []
+        if s.get("kind") == "waveform":
+            warnings.append(f"waveform ({s['within_second_share']:.0%} of its variation is within a second): "
+                            "not supported yet, a one-second grid would erase or blur it")
+        if s.get("scaled_per_record"):
+            warnings.append("rescaled to 0-1 in every record: no unit, values and absolute thresholds "
+                            "are not comparable between records")
+        elif s.get("scaled_0_1") and s.get("kind") != "event":
+            warnings.append("no unit and all values within 0-1: probably rescaled, so values have no physical "
+                            "meaning and thresholds may differ between records or subjects")
+        for warning in warnings:
+            lines.append(f"    warning: {warning}")
         if s.get("suggestion", {}).get("families"):
             lines.append(f"    suggested: {s['suggestion']}")
     return "\n".join(lines)
