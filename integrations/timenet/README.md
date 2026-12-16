@@ -60,7 +60,7 @@ suggests caption families and starting thresholds from the values.
 
 A profile says what to caption and how. Copy
 `.claude/skills/caption-timenet-dataset/reference/profile-template.py` to a
-file of your own and fill it in. Each level of a profile has:
+file of your own and fill it in. A profile has:
 
 - **channels**: which signals, their display names and units;
 - **caption families**: statistical summaries, structural captions from
@@ -73,8 +73,12 @@ file of your own and fill it in. Each level of a profile has:
   with a method you choose per signal (`sum` for counts, `mean` for heart
   rate).
 
-Use several levels for signals that need different resolutions; see
-`integrations/timenet/examples/heart_rate_steps.py`. Every setting is
+Different resolutions for different signals in one profile (several
+levels, see `integrations/timenet/examples/heart_rate_steps.py`) are planned
+for TimeCap 2.0 (`ROADMAP.md`); for now, use one level. Signals sampled
+faster than once a second whose shape matters (breathing or pulse waves,
+ECG) are not supported yet either; `inspect_timenet.py` marks them as
+`waveform`. Every setting is
 explained in
 `.claude/skills/caption-timenet-dataset/reference/caption-families.md`, and
 `reference/custom-extractors.md` there shows how to add your own detectors
@@ -101,8 +105,7 @@ This captions a sample of records without writing anything back. In
 - `examples.md`: the numbered captions of each example.
 
 Change the settings and preview again until the captions say what you would
-say about those windows. Use `--seed` to see other records, and `--level` to
-tune one level at a time.
+say about those windows. Use `--seed` to see other records.
 
 ### 4. Caption the whole dataset
 
