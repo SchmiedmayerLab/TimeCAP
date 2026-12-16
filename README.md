@@ -126,6 +126,11 @@ Captions of all levels go into one child dataset. Each caption's `row_id` and
 its `timecap_level` metadata name its level. Copy the example to write a
 profile for your own signals.
 
+To choose signals, detectors and thresholds for your own dataset and check
+them on plotted examples, see `integrations/timenet/README.md`. In Claude
+Code, ask it to run TimeCap on your TimeNet dataset: the
+`caption-timenet-dataset` skill walks you through it.
+
 ## Library usage
 
 ```python
