@@ -17,6 +17,8 @@ from detectors.spike import SpikeDetector, select_by_distance
 def test_equally_high_peaks_keep_the_earlier_one():
     peaks = np.array([528, 535, 538, 567])
     assert select_by_distance(peaks, np.ones(4), 10).tolist() == [528, 538, 567]
+    # Here the tie rule decides the answer: keeping the later peak would give [105].
+    assert select_by_distance(np.array([100, 105]), np.ones(2), 10).tolist() == [100]
 
 
 def test_higher_peak_wins_over_an_earlier_one():
