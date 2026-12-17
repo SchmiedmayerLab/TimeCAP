@@ -8,7 +8,7 @@
 from __future__ import annotations
 
 import numpy as np
-from scipy.signal import find_peaks
+from scipy.signal import find_peaks, peak_prominences, peak_widths
 
 from detectors import DetectionResult, StructuralDetector
 
@@ -37,18 +37,28 @@ class SpikeDetector(StructuralDetector):
         self.soft_top_k_margin = min(max(float(soft_top_k_margin), 0.0), 1.0)
 
     def _detect(self, filtered_signal: np.ndarray, indices: np.ndarray) -> list[DetectionResult]:
-        peaks, properties = find_peaks(
-            filtered_signal,
-            height=self.min_height,
-            prominence=self.min_prominence,
-            distance=self.min_distance,
-            width=self.min_width,
+        # Same steps as find_peaks(height=, distance=, prominence=, width=), but
+        # with our own distance step: SciPy breaks ties between equally high
+        # peaks with NumPy's unstable sort, which orders ties differently on
+        # different machines (for example macOS and Linux).
+        x = np.asarray(filtered_signal, dtype=float)
+        peaks, _ = find_peaks(x, height=self.min_height)
+        peaks = select_by_distance(peaks, x[peaks], self.min_distance)
+        if len(peaks) == 0:
+            return []
+        prominences, left_bases, right_bases = peak_prominences(x, peaks)
+        keep = prominences >= self.min_prominence
+        peaks, prominences, left_bases, right_bases = (
+            peaks[keep], prominences[keep], left_bases[keep], right_bases[keep]
         )
         if len(peaks) == 0:
             return []
+        widths = peak_widths(x, peaks, rel_height=0.5, prominence_data=(prominences, left_bases, right_bases))[0]
+        keep = widths >= self.min_width
+        peaks, prominences, widths = peaks[keep], prominences[keep], widths[keep]
+        if len(peaks) == 0:
+            return []
 
-        prominences = properties["prominences"].astype(float)
-        widths = properties.get("widths", np.ones_like(peaks, dtype=float)).astype(float)
         scores = prominences + 0.25 * widths
         raw_minutes = indices[peaks]
         order = np.lexsort((raw_minutes, -scores))
@@ -59,3 +69,27 @@ class SpikeDetector(StructuralDetector):
         max_score = float(scores[order[0]])
         event_type = "spike" if len(minutes) == 1 else "spike_multi"
         return [DetectionResult(event_type=event_type, spike_minutes=minutes, score=max_score)]
+
+
+def select_by_distance(peaks: np.ndarray, heights: np.ndarray, distance: int) -> np.ndarray:
+    """Drop peaks closer than ``distance`` samples to a higher one, like SciPy's ``distance``.
+
+    Peaks are visited from highest to lowest, and equally high peaks from
+    earliest to latest, so the result is the same on every machine. A visited
+    peak that is still kept removes the peaks less than ``distance`` away.
+    """
+    if distance <= 1 or len(peaks) < 2:
+        return peaks
+    keep = np.ones(len(peaks), dtype=bool)
+    for j in np.lexsort((peaks, -heights)):
+        if not keep[j]:
+            continue
+        k = j - 1
+        while k >= 0 and peaks[j] - peaks[k] < distance:
+            keep[k] = False
+            k -= 1
+        k = j + 1
+        while k < len(peaks) and peaks[k] - peaks[j] < distance:
+            keep[k] = False
+            k += 1
+    return peaks[keep]

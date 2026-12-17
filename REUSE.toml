@@ -8,6 +8,7 @@ path = [
     "templates/templates.json",
     "templates/templates_hourly.json",
     "templates/templates_wesad.json",
+    "tests/snapshots/*.json",
 ]
 SPDX-FileCopyrightText = "2026 Schmiedmayer Lab, ETH Zurich, and the project authors (see CONTRIBUTORS.md)"
 SPDX-License-Identifier = "MIT"
