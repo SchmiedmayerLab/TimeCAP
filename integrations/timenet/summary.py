@@ -14,8 +14,10 @@ and detector settings:
 
 - ``event``: booleans or 0/1 values (a state that is on or off). Semantic
   captions ("walking from 30 to 45"); ``max`` when resampled.
-- ``count``: non-negative whole numbers, mostly zero (steps, flights).
-  Statistical captions and spikes above a height; ``sum`` when resampled.
+- ``count``: non-negative and mostly zero: whole numbers with at least 30%
+  zeros (steps, flights), or any amounts with at least 90% zeros (grams of
+  carbohydrate at logged meals, insulin doses). Statistical captions and
+  spikes above a height; ``sum`` when resampled.
 - ``continuous``: anything else (heart rate, temperature). Statistical,
   trend and spike captions; ``mean`` when resampled.
 - ``constant``: a single value; nothing to caption.
@@ -40,8 +42,13 @@ Flags that warn about signals that need care:
   variation within a second, which a one-second grid removes.
 
 The suggestions are only starting points: the thresholds come from the
-sampled values (for example a spike prominence of three robust standard
-deviations), and the person who knows the data decides.
+sampled values, and the person who knows the data decides. A spike
+prominence is suggested twice, as three robust standard deviations: within a
+record (the median over records), and across all sampled values. When
+records differ a lot (people with and without diabetes, different devices)
+the across-records value is inflated and the within-record one is the better
+start; when records are short and mostly flat, the within-record value is too
+small and the across-records one is the better start.
 """
 from __future__ import annotations
 
@@ -92,7 +99,8 @@ def summarize(reader, *, max_records: int = 50, seed: int = 0) -> dict[str, Any]
 
     info: dict[str, dict[str, Any]] = defaultdict(lambda: {"periods": set(), "lengths": [], "present": 0,
                                                            "values": [], "n": 0, "missing": 0,
-                                                           "unit_range": 0, "within_second": []})
+                                                           "unit_range": 0, "within_second": [],
+                                                           "record_spread": []})
     starts_per_record = []
     for record in reader.iter_records(sample_ids, with_annotations=False, load=LoadPlan.ALL_EAGER):
         starts = set()
@@ -111,6 +119,8 @@ def summarize(reader, *, max_records: int = 50, seed: int = 0) -> dict[str, Any]
             entry["missing"] += int(np.isnan(values).sum())
             finite = values[~np.isnan(values)]
             entry["values"].append(finite)
+            if len(finite) >= 10:
+                entry["record_spread"].append(_robust_sd(finite))
             if len(finite) and abs(float(finite.min())) < 1e-3 and abs(float(finite.max()) - 1) < 1e-3:
                 entry["unit_range"] += 1
             if period is not None and period.denominator == 1 and 0 < int(period) < 1_000_000 \
@@ -177,18 +187,26 @@ def _describe(name: str, entry: dict, values: np.ndarray, periods: list, n_recor
         kind = "constant"
     elif out.get("within_second_share", 0) >= WAVEFORM_WITHIN_SECOND_SHARE:
         kind = "waveform"
-    elif whole and q[0] >= 0 and out["zero_fraction"] >= 0.3:
+    elif q[0] >= 0 and (whole and out["zero_fraction"] >= 0.3 or out["zero_fraction"] >= 0.9):
         kind = "count"
     else:
         kind = "continuous"
     out["kind"] = kind
     if kind in ("event", "constant"):  # on/off values span 0 to 1 by nature
         out["scaled_0_1"] = out["scaled_per_record"] = False
-    out["suggestion"] = _suggest(kind, q, mad, nonzero)
+    spreads = [s for s in entry["record_spread"] if s > 0]
+    within = float(np.median(spreads)) if spreads else mad
+    out["suggestion"] = _suggest(kind, q, mad, nonzero, within)
     return out
 
 
-def _suggest(kind: str, q: np.ndarray, mad: float, nonzero: np.ndarray) -> dict[str, Any]:
+def _robust_sd(values: np.ndarray) -> float:
+    """Median absolute deviation scaled to a standard deviation."""
+    return float(np.median(np.abs(values - np.median(values)))) * 1.4826
+
+
+def _suggest(kind: str, q: np.ndarray, mad: float, nonzero: np.ndarray, within: float) -> dict[str, Any]:
+    """``mad``: robust standard deviation of all sampled values; ``within``: the typical one within a record."""
     if kind == "event":
         return {"families": ["semantic"], "group": "activity", "resample": "max"}
     if kind == "constant":
@@ -208,14 +226,25 @@ def _suggest(kind: str, q: np.ndarray, mad: float, nonzero: np.ndarray) -> dict[
             "resample": "sum",
         }
     spread = mad if mad > 0 else float(q[5] - q[1]) / 3 or 1.0
+    within = within if within > 0 else spread
     return {
         "families": ["statistical", "structural"],
         "detectors": [
             {"type": "TrendDetector"},
-            {"type": "SpikeDetector", "min_prominence": round(3 * spread, 3), "top_k": 3},
+            {"type": "SpikeDetector", "min_prominence": round(3 * within, 3), "top_k": 3},
         ],
+        "prominence_across_records": round(3 * spread, 3),
         "resample": "mean",
     }
+
+
+def _share(x: float) -> str:
+    """A percentage that does not round 99.8% up to 100% or 0.2% down to 0%."""
+    if 0.99 < x < 1:
+        return ">99%"
+    if 0 < x < 0.01:
+        return "<1%"
+    return f"{x:.0%}"
 
 
 def format_summary(summary: dict[str, Any]) -> str:
@@ -229,7 +258,7 @@ def format_summary(summary: dict[str, Any]) -> str:
     ]
     for name, s in summary["signals"].items():
         pct = s.get("percentiles")
-        values = (f"p1 {pct['p1']}, median {pct['p50']}, p99 {pct['p99']}, zeros {s['zero_fraction']:.0%}"
+        values = (f"p1 {pct['p1']}, median {pct['p50']}, p99 {pct['p99']}, zeros {_share(s['zero_fraction'])}"
                   if pct else s.get("note", ""))
         lines.append(
             f"- {name} [{s.get('kind')}] {s['dtype']}, unit {s['unit'] or '-'}, every {s['period']}, "

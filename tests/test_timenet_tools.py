@@ -163,3 +163,58 @@ def test_preview_marks_each_detected_spike(hr_steps):
         window = next(w for w in caption_windows(reader, PROFILE, dataset_id="x") if w.level == "hours")
         spikes = detected_spikes(window, hours.config(reader))
     assert set(spikes[0]) <= set(STEP_HOURS) and spikes[0]
+
+
+def test_sparse_amounts_are_counts_and_spikes_use_the_spread_within_records():
+    import numpy as np
+
+    from integrations.timenet.summary import _describe
+
+    def entry(records):
+        from integrations.timenet.summary import _robust_sd
+        return {"display_name": "x", "dtype": "float32", "unit": "g", "periods": {60_000_000},
+                "lengths": [len(r) for r in records], "present": len(records), "n": sum(map(len, records)),
+                "missing": 0, "unit_range": 0, "within_second": [],
+                "record_spread": [_robust_sd(r) for r in records]}
+
+    carbs = [np.zeros(1440, dtype=np.float32) for _ in range(5)]
+    for r in carbs:
+        r[[480, 750, 1140]] = [42.5, 61.0, 33.3]
+    out = _describe("meal_carbs", entry(carbs), np.concatenate(carbs), [60_000_000], 5)
+    assert out["kind"] == "count" and out["suggestion"]["resample"] == "sum"
+
+    # Two people at different levels: the spread across records is far larger than within one.
+    rng = np.random.default_rng(0)
+    glucose = [100 + 5 * rng.standard_normal(1440), 180 + 5 * rng.standard_normal(1440)]
+    out = _describe("glucose", entry(glucose), np.concatenate(glucose), [60_000_000], 2)
+    spike = out["suggestion"]["detectors"][1]
+    assert 10 < spike["min_prominence"] < 20
+    assert out["suggestion"]["prominence_across_records"] > 5 * spike["min_prominence"]
+
+
+def test_preview_does_not_show_an_all_off_event_channel_as_a_miss():
+    import numpy as np
+
+    from integrations.timenet.preview import pick_examples
+    from integrations.timenet.source import Window
+    from timef.schema import Recording
+
+    def window(row_id, glucose_present):
+        values = np.zeros((2, 10), dtype=np.float32)
+        if not glucose_present:
+            values[0] = np.nan
+        recording = Recording(row_id=row_id, user_id="", date="", values=values,
+                              channel_names=("glucose", "meal"), display_names=("glucose", "meal"),
+                              units=("mg/dL", ""), has_any_data=np.array([glucose_present, True]),
+                              channel_variance=np.zeros(2, dtype=np.float32))
+        return Window(record_id=0, start_us=0, period_us=60_000_000, recording=recording)
+
+    windows = [window(f"meal-only-{i}", False) for i in range(6)] + [window("glucose", True)]
+
+    def misses(channels):
+        for seed in range(20):
+            picked = pick_examples(windows, 2, np.random.default_rng(seed), channels)
+            yield from (w.recording.row_id for w, why in picked if why == "data but no structural caption")
+
+    assert set(misses(frozenset({"glucose"}))) == {"glucose"}
+    assert any(m.startswith("meal-only") for m in misses(None))  # without channels, as before

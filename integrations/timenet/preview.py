@@ -66,8 +66,9 @@ def preview(reader, profile: Profile, out_dir: Path, *, dataset_id: str, n_examp
     for window in windows:
         by_level[window.level].append(window)
     per_level = max(2, n_examples // max(len(by_level), 1))
-    examples = [example for level_windows in by_level.values()
-                for example in pick_examples(level_windows, per_level, rng)]
+    examples = [example for level, level_windows in by_level.items()
+                for example in pick_examples(level_windows, per_level, rng,
+                                             frozenset(configs[level].detectors))]
     lines = ["# Example windows", "",
              "Numbers match the numbers on the plots. Give feedback by number, e.g. \"3 is not a real spike\".", ""]
     for n, (window, why) in enumerate(examples):
@@ -133,8 +134,14 @@ def format_stats(stats: dict[str, Any]) -> str:
     return "\n".join(lines)
 
 
-def pick_examples(windows: list[Window], n: int, rng) -> list[tuple[Window, str]]:
-    """Random windows, the windows with the most structural captions, and windows with data but none."""
+def pick_examples(windows: list[Window], n: int, rng,
+                  structural_channels: frozenset[str] | None = None) -> list[tuple[Window, str]]:
+    """Random windows, the windows with the most structural captions, and windows with data but none.
+
+    "With data" counts only ``structural_channels`` (the channels with
+    detectors) when given, so a window whose only data is an event channel
+    that is off all the time is not shown as a miss.
+    """
     if not windows or n <= 0:
         return []
 
@@ -149,7 +156,13 @@ def pick_examples(windows: list[Window], n: int, rng) -> list[tuple[Window, str]
     for i in busiest[: max(1, n // 4)]:
         if n_structural(windows[i]):
             chosen.setdefault(i, "most structural captions")
-    quiet = [int(i) for i in order if n_structural(windows[i]) == 0 and windows[i].recording.has_any_data.any()]
+    def has_structural_data(window: Window) -> bool:
+        recording = window.recording
+        return any(has and (structural_channels is None or name in structural_channels)
+                   for name, has in zip(recording.channel_names, recording.has_any_data))
+
+    quiet = [int(i) for i in order
+             if int(i) not in chosen and n_structural(windows[i]) == 0 and has_structural_data(windows[i])]
     for i in quiet[: max(1, n // 4)]:
         chosen.setdefault(i, "data but no structural caption")
     for i in order:

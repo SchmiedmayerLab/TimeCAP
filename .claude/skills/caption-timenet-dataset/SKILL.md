@@ -130,9 +130,12 @@ Go through these in order, a few questions at a time. Record each answer in
    signals) exist on this branch but are planned for TimeCap 2.0
    (`ROADMAP.md`), so do not offer them unless the person asks.
 6. **Starting thresholds.** Propose the suggestions from `summary.json`
-   (a spike prominence of about three robust standard deviations, a spike
-   height at the 99th percentile of non-zero counts) in plain words ("a heart
-   rate spike must rise at least 9 bpm above its surroundings"), and ask if
+   in plain words: a spike prominence of about three robust standard
+   deviations within a record (`prominence_across_records`, the same over
+   all records, is the better start when records are short and flat), and a
+   spike height at the 99th percentile of non-zero counts. Say them
+   concretely ("a heart rate spike must rise at least 9 bpm above its
+   surroundings"), and ask if
    they have domain thresholds instead (for example "anything above 100 bpm
    at rest counts").
 
