@@ -43,6 +43,8 @@ def run_export(dataset, transformer, annotator, args: argparse.Namespace) -> Non
     ``args.allow_failures``, failed rows are left out instead, and each one is
     written with its error to ``FAILED_ROWS_FILE`` next to the shards. Rows
     with fewer than ``args.min_active_channels`` active channels are dropped.
+    Shards and a failure log left in ``args.out`` by an earlier run are
+    removed before writing, so they cannot mix with this run's output.
     """
     n_total = len(dataset)
     start = args.start
@@ -87,6 +89,7 @@ def run_export(dataset, transformer, annotator, args: argparse.Namespace) -> Non
               f"{before} -> {len(result.rows)} rows")
 
     out = Path(args.out)
+    _remove_earlier_output(out)
     write_caption_result(result, out)
     print(f"Wrote shards to {out}")
     if failed:
@@ -95,3 +98,11 @@ def run_export(dataset, transformer, annotator, args: argparse.Namespace) -> Non
             for failure in failed:
                 f.write(json.dumps(failure) + "\n")
         print(f"Skipped {len(failed)} failed rows; see {out / FAILED_ROWS_FILE}")
+
+
+def _remove_earlier_output(out: Path) -> None:
+    """Delete the shards and failure log an earlier export wrote to ``out``; leave other files alone."""
+    if not out.is_dir():
+        return
+    for stale in [*out.glob("recordings_*.arrow"), out / FAILED_ROWS_FILE]:
+        stale.unlink(missing_ok=True)

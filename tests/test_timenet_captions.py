@@ -189,3 +189,15 @@ def test_missing_timenet_gives_install_hint(tmp_path):
     proc = subprocess.run([sys.executable, "-c", code], cwd=REPO_ROOT, capture_output=True, text=True)
     assert proc.returncode != 0
     assert "pip install -r integrations/timenet/requirements.txt" in proc.stderr
+
+
+def test_window_date_moves_with_the_window():
+    from integrations.timenet.source import window_date
+
+    day_us = 24 * 3600 * 1_000_000
+    assert window_date("2026-01-01", 0) == "2026-01-01"
+    assert window_date("2026-01-01", day_us) == "2026-01-02"
+    assert window_date("2026-01-31", 2 * day_us - 1) == "2026-02-01"  # whole days only
+    assert window_date("2026-01-01T23:00:00+00:00", 3600 * 1_000_000) == "2026-01-02T00:00:00+00:00"
+    assert window_date("week 3", day_us) == "week 3"
+    assert window_date(None, day_us) == ""
