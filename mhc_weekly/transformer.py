@@ -12,16 +12,7 @@ import numpy as np
 from extractors import ChannelConfig
 from mhc_weekly.constants import WEEKLY_CHANNEL_CONFIG
 from timef.schema import Recording
-from transformer import Transformer
-
-
-def _compute_channel_variance(data: np.ndarray) -> np.ndarray:
-    variances = np.zeros(data.shape[0], dtype=np.float32)
-    for idx, channel in enumerate(data):
-        valid = channel[np.isfinite(channel)]
-        if valid.size > 0:
-            variances[idx] = float(np.var(valid))
-    return variances
+from transformer import Transformer, channel_has_data, channel_variance
 
 
 class WeeklyMHCTransformer(Transformer):
@@ -46,10 +37,8 @@ class WeeklyMHCTransformer(Transformer):
                 f"data channel count mismatch for {row_id}: expected {n_channels}, got {data.shape[0]}"
             )
 
-        has_any_data = np.array(
-            [bool(np.any(~np.isnan(channel))) for channel in data], dtype=bool
-        )
-        channel_variance = _compute_channel_variance(data)
+        has_any_data = channel_has_data(data)
+        variance = channel_variance(data)
 
         display_names = tuple(self.config.display_name(ch) for ch in self.config.names)
         units = tuple(self.config.meta.get(ch, ("", None, 0))[1] for ch in self.config.names)
@@ -63,5 +52,5 @@ class WeeklyMHCTransformer(Transformer):
             display_names=display_names,
             units=units,
             has_any_data=has_any_data,
-            channel_variance=channel_variance,
+            channel_variance=variance,
         )

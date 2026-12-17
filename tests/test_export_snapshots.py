@@ -30,8 +30,8 @@ def test_export_matches_snapshot(exports, variant):
 
 @pytest.mark.parametrize("variant", VARIANTS)
 def test_export_has_no_failed_rows(exports, variant):
-    # export_captions.py swallows per-row exceptions; a silently failing row
-    # would shrink the output without failing the snapshot loudly enough.
+    # A failed row stops the export, but check the count too in case a script
+    # is run with --allow_failures.
     match = re.search(r"Captioned (\d+) rows, (\d+) annotations, (\d+) failed", exports[variant].stdout)
     assert match, exports[variant].stdout
     assert int(match.group(3)) == 0

@@ -12,7 +12,7 @@ import numpy as np
 from extractors import ChannelConfig
 from mhc.constants import MHC_CHANNEL_CONFIG
 from timef.schema import Recording
-from transformer import Transformer
+from transformer import Transformer, channel_variance
 
 
 def _validate_channel_length(field_name: str, values, expected: int, row_id: str) -> None:
@@ -21,15 +21,6 @@ def _validate_channel_length(field_name: str, values, expected: int, row_id: str
         raise ValueError(
             f"{field_name} length mismatch for {row_id}: expected {expected}, got {actual}"
         )
-
-
-def _compute_channel_variance(data: np.ndarray) -> np.ndarray:
-    variances = np.zeros(data.shape[0], dtype=np.float32)
-    for idx, channel in enumerate(data):
-        valid = channel[np.isfinite(channel)]
-        if valid.size > 0:
-            variances[idx] = float(np.var(valid))
-    return variances
 
 
 class MHCTransformer(Transformer):
@@ -68,7 +59,7 @@ class MHCTransformer(Transformer):
         # The stored dataset metadata only provides variance for a subset of channels.
         # Recompute per-channel variance from the transformed data so the runtime
         # representation remains aligned with the actual signal matrix.
-        channel_variance = _compute_channel_variance(data)
+        variance = channel_variance(data)
 
         display_names = []
         units = []
@@ -86,7 +77,7 @@ class MHCTransformer(Transformer):
             units=tuple(units),
             has_any_data=has_any_data,
             minutes_nonzero_or_nan=minutes_nonzero_or_nan,
-            channel_variance=channel_variance,
+            channel_variance=variance,
             total_nonwear_minutes=row.get("total_nonwear_minutes"),
             wear_pct=row.get("wear_pct"),
         )

@@ -5,15 +5,13 @@
 #
 # SPDX-License-Identifier: MIT
 #
-import json
 
 from datasets import load_from_disk
 import numpy as np
-import pyarrow as pa
-import pyarrow.compute as pc
 from torch.utils.data import Dataset
 
 from mhc_weekly.constants import WEEKLY_DATASET_DIR
+from mhc.splits import keep_split_users
 
 
 class WeeklyMHCDataset(Dataset):
@@ -27,18 +25,7 @@ class WeeklyMHCDataset(Dataset):
         self.ds = load_from_disk(dataset_dir)
 
         if split_file is not None:
-            with open(split_file) as f:
-                splits = json.load(f)
-            allowed_users = (
-                set(splits["train"]) | set(splits["validation"]) | set(splits["test"])
-            )
-            if not allowed_users:
-                self.ds = self.ds.select([])
-            else:
-                col = self.ds.data.column("user_id")
-                mask = pc.is_in(col, value_set=pa.array(sorted(allowed_users), type=col.type))
-                indices = [i for i, m in enumerate(mask.to_pylist()) if m]
-                self.ds = self.ds.select(indices)
+            self.ds = keep_split_users(self.ds, split_file)
 
         if min_valid_hours > 0:
             self.ds = self.ds.filter(lambda row: row["n_valid_hours"] >= min_valid_hours)

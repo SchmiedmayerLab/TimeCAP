@@ -75,6 +75,7 @@ Common flags:
 | `--min_valid_hours <h>` | `0` | (weekly) drop weeks with too few valid hours. |
 | `--min_active_channels <k>` | `0` | Drop rows with fewer active channels. |
 | `--split_file <json>` | unset | Use canonical sharable-user splits. |
+| `--allow_failures` | off | Skip rows that fail instead of stopping; each is logged to `<out>/failed_rows.jsonl`. |
 
 Each shard writes an Arrow file under `<out>/recordings_*.arrow` containing the
 `Recording` data plus all `Annotation`s.
@@ -87,6 +88,8 @@ For large jobs the helper script splits the dataset into `N` Slurm jobs:
 export MHC_WEEKLY_DATASET_DIR=<path>
 ./scripts/export_captions_sharded.sh weekly 4 exports/lean_full
 ```
+
+A row that fails stops its shard. Set `ALLOW_FAILURES=1` to skip and log failed rows instead.
 
 ## Library usage
 
@@ -161,7 +164,7 @@ templates/            Caption phrasing templates
 mhc/                  MHC daily dataset adapter
 mhc_weekly/           MHC weekly dataset adapter
 timef/                Internal Recording / CaptionResult schema
-exporters/            Arrow shard writer
+exporters/            Arrow shard writer and the shared export run
 scripts/              CLI entry points (caption export, training, eval)
 tests/                Output snapshot tests
 ```
