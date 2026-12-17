@@ -63,7 +63,8 @@ def main():
         skipped: Counter = Counter()
         windows = []
         for window in iter_windows(parent, config, dataset_id=meta.dataset_id, window_samples=window_samples,
-                                   max_records=args.max_records, skipped=skipped):
+                                   max_records=args.max_records, skipped=skipped,
+                                   windows=profile.windows):
             window.recording.annotations.extend(annotator.annotate(window.recording))
             windows.append(window)
         n_captions = sum(len(w.recording.annotations) for w in windows)

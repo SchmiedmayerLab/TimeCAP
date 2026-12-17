@@ -14,8 +14,9 @@ name; a record without that signal gets an all-missing channel.
 
 Requirements on the signals, checked per record:
 
-- They sit on a regular time axis, all with the same period, start and length
-  (no resampling yet).
+- They sit on a regular time axis, all with the same period, start and length.
+  A profile with a ``windows`` function prepares the records itself instead,
+  as for the native-rate datasets of the upstream TimeNet connectors.
 - The period matches the config's ``time_unit`` (``minutes`` means one sample
   per minute), because captions name positions in that unit.
 - Their values are in the units the config expects, with missing samples
@@ -64,8 +65,12 @@ class Window:
 
 
 def iter_windows(reader, config: ChannelConfig, *, dataset_id: str, window_samples: int | None = None,
-                 max_records: int | None = None, skipped: Counter | None = None) -> Iterator[Window]:
+                 max_records: int | None = None, skipped: Counter | None = None,
+                 windows=None) -> Iterator[Window]:
     """Yield the windows of every record of ``reader`` (a ``timenet.reader.TimeFReader``).
+
+    ``windows``, when given, turns one record (read with its annotations) into windows itself, for a
+    dataset that needs TimeCap's preparation first (see ``integrations/timenet/prepare.py``).
 
     ``skipped`` counts what was left out: records without any channel of the
     config (``no_channels``) and trailing samples that do not fill a window
@@ -77,10 +82,13 @@ def iter_windows(reader, config: ChannelConfig, *, dataset_id: str, window_sampl
     if expected_period is None:
         raise ValueError(f"no sampling period known for time_unit={config.time_unit!r}")
     skipped = Counter() if skipped is None else skipped
-    records = reader.iter_records(with_annotations=False, load=LoadPlan.ALL_EAGER)
+    records = reader.iter_records(with_annotations=windows is not None, load=LoadPlan.ALL_EAGER)
     for n, record in enumerate(records):
         if max_records is not None and n >= max_records:
             break
+        if windows is not None:
+            yield from windows(record, config, dataset_id=dataset_id)
+            continue
         by_name = {signal.name: signal for signal in record.signals}
         signals = [by_name.get(name) for name in config.names]
         present = [signal for signal in signals if signal is not None]

@@ -154,6 +154,34 @@ def test_windows_split_records(timenet_registry):
     assert sorted(halves) == sorted(f"{row_id}:{start}" for row_id in whole for start in (0, 720))
 
 
+@needs_timenet
+def test_caption_without_channels_is_stored_on_the_record(timenet_registry, tmp_path):
+    from timenet.reader import TimeFReader
+
+    from integrations.timenet.child import child_metadata, read_captions, write_child
+    from integrations.timenet.profiles import PROFILES
+    from integrations.timenet.source import iter_windows
+    from timef.schema import Annotation
+
+    # A caption whose channels have no signal in the record goes on the record itself: with the
+    # wesad-native profile every caption does, since its 1 Hz channels are derived. The synthetic
+    # parents never hit this, so add a caption without channels: it must read back unchanged.
+    parent_dir = timenet_registry / "timecap-test/daily/1.0.0"
+    registry = tmp_path / "registry"
+    import shutil
+    shutil.copytree(timenet_registry, registry)
+    with TimeFReader.open(registry / "timecap-test/daily/1.0.0", sources_root=registry) as parent:
+        config = PROFILES["generic"].config(parent)
+        windows = list(iter_windows(parent, config, dataset_id="timecap-test/daily", max_records=2))
+        for window in windows:
+            window.recording.annotations.append(Annotation("summary", "A day without channels.", (), (0, 9)))
+        metadata = child_metadata(parent.metadata, dataset_id="timecap-test/no-channels", dataset_version="0.1.0")
+        child_dir = write_child(parent, windows, metadata=metadata, path=registry)
+    captions = read_captions(child_dir, sources_root=registry)
+    assert parent_dir.exists() and captions
+    assert {w.recording.row_id: w.recording.annotations for w in windows} == captions
+
+
 def test_missing_timenet_gives_install_hint(tmp_path):
     code = ("import runpy, sys; sys.modules['timenet'] = None; "
             f"sys.argv = ['caption_timenet.py', {str(tmp_path)!r}]; "

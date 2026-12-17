@@ -86,7 +86,8 @@ def write_child(parent, windows: Iterable[Window], *, metadata: Mapping[str, Any
                 owners = [by_name.get(recording.channel_names[idx]) for idx in caption.channel_idxs]
                 owners = [owner for owner in owners if owner is not None] or [record]
                 # One occurrence per distinct owner; channel_idxs keeps duplicates and order.
-                for owner in dict.fromkeys(owners):
+                # By identity: TimeNet records and signals are not hashable.
+                for owner in {id(owner): owner for owner in owners}.values():
                     owner.annotate(content)
     return child.write(path=Path(path))
 

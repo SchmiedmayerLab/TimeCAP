@@ -202,28 +202,19 @@ def _validate_wesad_payload_shape(payload: dict, subject_id: str) -> None:
         raise ValueError(f"Invalid WESAD payload for {subject_id}: label sequence is empty.")
 
 
-def build_wesad_timef_row(subject_dir: str | Path, trust: bool = False) -> dict:
-    subject_dir = Path(subject_dir)
-    subject_id = subject_dir.name
-    if not trust:
-        raise ValueError(
-            "Refusing to deserialize raw WESAD pickle without explicit trust. "
-            "Set trust=True only for trusted local data."
-        )
-    with (subject_dir / f"{subject_id}.pkl").open("rb") as handle:
-        payload = pickle.load(handle, encoding="latin1")
-    _validate_wesad_payload_shape(payload, subject_id)
+def wesad_channel_values(chest: dict, wrist: dict, labels: np.ndarray, hr_values: np.ndarray,
+                         hr_offsets_seconds: np.ndarray) -> np.ndarray:
+    """The 1 Hz channels of a WESAD session, in ``WESAD_CHANNEL_NAMES`` order.
 
-    e4 = _load_e4(subject_dir, subject_id)
-    session_unix_start, _offsets = _infer_alignment(payload, e4)
-    labels = np.asarray(payload["label"], dtype=np.int16).reshape(-1)
+    ``chest`` holds the RespiBAN signals at 700 Hz (``ACC`` as (N, 3), ``EMG``, ``EDA``, ``Temp``,
+    ``Resp``) and ``wrist`` the E4 signals (``ACC`` (N, 3) in g at 32 Hz, ``BVP`` at 64 Hz, ``EDA``
+    and ``TEMP`` at 4 Hz), as in the WESAD pickle. ``labels`` are the 700 Hz protocol codes, and the
+    heart rate samples sit at ``hr_offsets_seconds`` from the session start. The raw pickle path and
+    ``integrations/timenet`` both build their channels here.
+    """
     n_seconds = int(np.ceil(len(labels) / CHEST_SAMPLE_RATE_HZ))
-    label_offsets_seconds = np.arange(len(labels), dtype=np.float32) / CHEST_SAMPLE_RATE_HZ
-
-    chest = payload["signal"]["chest"]
-    wrist = payload["signal"]["wrist"]
     chest_acc = np.asarray(chest["ACC"], dtype=np.float32)
-    wrist_acc = np.asarray(wrist["ACC"], dtype=np.float32) * E4_ACC_G_PER_UNIT
+    wrist_acc = np.asarray(wrist["ACC"], dtype=np.float32)
     chest_emg = np.asarray(chest["EMG"], dtype=np.float32).reshape(-1)
     chest_resp = np.asarray(chest["Resp"], dtype=np.float32).reshape(-1)
     wrist_bvp = np.asarray(wrist["BVP"], dtype=np.float32).reshape(-1)
@@ -253,14 +244,38 @@ def build_wesad_timef_row(subject_dir: str | Path, trust: bool = False) -> dict:
         "wesad:wrist:temp": _bin_continuous(np.asarray(wrist["TEMP"], dtype=np.float32).reshape(-1), np.arange(len(wrist["TEMP"]), dtype=np.float32) / 4.0, n_seconds),
     }
 
+    channel_series["wesad:e4:hr"] = _bin_continuous(np.asarray(hr_values, dtype=np.float32).reshape(-1),
+                                                    np.asarray(hr_offsets_seconds, dtype=np.float32), n_seconds)
+    channel_series.update(_bin_label_channels(labels, n_seconds))
+    return np.vstack([channel_series[name] for name in WESAD_CHANNEL_NAMES]).astype(np.float32)
+
+
+def build_wesad_timef_row(subject_dir: str | Path, trust: bool = False) -> dict:
+    subject_dir = Path(subject_dir)
+    subject_id = subject_dir.name
+    if not trust:
+        raise ValueError(
+            "Refusing to deserialize raw WESAD pickle without explicit trust. "
+            "Set trust=True only for trusted local data."
+        )
+    with (subject_dir / f"{subject_id}.pkl").open("rb") as handle:
+        payload = pickle.load(handle, encoding="latin1")
+    _validate_wesad_payload_shape(payload, subject_id)
+
+    e4 = _load_e4(subject_dir, subject_id)
+    session_unix_start, _offsets = _infer_alignment(payload, e4)
+    labels = np.asarray(payload["label"], dtype=np.int16).reshape(-1)
+    n_seconds = int(np.ceil(len(labels) / CHEST_SAMPLE_RATE_HZ))
+    label_offsets_seconds = np.arange(len(labels), dtype=np.float32) / CHEST_SAMPLE_RATE_HZ
+
+    wrist = dict(payload["signal"]["wrist"])
+    wrist["ACC"] = np.asarray(wrist["ACC"], dtype=np.float32) * E4_ACC_G_PER_UNIT
+
     hr_offsets = np.asarray(e4["HR"]["offset_seconds"], dtype=np.float32)
     hr_values = np.asarray(e4["HR"]["values"], dtype=np.float32).reshape(-1)
     hr_start_offset = max(0.0, session_unix_start - float(e4["HR"]["unix_start"]))
-    hr_rel_offsets = hr_offsets - hr_start_offset
-    channel_series["wesad:e4:hr"] = _bin_continuous(hr_values, hr_rel_offsets, n_seconds)
-    channel_series.update(_bin_label_channels(labels, n_seconds))
-
-    values = np.vstack([channel_series[name] for name in WESAD_CHANNEL_NAMES]).astype(np.float32)
+    values = wesad_channel_values(payload["signal"]["chest"], wrist, labels, hr_values,
+                                  hr_offsets - hr_start_offset)
     has_any_data = channel_has_data(values)
     channel_units = [WESAD_CHANNEL_META[name][1] for name in WESAD_CHANNEL_NAMES]
 
