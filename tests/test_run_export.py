@@ -63,3 +63,15 @@ def test_no_failures_writes_no_log(tmp_path):
     out = tmp_path / "out"
     run_export([0, 2], _Transformer(), _Annotator(), _args(out, "--allow_failures"))
     assert not (out / FAILED_ROWS_FILE).exists()
+
+
+def test_rerun_removes_output_of_an_earlier_run(tmp_path):
+    out = tmp_path / "out"
+    run_export([0, 1, 2], _Transformer(), _Annotator(), _args(out, "--allow_failures"))
+    (out / "recordings_0001.arrow").write_bytes(b"left from a bigger run")
+    (out / "notes.txt").write_text("not ours")
+    run_export([0, 2], _Transformer(), _Annotator(), _args(out))
+    assert not (out / FAILED_ROWS_FILE).exists()
+    assert not (out / "recordings_0001.arrow").exists()
+    assert (out / "notes.txt").exists()
+    assert [row["row_id"] for row in read_lean_export(out)] == ["row-0", "row-2"]

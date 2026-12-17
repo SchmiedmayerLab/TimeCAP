@@ -94,7 +94,9 @@ def test_real_export_matches_snapshot(variant, tmp_path):
     expected = json.loads(snapshot.read_text())
     changed = [rid for rid, digest in actual["digests"].items() if expected["digests"].get(rid) != digest]
     missing = sorted(set(expected["digests"]) - set(actual["digests"]))
-    assert (actual["rows"], actual["annotations"]) == (expected["rows"], expected["annotations"])
-    assert not changed and not missing, (
-        f"{len(changed)} changed and {len(missing)} missing rows, e.g. {(changed + missing)[:5]}"
+    counts = (actual["rows"], actual["annotations"])
+    expected_counts = (expected["rows"], expected["annotations"])
+    assert not changed and not missing and counts == expected_counts, (
+        f"{len(changed)} changed and {len(missing)} missing rows, e.g. {(changed + missing)[:5]}; "
+        f"rows and annotations {counts}, expected {expected_counts}"
     )
