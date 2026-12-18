@@ -76,7 +76,11 @@ Keep the person oriented: say which step you are in and what comes next.
    share, typical range. Point out anything that needs a decision: signals on
    different periods, missing units, signals present in only some records,
    kinds that look wrong (an hourly step *mean* is detected as continuous but
-   is really a count). Then go through the summary's warnings:
+   is really a count). A period that says **irregular** means the records
+   store only the timestamps that exist (for example minute rows with some
+   rows missing). TimeCap puts those values on the caption grid by time and
+   treats the gaps as missing, so tell the person and confirm the grid
+   matches the usual spacing. Then go through the summary's warnings:
    - **Waveforms** (breathing or pulse waves, ECG, acceleration sampled
      faster than once a second): on the caption grid a plain mean averages
      the wave away. The usual choice is the signal's amplitude per grid

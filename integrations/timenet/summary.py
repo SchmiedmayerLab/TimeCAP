@@ -100,7 +100,8 @@ def summarize(reader, *, max_records: int = 50, seed: int = 0) -> dict[str, Any]
     info: dict[str, dict[str, Any]] = defaultdict(lambda: {"periods": set(), "lengths": [], "present": 0,
                                                            "values": [], "n": 0, "missing": 0,
                                                            "unit_range": 0, "within_second": [],
-                                                           "record_spread": []})
+                                                           "record_spread": [], "irregular": 0,
+                                                           "spacings": []})
     starts_per_record = []
     for record in reader.iter_records(sample_ids, with_annotations=False, load=LoadPlan.ALL_EAGER):
         starts = set()
@@ -113,6 +114,11 @@ def summarize(reader, *, max_records: int = 50, seed: int = 0) -> dict[str, Any]
             axis = signal.time_axis
             period = getattr(axis, "period_us", None)
             entry["periods"].add(None if period is None else (int(period) if period.denominator == 1 else float(period)))
+            if period is None and signal.span_us is not None:  # irregular: only the timestamps that exist
+                entry["irregular"] += 1
+                offsets = np.asarray(signal.time_offsets_us(), dtype=np.int64)
+                if len(offsets) > 1:
+                    entry["spacings"].append(int(np.median(np.diff(offsets))))
             values = signal_values(signal)
             entry["lengths"].append(len(values))
             entry["n"] += len(values)
@@ -151,13 +157,26 @@ def summarize(reader, *, max_records: int = 50, seed: int = 0) -> dict[str, Any]
     }
 
 
+def _period_text(entry: dict, periods: list) -> str:
+    """``"1 minute"``; with irregular records: ``"1 minute; irregular in 10 of 45 records, usually 1 minute apart"``."""
+    parts = [describe_period(int(p)) for p in periods if float(p).is_integer()]
+    if entry.get("irregular"):
+        text = f"irregular in {entry['irregular']} of {entry['present']} records"
+        spacing = int(np.median(entry["spacings"])) if entry.get("spacings") else 0
+        if spacing > 0:
+            text += f", usually {describe_period(spacing)} apart"
+        parts.append(text)
+    return "; ".join(parts) or "irregular"
+
+
 def _describe(name: str, entry: dict, values: np.ndarray, periods: list, n_records: int) -> dict[str, Any]:
     out: dict[str, Any] = {
         "display_name": entry["display_name"],
         "dtype": entry["dtype"],
         "unit": entry["unit"],
         "periods_us": periods,
-        "period": ", ".join(describe_period(int(p)) for p in periods if float(p).is_integer()) or "irregular",
+        "period": _period_text(entry, periods),
+        "irregular_in": round(entry.get("irregular", 0) / max(n_records, 1), 3),
         "present_in": round(entry["present"] / max(n_records, 1), 3),
         "median_length": int(np.median(entry["lengths"])) if entry["lengths"] else 0,
         "missing_fraction": round(entry["missing"] / max(entry["n"], 1), 3),

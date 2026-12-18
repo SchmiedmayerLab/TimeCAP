@@ -26,10 +26,21 @@ the signal (``sum`` for step counts, ``mean`` for heart rate).
 Several channels can be derived from one signal, for example the hourly mean
 and maximum of a heart rate sampled every second.
 
+A signal on an irregular time axis (TimeNet stores only the timestamps that
+exist, for example minute rows with some rows missing) is put on the grid by
+timestamp: each value goes into the grid sample its time falls in, counted
+from the signal's first timestamp, and grid samples without a value are
+missing. So a minute signal with missing rows becomes a regular minute
+channel with missing values. A timestamp between grid points goes into the
+grid sample it falls in, as finer regular signals do. When several values
+fall into one grid sample they are aggregated like a finer signal, so a
+non-boolean signal then needs its method.
+
 Requirements on the signals, checked per record:
 
-- They sit on a regular time axis whose period divides the grid's period, and
-  all start at the same time. After resampling they must have the same length.
+- They sit on a regular time axis whose period divides the grid's period, or
+  on an irregular one, and all start at the same time. After resampling they
+  must have the same length.
 - Their values are in the units the config expects, with missing samples
   stored as nulls. Dataset-specific cleaning (unit conversion, placeholder
   zeros) belongs in the connector that builds the TimeNet dataset.
@@ -176,15 +187,19 @@ def iter_windows(reader, config: ChannelConfig, *, dataset_id: str, window_sampl
 def _on_grid(record_id: int, names, signals, sources: Mapping[str, ChannelSource], grid_period: int,
              skipped: Counter) -> tuple[int, dict[int, np.ndarray]]:
     """The record's channels resampled to the grid, by channel index, and their common start."""
-    from timenet.dataset import RegularAxis
+    from timenet.dataset import IrregularAxis, RegularAxis
 
     starts, channels = set(), {}
     for idx, (name, signal) in enumerate(zip(names, signals)):
         if signal is None:
             continue
         axis = signal.time_axis
+        if isinstance(axis, IrregularAxis):
+            start, channels[idx] = _irregular_on_grid(record_id, name, signal, sources[name].method, grid_period)
+            starts.add(start)
+            continue
         if not isinstance(axis, RegularAxis):
-            raise ValueError(f"record {record_id}: signal {signal.name!r} is not on a regular time axis")
+            raise ValueError(f"record {record_id}: signal {signal.name!r} has no time axis, only an order of values")
         period = axis.period_us
         if period.denominator != 1 or grid_period % int(period):
             raise ValueError(
@@ -211,6 +226,48 @@ def _on_grid(record_id: int, names, signals, sources: Mapping[str, ChannelSource
             f"(starts {sorted(starts)} us, lengths {sorted(lengths)})"
         )
     return starts.pop(), channels
+
+
+def _irregular_on_grid(record_id: int, name: str, signal, method: str | None,
+                       grid_period: int) -> tuple[int, np.ndarray]:
+    """An irregular signal on the grid, and its start: each value in the grid sample its time falls in.
+
+    Grid samples run from the first timestamp to the grid sample of the last
+    one; those without a value are NaN. Several values in one grid sample are
+    aggregated with ``method``, which booleans default to ``max``.
+    """
+    offsets = np.asarray(signal.time_offsets_us(), dtype=np.int64)
+    values = signal_values(signal)
+    if len(values) == 0:
+        raise ValueError(f"record {record_id}: signal {signal.name!r} has no values")
+    start = int(offsets[0])
+    bins = (offsets - start) // grid_period  # timestamps are sorted, so bins are too
+    out = np.full(int(bins[-1]) + 1, np.nan, dtype=np.float32)
+    occupied, first = np.unique(bins, return_index=True)
+    if method is None and len(occupied) < len(bins):
+        if signal.spec.dtype != "bool":
+            raise ValueError(
+                f"record {record_id}: channel {name!r} gets several values of irregular signal {signal.name!r} "
+                f"in one grid sample of {grid_period} us; set its method ({', '.join(RESAMPLE_METHODS)}) "
+                "in a ChannelSource"
+            )
+        method = "max"
+    if method is None:
+        out[bins] = values
+        return start, out
+    if method == "abs_mean":
+        values = np.abs(values)
+    finite = ~np.isnan(values)
+    if method in ("min", "max"):
+        reduced = (np.fmin if method == "min" else np.fmax).reduceat(values, first)  # fmin/fmax skip NaN
+    else:
+        total = np.add.reduceat(np.where(finite, values, 0).astype(np.float64), first)
+        count = np.add.reduceat(finite.astype(np.int64), first)
+        with np.errstate(invalid="ignore", divide="ignore"):
+            reduced = total if method == "sum" else total / count
+        reduced[count == 0] = np.nan
+    out[occupied] = reduced
+    return start, out
 
 
 def signal_values(signal) -> np.ndarray:

@@ -172,6 +172,10 @@ def generic_config(reader) -> ChannelConfig:
         raise ValueError("the dataset has no records")
     signals = list(record.signals)
     periods = {int(s.time_axis.period_us) for s in signals if hasattr(s.time_axis, "period_us")}
+    if not periods:  # irregular timestamps only: use their usual spacing
+        import numpy as np
+        periods = {int(np.median(np.diff(s.time_offsets_us()))) for s in signals
+                   if s.span_us is not None and s.n_values > 1}
     units = {period: unit for unit, period in PERIOD_US.items()}
     if len(periods) != 1 or next(iter(periods)) not in units:
         raise ValueError(
