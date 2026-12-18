@@ -82,8 +82,10 @@ Keep the person oriented: say which step you are in and what comes next.
    treats the gaps as missing, so tell the person and confirm the grid
    matches the usual spacing. Then go through the summary's warnings:
    - **Waveforms** (breathing or pulse waves, ECG, acceleration sampled
-     faster than once a second): on the caption grid a plain mean averages
-     the wave away. The usual choice is the signal's amplitude per grid
+     faster than once a second): for short records (seconds to minutes) a
+     fine grid such as `"10 milliseconds"` keeps the wave; ask which they
+     want. On a grid of a second or coarser a plain mean averages the wave
+     away. The usual choice there is the signal's amplitude per grid
      step, `ChannelSource(signal, "abs_mean")`, as TimeCap's WESAD pipeline does
      for respiration and BVP; it needs a wave centred on zero, and the
      summary's note says whether it is. Tell the person what the channel
@@ -127,7 +129,10 @@ Go through these in order, a few questions at a time. Record each answer in
    level shifts, threshold crossings). New ones go in the profile file.
 5. **Time grid and windows.** What one caption window should be (a day, an
    hour, a session or the whole record) and at what resolution to caption:
-   one grid for all signals, seconds, minutes or hours. Finer signals are
+   one grid for all signals: milliseconds, seconds, minutes, hours or days,
+   optionally with a step (`"10 milliseconds"`, `"15 minutes"`); start from
+   the summary's **suggested grid**. Any sampling rate works, also rates that
+   do not divide the grid (256 Hz on 10 ms). Finer signals are
    aggregated to the grid: confirm the method per signal (`sum` for counts,
    `mean` or `max` for continuous signals, `max` for events). Use **one
    level**. Profiles with several levels (different grids for different

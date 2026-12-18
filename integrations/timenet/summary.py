@@ -26,7 +26,9 @@ and detector settings:
   On a grid of one second or coarser a plain mean would average the wave
   away, so the suggestion is ``abs_mean``: the mean absolute value, a rough
   amplitude, as TimeCap's WESAD pipeline does for respiration and BVP. That needs a
-  wave centred on zero; for one that is not, the suggestion says so.
+  wave centred on zero; for one that is not, the suggestion is ``std``, the
+  spread within each grid step. A grid fine enough to keep the wave (the
+  suggested grid of a short record) is the other choice.
 
 Flags that warn about signals that need care:
 
@@ -57,7 +59,7 @@ from typing import Any
 
 import numpy as np
 
-from integrations.timenet.source import PERIOD_US, signal_values
+from integrations.timenet.source import PERIOD_US, choose_grid, signal_values
 
 _MAX_VALUES = 500_000  # values kept per signal for percentiles
 WAVEFORM_WITHIN_SECOND_SHARE = 0.05  # breathing waves have 0.1-0.3, pulse waves 0.6-0.9, slow signals < 0.001
@@ -102,9 +104,13 @@ def summarize(reader, *, max_records: int = 50, seed: int = 0) -> dict[str, Any]
                                                            "unit_range": 0, "within_second": [],
                                                            "record_spread": [], "irregular": 0,
                                                            "spacings": []})
-    starts_per_record = []
+    starts_per_record, durations, slowest = [], [], []
     for record in reader.iter_records(sample_ids, with_annotations=False, load=LoadPlan.ALL_EAGER):
         starts = set()
+        spans = [signal.span_us for signal in record.signals if signal.span_us is not None]
+        if spans:
+            durations.append(max(end for _, end in spans) - min(start for start, _ in spans))
+        record_periods = []
         for signal in record.signals:
             entry = info[signal.name]
             entry["present"] += 1
@@ -114,11 +120,14 @@ def summarize(reader, *, max_records: int = 50, seed: int = 0) -> dict[str, Any]
             axis = signal.time_axis
             period = getattr(axis, "period_us", None)
             entry["periods"].add(None if period is None else (int(period) if period.denominator == 1 else float(period)))
-            if period is None and signal.span_us is not None:  # irregular: only the timestamps that exist
+            if period is not None:
+                record_periods.append(float(period))
+            elif signal.span_us is not None:  # irregular: only the timestamps that exist
                 entry["irregular"] += 1
                 offsets = np.asarray(signal.time_offsets_us(), dtype=np.int64)
                 if len(offsets) > 1:
                     entry["spacings"].append(int(np.median(np.diff(offsets))))
+                    record_periods.append(float(entry["spacings"][-1]))
             values = signal_values(signal)
             entry["lengths"].append(len(values))
             entry["n"] += len(values)
@@ -134,6 +143,8 @@ def summarize(reader, *, max_records: int = 50, seed: int = 0) -> dict[str, Any]
                 entry["within_second"].append(within_second_share(values, 1_000_000 // int(period)))
             starts.add(signal.span_us[0])
         starts_per_record.append(len(starts))
+        if record_periods:
+            slowest.append(max(record_periods))
 
     signals = {}
     for name, entry in sorted(info.items()):
@@ -153,6 +164,10 @@ def summarize(reader, *, max_records: int = 50, seed: int = 0) -> dict[str, Any]
         "n_records": len(ids),
         "sampled_records": len(sample_ids),
         "signals_start_together": all(n <= 1 for n in starts_per_record),
+        "median_record_duration_us": int(np.median(durations)) if durations else None,
+        # Every record's slowest signal must fit the grid, so the slowest of all decides.
+        "suggested_grid": choose_grid(max(slowest), float(np.median(durations)) if durations else None)
+        if slowest else None,
         "signals": signals,
     }
 
@@ -234,9 +249,9 @@ def _suggest(kind: str, q: np.ndarray, mad: float, nonzero: np.ndarray, within: 
         if q[1] < 0 < q[5]:
             return {"families": ["statistical", "structural"], "resample": "abs_mean",
                     "note": "amplitude per grid step (mean absolute value), as for WESAD respiration and BVP"}
-        return {"families": ["statistical", "structural"], "resample": "mean",
-                "note": "not centred on zero, so abs_mean would equal the mean; a mean per grid step keeps "
-                        "only slow changes of the wave's level"}
+        return {"families": ["statistical", "structural"], "resample": "std",
+                "note": "not centred on zero, so abs_mean would equal the mean; the spread per grid step (std) "
+                        "gives how strong the wave is, and a mean would keep only slow changes of its level"}
     if kind == "count":
         height = float(np.percentile(nonzero, 99)) if len(nonzero) else float(q[5])
         return {
@@ -273,6 +288,8 @@ def format_summary(summary: dict[str, Any]) -> str:
         f"{summary['n_records']} records, {summary['sampled_records']} sampled; "
         f"license {summary['license']}, access {summary['access']}",
         f"Signals start at the same time in every sampled record: {summary['signals_start_together']}",
+        f"Suggested grid: {summary.get('suggested_grid') or '-'} (the finest readable grid no finer than the "
+        "slowest signal, at most 1440 samples per median record)",
         "",
     ]
     for name, s in summary["signals"].items():

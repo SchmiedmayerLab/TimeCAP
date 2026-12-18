@@ -69,24 +69,31 @@ file of your own and fill it in. A profile has:
 - **detector settings**, for example how far a spike must rise above its
   surroundings (`min_prominence`);
 - **a time grid and a window length**, for example one sample per minute in
-  one-day windows. Signals sampled more finely are aggregated to the grid,
-  with a method you choose per signal (`sum` for counts, `mean` for heart
-  rate, `abs_mean` for the amplitude of a wave).
+  one-day windows. Grids count in milliseconds, seconds, minutes, hours or
+  days, optionally with a step (`"10 milliseconds"`, `"15 minutes"`), so any
+  sampling rate works: from 48 kHz vibration to daily values. Signals sampled
+  more finely are aggregated to the grid, also when the rate does not divide
+  it (256 Hz on 10 ms), with a method you choose per signal (`sum` for
+  counts, `mean` for heart rate, `abs_mean` for the amplitude of a wave,
+  `std` for bursts of activity). `inspect_timenet.py` suggests a grid.
 
 Different resolutions for different signals in one profile (several
 levels, see `integrations/timenet/examples/heart_rate_steps.py`) are planned
 for TimeCap 2.0 (`ROADMAP.md`); for now, use one level. Signals sampled
 faster than once a second whose shape matters (breathing or pulse waves,
-ECG) are marked `waveform` by `inspect_timenet.py` and are captioned by their
-amplitude per grid step (`abs_mean`), as in TimeCap's WESAD pipeline. Every setting
+ECG) are marked `waveform` by `inspect_timenet.py`. Caption them on a grid
+fine enough to keep the wave (10 ms for ECG), or by their amplitude
+(`abs_mean`, as in TimeCap's WESAD pipeline) or spread (`std`) on a coarser
+grid. Every setting
 is explained in
 `.claude/skills/caption-timenet-dataset/reference/caption-families.md`, and
 `reference/custom-extractors.md` there shows how to add your own detectors
 without changing TimeCap.
 
 The built-in profiles are `mhc-daily`, `mhc-weekly` and `wesad` (for
-datasets with those channel names) and `generic` (statistical and trend
-captions on every signal).
+datasets with those channel names) and `generic` (statistical, trend and
+spike captions on every signal of any dataset, on a grid it picks; a signal
+much faster than that grid also gets a channel for its spread).
 
 ### 3. Preview and tune
 

@@ -26,7 +26,7 @@ from extractors.structural import StructuralExtractor
 from timef.schema import Annotation, Recording
 from util import capitalize
 
-UNIT_WORD = {"seconds": "second", "minutes": "minute", "hours": "hour"}
+UNIT_WORD = {"milliseconds": "millisecond", "seconds": "second", "minutes": "minute", "hours": "hour", "days": "day"}
 
 
 class StructuralWithSustainedHigh(StructuralExtractor):

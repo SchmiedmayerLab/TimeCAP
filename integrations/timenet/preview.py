@@ -34,7 +34,7 @@ from typing import Any
 import numpy as np
 
 from integrations.timenet.profiles import Profile, caption_windows
-from integrations.timenet.source import PERIOD_US, Window
+from integrations.timenet.source import UNIT_US, Window
 
 CAPTION_TYPES = ("statistical", "structural", "semantic", "cross_channel")
 
@@ -184,9 +184,11 @@ def detected_spikes(window: Window, config) -> dict[int, list[int]]:
 
 
 def _unit(period_us: int) -> str:
-    for unit, size in PERIOD_US.items():
-        if size == period_us:
-            return unit[:-1]
+    """``"minute"`` for a minute grid, ``"10-millisecond step"`` for a grid of 10 ms."""
+    for unit, size in reversed(UNIT_US.items()):
+        if period_us % size == 0:
+            step = period_us // size
+            return unit[:-1] if step == 1 else f"{step}-{unit[:-1]} step"
     return f"{period_us} us"
 
 

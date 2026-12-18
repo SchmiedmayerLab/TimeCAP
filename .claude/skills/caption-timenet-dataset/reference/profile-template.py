@@ -23,7 +23,7 @@ from integrations.timenet.source import ChannelSource
 # ---------------------------------------------------------------------------
 # Level 1: <what, at what resolution, in what windows>
 # ---------------------------------------------------------------------------
-LEVEL1_UNIT = "minutes"  # grid: "seconds", "minutes" or "hours"
+LEVEL1_UNIT = "minutes"  # grid: milliseconds, seconds, minutes, hours or days, optionally with a step: "10 milliseconds"
 
 
 def level1_config(_reader) -> ChannelConfig:

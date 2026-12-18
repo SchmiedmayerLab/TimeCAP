@@ -2,7 +2,9 @@
 
 What TimeCap can say about a window, which settings control it, and how to
 tune them. Positions and lengths are in **samples of the level's grid**
-(one sample per second, minute or hour), not in seconds.
+(one sample per grid step, such as a minute or 10 ms), not in seconds.
+Captions still name positions in the grid's unit: on a grid of
+`"10 milliseconds"`, grid sample 435 is "millisecond 4350".
 
 **Gaps change what lengths mean.** Missing samples are dropped before
 detection, so `SpikeDetector`'s `min_distance` and `min_width` and
@@ -27,7 +29,11 @@ set these from the reading interval.
     that get semantic captions.
   - `aggregators`: `name -> NonZeroAggregator()` to ignore zeros in
     statistical captions (when 0 means "not worn", not a real value).
-  - `time_unit`: `"seconds"`, `"minutes"` or `"hours"`: the level's grid.
+  - `time_unit`: the level's grid: `"milliseconds"`, `"seconds"`,
+    `"minutes"`, `"hours"` or `"days"`, optionally with a whole step
+    (`"10 milliseconds"`, `"15 minutes"`). With a step, only TimeCap's own
+    `StatisticalExtractor` and `StructuralExtractor` can be used, because
+    they are the ones that convert positions to the unit.
   - `templates_path`: always `templates_for(time_unit)`, so captions say
     "hours" on an hourly grid. Other templates say "minutes".
 - **`Level`** (`integrations/timenet/profiles.py`): one pass over the
@@ -160,12 +166,19 @@ each.
 
 Signals sampled faster than once a second whose shape matters (breathing
 and pulse waves, ECG, EEG, acceleration) are marked `waveform` by the
-summary. The caption grid is one second or coarser, and a plain mean per
-second averages a wave around its baseline away. Caption the wave's
-amplitude instead, as TimeCap's WESAD pipeline does for respiration and BVP:
+summary. There are two ways to caption them:
+
+- **On a fine grid** (for example `"10 milliseconds"` for 250 Hz ECG, in
+  windows of a few seconds): spikes and trends then describe the wave itself.
+  The summary's suggested grid does this for short records.
+- **On a coarser grid** (a second or more): a plain mean per grid step
+  averages a wave around its baseline away. Caption the wave's amplitude
+  instead, as TimeCap's WESAD pipeline does for respiration and BVP, or its
+  spread, which also works for a wave that is not centred on zero:
 
 ```python
 ChannelSource("respiration", "abs_mean")   # mean absolute value per grid step
+ChannelSource("eog", "std")                # spread within each grid step (bursts of eye movement)
 ```
 
 - This works for a wave centred on zero (the summary's note says whether it

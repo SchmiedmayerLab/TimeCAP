@@ -125,7 +125,7 @@ def test_summary_warns_about_waveforms_and_scaled_values(tmp_path):
         summary = summarize(reader)
     signals = summary["signals"]
     assert signals["respiration"]["kind"] == "waveform"
-    assert signals["respiration"]["suggestion"]["resample"] == "mean"  # 0-1, not centred on zero
+    assert signals["respiration"]["suggestion"]["resample"] == "std"  # 0-1, not centred on zero
     assert signals["respiration"]["scaled_0_1"]
     assert signals["worn"]["kind"] == "event" and not signals["worn"]["scaled_0_1"]
     text = format_summary(summary)

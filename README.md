@@ -106,7 +106,7 @@ python scripts/caption_timenet.py <registry>/<org>/<name>/<version> --profile ge
 
 `--profile` picks the channels and extractors: `mhc-daily`, `mhc-weekly` and
 `wesad` give the same captions as the export scripts, and `generic` gives
-statistical and trend captions on any dataset. Reading the child needs the
+statistical, trend and spike captions on any dataset at any sampling rate. Reading the child needs the
 original dataset in the same registry. The code is in `integrations/timenet/`.
 
 A profile can caption on several levels, each with its own channels, time grid,

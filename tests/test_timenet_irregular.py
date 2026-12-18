@@ -39,8 +39,10 @@ def _irregular(values, offsets_us, dtype="float32", name="hr"):
 
 
 def _on_grid(signal, method=None, grid=MINUTE):
-    from integrations.timenet.source import _irregular_on_grid
-    return _irregular_on_grid(0, signal.name, signal, method, grid)
+    from integrations.timenet.source import ChannelSource, _on_grid
+    start, channels = _on_grid(0, [signal.name], [signal], {signal.name: ChannelSource(signal.name, method)},
+                               grid, Counter())
+    return start, channels[0]
 
 
 def test_missing_rows_become_missing_values():

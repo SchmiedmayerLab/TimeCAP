@@ -6,7 +6,9 @@ path = [
     "scripts/paper_results/model_metrics.json",
     "scripts/paper_results/test_set_sizes.json",
     "templates/templates.json",
+    "templates/templates_daily.json",
     "templates/templates_hourly.json",
+    "templates/templates_milliseconds.json",
     "templates/templates_wesad.json",
     "tests/snapshots/*.json",
 ]

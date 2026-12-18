@@ -16,10 +16,12 @@ Work that is planned but not part of the current release.
 
 ### Waveform signals
 
-TimeCap captions on a grid of one second or coarser. Signals sampled faster
-(breathing and pulse (PPG) waves, ECG, EEG, acceleration) are captioned by
-their amplitude per grid step (`abs_mean`, as in the WESAD pipeline), which
-describes how strong the wave is but not its rate or shape.
+TimeCap's TimeNet integration captions any sampling rate, on grids down to a
+millisecond. A fast wave (breathing and pulse (PPG) waves, ECG, EEG,
+acceleration) can be captioned on a fine grid, where spikes and trends
+describe the wave itself, or on a coarser grid by its amplitude (`abs_mean`,
+as in the WESAD pipeline) or spread (`std`), which describes how strong the
+wave is but not its rate or shape.
 
 Planned:
 
