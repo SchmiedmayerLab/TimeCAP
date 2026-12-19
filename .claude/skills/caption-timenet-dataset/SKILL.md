@@ -134,10 +134,12 @@ Go through these in order, a few questions at a time. Record each answer in
    the summary's **suggested grid**. Any sampling rate works, also rates that
    do not divide the grid (256 Hz on 10 ms). Finer signals are
    aggregated to the grid: confirm the method per signal (`sum` for counts,
-   `mean` or `max` for continuous signals, `max` for events). Use **one
-   level**. Profiles with several levels (different grids for different
-   signals) exist on this branch but are planned for TimeCap 2.0
-   (`ROADMAP.md`), so do not offer them unless the person asks.
+   `mean` or `max` for continuous signals, `max` for events). One level is
+   enough for records about as long as one window. For records of weeks to
+   years, offer **one level per scale**, as the `generic` profile does on its
+   own: day windows on a minute grid, 30-day windows on an hour grid,
+   365-day windows on a day grid, each with its own `name`. Windows start at
+   the record's first sample.
 6. **Starting thresholds.** Propose the suggestions from `summary.json`
    in plain words: a spike prominence of about three robust standard
    deviations within a record (`prominence_across_records`, the same over

@@ -40,12 +40,16 @@ Planned:
 
 ### Captioning on several levels
 
-Different grids and windows for different signals in one profile: for
-example heart rate spikes per second in one-hour windows, and step spikes
-per hour in one-day windows, with captions of every level in one TimeNet
-child dataset. Built on the branch `karl/timenet-multilevel` (levels,
-resampling finer signals to a level's grid, a level tag on each caption)
-but not part of the current release. Until then, a profile uses one level.
+Profiles can caption on several levels, and the `generic` profile adds day,
+30-day and 365-day levels to long records on its own. Still open:
+
+- Calendar windows. Windows start at a record's first sample, so a "day"
+  runs from 14:00 to 14:00 when the record starts at 14:00, and a "month" is
+  30 days. Midnight and calendar months need the record's start time and
+  time zone.
+- Sustained changes. A week of raised heart rate on the month or year level
+  is a plateau, not a spike or a trend, so no caption names it. A
+  level-shift detector would.
 
 ### Caption wording
 

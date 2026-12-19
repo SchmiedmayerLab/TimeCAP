@@ -93,7 +93,16 @@ without changing TimeCap.
 The built-in profiles are `mhc-daily`, `mhc-weekly` and `wesad` (for
 datasets with those channel names) and `generic` (statistical, trend and
 spike captions on every signal of any dataset, on a grid it picks; a signal
-much faster than that grid also gets a channel for its spread).
+much faster than that grid also gets a channel for its spread). `generic`
+captions each record whole and adds levels for long records: per day on a
+minute grid once a record lasts two days, per 30 days on an hour grid once it
+lasts two months, and per 365 days on a day grid once it lasts two years. A
+signal slower than such a grid moves the level to a coarser one, and a level
+whose windows would hold fewer than 24 samples is left out. Windows start at
+the record's first sample, not at midnight or the first of a month. Each
+caption's `row_id` and `timecap_level` name its level (`day`, `month`,
+`year`, `record`); `--level` in the preview shows one of them, and
+`--window_samples` turns the extra levels off.
 
 ### 3. Preview and tune
 

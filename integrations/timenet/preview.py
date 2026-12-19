@@ -43,11 +43,13 @@ def preview(reader, profile: Profile, out_dir: Path, *, dataset_id: str, n_examp
             stats_records: int = 100, seed: int = 0, level: str | None = None,
             record_ids: list[int] | None = None) -> dict[str, Any]:
     """Caption a sample of ``reader`` with ``profile`` and write stats and example plots to ``out_dir``."""
+    levels = profile.levels_for(reader)
     if level is not None:
-        levels = tuple(lv for lv in profile.levels if lv.name == level)
-        if not levels:
-            raise ValueError(f"no level {level!r}; the profile has {[lv.name for lv in profile.levels]}")
-        profile = replace(profile, levels=levels)
+        picked = tuple(lv for lv in levels if lv.name == level)
+        if not picked:
+            raise ValueError(f"no level {level!r}; the profile has {[lv.name for lv in levels]}")
+        levels = picked
+    profile = replace(profile, levels=levels, auto_levels=None)
     rng = np.random.default_rng(seed)
     if record_ids is None:
         ids = list(reader.record_ids())

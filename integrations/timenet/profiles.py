@@ -21,7 +21,10 @@
   least ten times faster than the grid also gets a channel for its spread
   within each grid sample (``std``), so bursts of a wave are not averaged
   away. Spikes are found in robust standard deviations of each window
-  (``RobustSpikeDetector``), so one setting fits every unit. Semantic and
+  (``RobustSpikeDetector``), so one setting fits every unit. Long records
+  are also captioned per day (minute grid), per 30 days (hour grid) and per
+  365 days (day grid) once they hold at least two such windows
+  (``generic_levels``), so a year of data gets captions at every scale. Semantic and
   cross-channel captions need channel-specific settings, so they come only
   with a dataset profile.
 
@@ -76,13 +79,29 @@ class Level:
 class Profile:
     description: str
     levels: tuple[Level, ...]
+    auto_levels: Callable[[object], tuple[Level, ...]] | None = None
+    """Builds the levels from the open parent ``TimeFReader`` instead, for
+    example from how long its records are. ``levels`` is then used only when a
+    window length is given by hand."""
 
     def __post_init__(self):
-        if not self.levels:
-            raise ValueError("a profile needs at least one level")
-        names = [level.name for level in self.levels]
-        if len(names) > 1 and (None in names or len(set(names)) != len(names)):
-            raise ValueError(f"the levels of a profile with several levels need distinct names, got {names}")
+        _check_levels(self.levels)
+
+    def levels_for(self, reader) -> tuple[Level, ...]:
+        """The levels to caption ``reader`` with."""
+        if self.auto_levels is None:
+            return self.levels
+        levels = tuple(self.auto_levels(reader))
+        _check_levels(levels)
+        return levels
+
+
+def _check_levels(levels: tuple[Level, ...]) -> None:
+    if not levels:
+        raise ValueError("a profile needs at least one level")
+    names = [level.name for level in levels]
+    if len(names) > 1 and (None in names or len(set(names)) != len(names)):
+        raise ValueError(f"the levels of a profile with several levels need distinct names, got {names}")
 
 
 _TEMPLATES_DIR = Path(__file__).resolve().parents[2] / "templates"
@@ -136,12 +155,14 @@ def caption_windows(reader, profile: Profile, *, dataset_id: str, window_samples
                     record_ids: Iterable[int] | None = None) -> Iterator[Window]:
     """Caption the records of ``reader`` on every level of ``profile``, one level after the other.
 
-    ``window_samples`` overrides the window length of a single-level profile.
+    ``window_samples`` overrides the window length of a single-level profile
+    (for a profile that picks its levels, of its one default level).
     ``record_ids`` limits the records to caption.
     """
     if window_samples is not None and len(profile.levels) > 1:
         raise ValueError("window_samples can only override the window of a single-level profile")
-    for level in profile.levels:
+    levels = profile.levels if window_samples is not None else profile.levels_for(reader)
+    for level in levels:
         config = level.config(reader)
         config = _with_step(config, level.annotator(config))
         annotator = level.annotator(config)
@@ -209,16 +230,22 @@ SPREAD_MIN_FACTOR = 10
 """A signal this many times faster than the grid also gets a spread channel in the generic profile."""
 
 
-def generic_config(reader) -> ChannelConfig:
-    """A channel config from the signals of the parent's first record, on a grid chosen for them."""
+DAY_US = 86_400_000_000
+
+GENERIC_SCALES = (("day", DAY_US, "minutes"), ("month", 30 * DAY_US, "hours"), ("year", 365 * DAY_US, "days"))
+"""Windowed levels the generic profile adds to long records: name, window length and grid.
+A month is 30 days and a year 365 days; windows start at the record's first sample."""
+
+MIN_WINDOW_SAMPLES = 24
+"""A windowed level of the generic profile needs at least this many grid samples per window."""
+
+
+def _first_record_timing(reader):
+    """Signals with timestamps of the parent's first record, their sampling periods, and the record's duration."""
     from fractions import Fraction
 
     import numpy as np
     from timenet.reader import LoadPlan
-
-    from detectors.trend import TrendDetector
-    from integrations.timenet.detectors import RobustSpikeDetector
-    from integrations.timenet.source import choose_grid, grid_period_us
 
     record = next(iter(reader.iter_records(with_annotations=False, load=LoadPlan.ALL_LAZY)), None)
     if record is None:
@@ -235,7 +262,21 @@ def generic_config(reader) -> ChannelConfig:
     if not periods:
         raise ValueError("the generic profile needs a signal with a sampling period or at least two timestamps")
     duration = max(s.span_us[1] for s in signals) - min(s.span_us[0] for s in signals)
-    time_unit = choose_grid(float(max(periods.values())), duration)
+    return signals, periods, duration
+
+
+def generic_config(reader, time_unit: str | None = None) -> ChannelConfig:
+    """A channel config from the signals of the parent's first record.
+
+    ``time_unit`` is the grid; by default one chosen for the whole record (``choose_grid``).
+    """
+    from detectors.trend import TrendDetector
+    from integrations.timenet.detectors import RobustSpikeDetector
+    from integrations.timenet.source import choose_grid, grid_period_us
+
+    signals, periods, duration = _first_record_timing(reader)
+    if time_unit is None:
+        time_unit = choose_grid(float(max(periods.values())), duration)
     grid = grid_period_us(time_unit)
 
     names, meta, continuous = [], {}, set()
@@ -281,6 +322,37 @@ def _generic_annotator(config: ChannelConfig) -> Annotator:
     return Annotator([StatisticalExtractor(config), StructuralExtractor(config)])
 
 
+def generic_levels(reader) -> tuple[Level, ...]:
+    """The generic profile's levels, from the parent's first record.
+
+    Every record is captioned whole (level ``record``). A record at least two
+    days long is also captioned per day on a minute grid, one at least two
+    months long per 30 days on an hour grid, and one at least two years long
+    per 365 days on a day grid (``GENERIC_SCALES``). A signal slower than such
+    a grid moves the level to a coarser one, and a level is left out when its
+    windows would hold fewer than ``MIN_WINDOW_SAMPLES`` samples. A record
+    shorter than two days gets the whole-record level alone, without a name.
+    """
+    from functools import partial
+
+    from integrations.timenet.source import choose_grid, grid_period_us
+
+    _, periods, duration = _first_record_timing(reader)
+    slowest = float(max(periods.values()))
+    levels = []
+    for name, span_us, unit in GENERIC_SCALES:
+        if duration < 2 * span_us:
+            continue
+        time_unit = unit if grid_period_us(unit) >= slowest else choose_grid(slowest)
+        window = span_us // grid_period_us(time_unit)
+        if window < MIN_WINDOW_SAMPLES:
+            continue
+        levels.append(Level(partial(generic_config, time_unit=time_unit), _generic_annotator,
+                            window_samples=window, name=name, sources=_generic_sources))
+    whole = Level(generic_config, _generic_annotator, sources=_generic_sources, name="record" if levels else None)
+    return (*levels, whole)
+
+
 PROFILES: dict[str, Profile] = {
     "mhc-daily": Profile("MyHeartCounts days: 19 channels, one sample per minute, 1440-sample windows.",
                          (Level(_mhc_daily_config, _mhc_annotator, 1440),)),
@@ -289,6 +361,8 @@ PROFILES: dict[str, Profile] = {
     "wesad": Profile("WESAD sessions at one sample per second, captioned whole.",
                      (Level(_wesad_config, _wesad_annotator),)),
     "generic": Profile("Any dataset at any sampling rate: statistical, trend and spike captions on every signal, "
-                       "on a grid it picks, records captioned whole.",
-                       (Level(generic_config, _generic_annotator, sources=_generic_sources),)),
+                       "on a grid it picks. Records are captioned whole, and long ones also per day, "
+                       "30 days and 365 days.",
+                       (Level(generic_config, _generic_annotator, sources=_generic_sources),),
+                       auto_levels=generic_levels),
 }
