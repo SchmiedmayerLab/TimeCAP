@@ -57,7 +57,7 @@ if [[ "$MODE" == "full" ]]; then
         "torch<2.5" --index-url https://download.pytorch.org/whl/cu121
 
     pip install --only-binary=:all: \
-        datasets transformers openai python-dotenv opentslm
+        datasets transformers accelerate openai python-dotenv opentslm
 
     echo "Full setup done. Venv at $VENV_DIR is active."
 fi
