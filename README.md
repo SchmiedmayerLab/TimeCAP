@@ -163,7 +163,23 @@ mhc_weekly/           MHC weekly dataset adapter
 timef/                Internal Recording / CaptionResult schema
 exporters/            Arrow shard writer
 scripts/              CLI entry points (caption export, training, eval)
+tests/                Output snapshot tests
 ```
+
+## Testing
+
+The tests lock the pipeline's current output so refactors can't silently change results. They run the export scripts end to end on small synthetic datasets and compare every caption, window, label and signal value with snapshots in `tests/snapshots/`. They also check the stored Arrow format and the training samples built from it.
+
+```bash
+pip install -r requirements.txt -c tests/requirements-lock.txt pytest
+python -m pytest
+```
+
+`tests/requirements-lock.txt` pins the package versions the snapshots were generated with (Python 3.12).
+
+To check the restricted real datasets as well, run `python -m pytest -m real_data`. This stores only one hash per exported row, outside the repository (`TIMECAP_REAL_SNAPSHOT_DIR`, default `~/TimeCap/results/output-snapshots`). See `tests/test_real_data_regression.py` for the options.
+
+A failing snapshot test means the output changed. If the change is intended, regenerate the snapshots with `TIMECAP_UPDATE_SNAPSHOTS=1 python -m pytest` and explain the change in the pull request.
 
 ## Contributing
 
